@@ -1,0 +1,2410 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>青简输入法 — 26键 · 612大字根 · 零查表音托高性能形码</title>
+<meta name="description" content="青简输入法（鸣玉简 / 和鸣繁）是一款 26 键、612 提纯大字根、零查表音托、前 3500 字零重码、10.2 万大字集的高性能四码定长中文形码输入方案。" />
+<meta name="keywords" content="青简输入法,鸣玉简,和鸣繁,形码输入法,四码定长,Rime输入法,大字集,零重码" />
+<link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+<script id="theme-init">
+(function () {
+  var q = "";
+  try { q = new URLSearchParams(location.search).get("theme") || ""; } catch (e) {}
+  var theme = q || "";
+  if (!theme) { try { theme = localStorage.getItem("qingjian-theme") || ""; } catch (e) {} }
+  var dark = theme === "dark" || (theme !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.classList.toggle("dark", dark);
+})();
+</script>
+<style>
+  :root {
+    --nav-top: 1.15rem;
+    --nav-bar-height: 3.35rem;
+    --nav-height: calc(var(--nav-top) + var(--nav-bar-height));
+
+    --bg: #ffffff;
+    --bg-hero: #f5f8fc;
+    --ink: #0f172a;
+    --ink-2: #334155;
+    --ink-3: #64748b;
+    --ink-4: #94a3b8;
+    --border-subtle: rgba(15, 23, 42, 0.08);
+    --accent: #0284c7;
+    --accent-teal: #0d9488;
+    --accent-soft: rgba(14, 165, 233, 0.1);
+    --accent-teal-soft: rgba(13, 148, 136, 0.12);
+
+    --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", "Cascadia Mono", "SFMono-Regular", Consolas, Menlo, monospace;
+    --serif: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif;
+  }
+
+  .dark {
+    --bg: #0f172a;
+    --bg-hero: #0b1120;
+    --ink: #ffffff;
+    --ink-2: #e2e8f0;
+    --ink-3: #94a3b8;
+    --ink-4: #64748b;
+    --border-subtle: rgba(148, 163, 184, 0.14);
+    --accent: #38bdf8;
+    --accent-teal: #2dd4bf;
+    --accent-soft: rgba(56, 189, 248, 0.14);
+    --accent-teal-soft: rgba(45, 212, 191, 0.14);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    font-family: var(--sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink-3);
+    line-height: 1.6;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; }
+  img { max-width: 100%; display: block; }
+
+  /* ==================== AMBIENT PASTEL BEAMS + FADING GRID ==================== */
+  .hero-beams {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-color: var(--bg-hero);
+    background-image:
+      radial-gradient(ellipse 680px 360px at 26% 0%, rgba(125, 211, 252, 0.36), transparent 76%),
+      radial-gradient(ellipse 620px 390px at 74% 38px, rgba(196, 181, 253, 0.32), transparent 78%),
+      radial-gradient(ellipse 520px 340px at 94% 260px, rgba(251, 207, 232, 0.24), transparent 78%),
+      radial-gradient(ellipse 560px 360px at 14% 72%, rgba(153, 246, 228, 0.28), transparent 78%),
+      linear-gradient(128deg,
+        transparent 14%,
+        rgba(56, 189, 248, 0.16) 28%,
+        rgba(167, 139, 250, 0.18) 44%,
+        rgba(244, 114, 182, 0.11) 56%,
+        rgba(45, 212, 191, 0.14) 70%,
+        transparent 84%
+      );
+  }
+  .dark .hero-beams {
+    background-color: var(--bg-hero);
+    background-image:
+      radial-gradient(ellipse 700px 360px at 28% 0%, rgba(14, 165, 233, 0.18), transparent 78%),
+      radial-gradient(ellipse 640px 400px at 74% 40px, rgba(139, 92, 246, 0.22), transparent 80%),
+      radial-gradient(ellipse 520px 340px at 95% 240px, rgba(192, 38, 211, 0.10), transparent 78%),
+      radial-gradient(ellipse 540px 360px at 15% 74%, rgba(20, 184, 166, 0.14), transparent 78%),
+      linear-gradient(128deg,
+        transparent 16%,
+        rgba(14, 165, 233, 0.10) 30%,
+        rgba(139, 92, 246, 0.12) 48%,
+        rgba(20, 184, 166, 0.09) 68%,
+        transparent 84%
+      );
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32' fill='none' stroke='rgb(15 23 42 / 0.045)'%3e%3cpath d='M0 .5H31.5V32'/%3e%3c/svg%3e");
+    background-position: bottom 1px center;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black);
+    mask-image: linear-gradient(to bottom, transparent, black);
+  }
+  .dark .hero-grid {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32' fill='none' stroke='rgb(148 163 184 / 0.06)'%3e%3cpath d='M0 .5H31.5V32'/%3e%3c/svg%3e");
+    border-bottom: 1px solid rgba(241, 245, 249, 0.05);
+  }
+
+  .hero-fade-bottom {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 110px;
+    background: linear-gradient(to bottom, transparent, var(--bg));
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .section-beams-band {
+    position: relative;
+    overflow: hidden;
+  }
+  .section-beams-band::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(ellipse 660px 320px at 22% 10%, rgba(125, 211, 252, 0.24), transparent 76%),
+      radial-gradient(ellipse 640px 360px at 78% 35%, rgba(196, 181, 253, 0.22), transparent 78%),
+      radial-gradient(ellipse 560px 300px at 50% 85%, rgba(153, 246, 228, 0.18), transparent 78%);
+  }
+  .dark .section-beams-band::before {
+    background-image:
+      radial-gradient(ellipse 660px 320px at 22% 10%, rgba(14, 165, 233, 0.14), transparent 78%),
+      radial-gradient(ellipse 640px 360px at 78% 35%, rgba(139, 92, 246, 0.15), transparent 80%),
+      radial-gradient(ellipse 560px 300px at 50% 85%, rgba(20, 184, 166, 0.10), transparent 78%);
+  }
+
+  /* ==================== FLOATING LIQUID-GLASS PILL NAVBAR ==================== */
+  .nav-wrap {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 60;
+    width: 100%;
+    padding: var(--nav-top) 1rem 0;
+    pointer-events: none;
+  }
+  .nav-shell {
+    position: relative;
+    pointer-events: auto;
+    width: min(44rem, 100%);
+    margin: 0 auto;
+    overflow: visible;
+  }
+  .nav-bar, .nav-dropdown {
+    --glass-tint: rgba(246, 250, 255, 0.44);
+    --glass-glint: rgba(255, 255, 255, 0.84);
+    --glass-rim: rgba(105, 127, 152, 0.22);
+    --glass-shade: rgba(32, 51, 77, 0.16);
+    --glass-blur: 14px;
+    border: 1px solid var(--glass-rim);
+    background:
+      radial-gradient(ellipse 65% 100% at 0% -45%, var(--glass-glint), transparent),
+      linear-gradient(150deg, rgba(255, 255, 255, 0.14), transparent 50%),
+      var(--glass-tint);
+    box-shadow:
+      inset 1px 1px 1px var(--glass-glint),
+      inset -1px -1px 1px rgba(255, 255, 255, 0.26),
+      inset 0 -3px 6px -4px var(--glass-shade),
+      0 2px 5px -2px var(--glass-shade),
+      0 12px 30px -16px var(--glass-shade);
+    -webkit-backdrop-filter: saturate(165%) blur(var(--glass-blur));
+    backdrop-filter: saturate(165%) blur(var(--glass-blur));
+  }
+  .dark .nav-bar, .dark .nav-dropdown {
+    --glass-tint: rgba(17, 27, 43, 0.72);
+    --glass-rim: rgba(73, 94, 120, 0.32);
+    background: var(--glass-tint);
+    box-shadow: 0 8px 24px -10px rgba(0, 5, 14, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+  .nav-bar {
+    position: relative;
+    border-radius: 999px;
+    display: flex;
+    min-height: var(--nav-bar-height);
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding: 0.35rem 0.55rem 0.35rem 0.95rem;
+  }
+  .nav-bar::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    padding: 1.5px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(145deg, var(--glass-glint) 4%, transparent 34% 62%, var(--glass-glint) 96%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+  .dark .nav-bar::before { content: none; }
+
+  .nav-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: none;
+  }
+  .nav-logo-mark {
+    width: 1.85rem;
+    height: 1.85rem;
+    flex: none;
+  }
+  .nav-logo-text {
+    font-size: 1.02rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    color: var(--ink);
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-left: auto;
+  }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.52rem 0.85rem;
+    border: 0;
+    background: transparent;
+    border-radius: 999px;
+    color: #475569;
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease;
+  }
+  .nav-link:hover, .nav-link[aria-expanded="true"] {
+    background: rgba(14, 165, 233, 0.1);
+    color: #0284c7;
+  }
+  .dark .nav-link { color: #cbd5e1; }
+  .dark .nav-link:hover, .dark .nav-link[aria-expanded="true"] {
+    background: rgba(56, 189, 248, 0.12);
+    color: #38bdf8;
+  }
+  .nav-link-accent, .nav-link-accent:hover {
+    color: transparent !important;
+    font-weight: 700;
+    background: linear-gradient(to top right, #059669, #0284c7) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+  }
+  .dark .nav-link-accent, .dark .nav-link-accent:hover {
+    background: linear-gradient(to top right, #34d399, #38bdf8) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+  }
+
+  .nav-menu-btn {
+    display: grid;
+    width: 2.35rem;
+    height: 2.35rem;
+    place-items: center;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: #475569;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease;
+  }
+  .nav-menu-btn:hover, .nav-menu-btn[aria-expanded="true"] {
+    background: rgba(14, 165, 233, 0.1);
+    color: #0284c7;
+  }
+  .dark .nav-menu-btn { color: #cbd5e1; }
+  .dark .nav-menu-btn:hover, .dark .nav-menu-btn[aria-expanded="true"] {
+    background: rgba(56, 189, 248, 0.12);
+    color: #38bdf8;
+  }
+
+  .nav-dropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    width: min(35rem, 100%);
+    max-height: calc(100dvh - 6.5rem);
+    overflow-y: auto;
+    border-radius: 1.55rem;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-6px) scale(0.985);
+    transform-origin: top right;
+    transition: opacity 0.16s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+  }
+  .nav-dropdown[data-open="true"] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+    transition-delay: 0s;
+    z-index: 2;
+  }
+  .nav-panel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    padding: 1.25rem 1.35rem 1.35rem;
+  }
+  .nav-cat-tag {
+    display: inline-flex;
+    padding: 0.2rem 0.6rem;
+    margin: 0 0 0.6rem;
+    border-radius: 0.45rem;
+    background: rgba(14, 165, 233, 0.12);
+    color: #0369a1;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .nav-cat-tag.violet {
+    background: rgba(139, 92, 246, 0.12);
+    color: #6d28d9;
+  }
+  .dark .nav-cat-tag { background: rgba(56, 189, 248, 0.15); color: #7dd3fc; }
+  .dark .nav-cat-tag.violet { background: rgba(167, 139, 250, 0.16); color: #c4b5fd; }
+
+  .nav-panel-list { display: grid; gap: 0.3rem; }
+  .nav-panel-link {
+    position: relative;
+    display: block;
+    padding: 0.55rem 0.68rem;
+    border-radius: 0.85rem;
+    color: #334155;
+    transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+  }
+  .nav-panel-link:hover {
+    color: #0284c7;
+    background: rgba(255, 255, 255, 0.65);
+    transform: translateX(2px);
+  }
+  .nav-panel-link strong { display: block; font-size: 0.9rem; font-weight: 650; }
+  .nav-panel-link span { display: block; margin-top: 0.14rem; color: #64748b; font-size: 0.77rem; }
+  .nav-ext { position: absolute; top: 0.55rem; right: 0.65rem; font-size: 0.72rem; opacity: 0.65; }
+  .dark .nav-panel-link { color: #e2e8f0; }
+  .dark .nav-panel-link span { color: #94a3b8; }
+  .dark .nav-panel-link:hover { background: rgba(255, 255, 255, 0.08); color: #38bdf8; }
+
+  .nav-panel-footer {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(148, 163, 184, 0.18);
+  }
+  .nav-ver-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--ink-3);
+  }
+  .nav-ver-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+  }
+  .theme-picker {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.75rem;
+    border: 1px solid rgba(148, 163, 184, 0.26);
+    border-radius: 0.7rem;
+    background: rgba(255, 255, 255, 0.45);
+    color: #334155;
+    font-size: 0.82rem;
+    font-weight: 600;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    transition: border-color 0.18s ease, background 0.18s ease;
+  }
+  .theme-picker:hover {
+    border-color: rgba(14, 165, 233, 0.4);
+    background: rgba(255, 255, 255, 0.68);
+  }
+  .dark .theme-picker {
+    border-color: rgba(148, 163, 184, 0.22);
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+  .theme-picker select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .icon-sun { display: block; }
+  .icon-moon { display: none; }
+  .dark .icon-sun { display: none; }
+  .dark .icon-moon { display: block; }
+
+  /* ==================== HERO SECTION ==================== */
+  .hero-header {
+    position: relative;
+    min-height: clamp(700px, 100svh, 940px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+  .hero-top {
+    position: relative;
+    z-index: 2;
+    max-width: 64rem;
+    margin: 0 auto;
+    width: 100%;
+    padding: calc(var(--nav-height) + 4.8rem) 1.25rem 2.2rem;
+    text-align: center;
+  }
+  .hero-title-accent {
+    margin: 0;
+    font-size: clamp(2.1rem, 5vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    background: linear-gradient(to top right, #059669, #0d9488 45%, #0284c7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  .dark .hero-title-accent {
+    background: linear-gradient(to top right, #34d399, #2dd4bf 45%, #38bdf8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-title-main {
+    margin: 0.75rem 0 0;
+    font-size: clamp(1.75rem, 4.7vw, 3.1rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .hero-subtitle {
+    margin: 1.3rem auto 0;
+    max-width: 50rem;
+    font-size: clamp(0.96rem, 2.2vw, 1.125rem);
+    line-height: 1.75;
+    color: #475569;
+  }
+  .dark .hero-subtitle { color: #94a3b8; }
+  .hl-sky { color: #0284c7; font-weight: 700; }
+  .dark .hl-sky { color: #38bdf8; }
+
+  /* Typewriter character reveal */
+  .typed-ch { position: relative; display: inline-block; }
+  @keyframes typeChar { 0% { opacity: 0; } to { opacity: 1; } }
+  @keyframes typeCaret { 0%, 49% { opacity: 1; } 50%, to { opacity: 0; } }
+  @keyframes heroReveal {
+    0% { opacity: 0; transform: translateY(30px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-top > *, .hero-features > li {
+      animation: heroReveal 0.58s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+    .hero-top > :nth-child(2) { animation-delay: 0.06s; }
+    .hero-top > :nth-child(3) { animation-delay: 0.12s; }
+    .hero-top > :nth-child(4) { animation-delay: 0.18s; }
+    .hero-features > :nth-child(1) { animation-delay: 0.22s; }
+    .hero-features > :nth-child(2) { animation-delay: 0.26s; }
+    .hero-features > :nth-child(3) { animation-delay: 0.30s; }
+    .hero-features > :nth-child(4) { animation-delay: 0.34s; }
+    .hero-features > :nth-child(5) { animation-delay: 0.38s; }
+    .hero-features > :nth-child(6) { animation-delay: 0.42s; }
+
+    .typed-ch {
+      animation: typeChar 1ms step-end var(--type-delay) backwards;
+    }
+    .typed-ch::after {
+      content: "";
+      position: absolute;
+      right: -0.04em;
+      top: 0.14em;
+      width: 2px;
+      height: 0.92em;
+      border-radius: 1px;
+      background: #38bdf8;
+      opacity: 0;
+      animation: typeCaret var(--caret-duration, 95ms) step-end var(--type-delay) 1;
+    }
+    .typed-ch[data-last="true"]::after {
+      animation: typeCaret 0.55s step-end var(--type-delay) 3;
+    }
+  }
+
+  /* Magnetic Glass CTA Buttons */
+  .hero-ctas {
+    margin: 2rem auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+  }
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 3rem;
+    padding: 0 1.45rem;
+    border-radius: 0.8rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    border: 1px solid rgba(148, 163, 184, 0.32);
+    background: rgba(255, 255, 255, 0.58);
+    color: #334155;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82), 0 12px 30px -18px rgba(15, 23, 42, 0.42);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    transition: translate 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.22s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    border-color: rgba(56, 189, 248, 0.55);
+    background: rgba(255, 255, 255, 0.82);
+    color: #0284c7;
+  }
+  .dark .cta-btn {
+    border-color: rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.09);
+    color: #f1f5f9;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 12px 30px -18px rgba(0, 0, 0, 0.8);
+  }
+  .dark .cta-btn:hover {
+    border-color: rgba(56, 189, 248, 0.4);
+    background: rgba(255, 255, 255, 0.15);
+    color: #7dd3fc;
+  }
+  .cta-btn.primary {
+    border-color: rgba(125, 211, 252, 0.72);
+    background: rgba(224, 242, 254, 0.74);
+    color: #0369a1;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 10px 24px -15px rgba(14, 165, 233, 0.46);
+  }
+  .cta-btn.primary:hover {
+    border-color: #38bdf8;
+    background: rgba(186, 230, 253, 0.85);
+    color: #0284c7;
+  }
+  .dark .cta-btn.primary {
+    border-color: rgba(56, 189, 248, 0.28);
+    background: rgba(56, 189, 248, 0.14);
+    color: #7dd3fc;
+  }
+  .dark .cta-btn.primary:hover {
+    border-color: rgba(56, 189, 248, 0.5);
+    background: rgba(56, 189, 248, 0.22);
+  }
+  .cta-btn svg.arrow { transition: transform 0.2s ease; }
+  .cta-btn:hover svg.arrow { transform: translateX(3px); }
+
+  /* ==================== LIQUID-GLASS CARDS (EXACT TIGER SPEC) ==================== */
+  .glass-card {
+    --glass-edge: rgba(255, 255, 255, 0.92);
+    --glass-shine: rgba(255, 255, 255, 0.56);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.68);
+    border-radius: 1.7rem;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.54), rgba(255, 255, 255, 0.18));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.35),
+      0 0 0 1px rgba(15, 23, 42, 0.035),
+      0 2px 4px rgba(15, 23, 42, 0.025),
+      0 12px 28px -14px rgba(15, 23, 42, 0.16);
+    -webkit-backdrop-filter: blur(28px) saturate(135%);
+    backdrop-filter: blur(28px) saturate(135%);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+  .glass-card::before, .glass-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .glass-card::before {
+    padding: 1px;
+    background: linear-gradient(135deg, var(--glass-edge), transparent 35%, rgba(255, 255, 255, 0.14) 65%, var(--glass-edge));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+  .glass-card::after {
+    background:
+      radial-gradient(ellipse at var(--glass-x, 22%) var(--glass-y, 8%), var(--glass-shine), transparent 65%),
+      linear-gradient(160deg, rgba(255, 255, 255, 0.14), transparent 42%);
+    opacity: 0.55;
+    transition: opacity 0.35s ease;
+  }
+  .glass-card[data-interactive="true"]:hover {
+    transform: translateY(-3px);
+    border-color: var(--glass-edge);
+    box-shadow:
+      inset 0 1px 0 var(--glass-edge),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.2),
+      0 0 0 1px rgba(15, 23, 42, 0.035),
+      0 18px 36px -16px rgba(15, 23, 42, 0.22);
+  }
+  .glass-card[data-interactive="true"]:hover::after { opacity: 0.92; }
+
+  .dark .glass-card {
+    --glass-edge: rgba(255, 255, 255, 0.3);
+    --glass-shine: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.12);
+    background: linear-gradient(135deg, rgba(51, 65, 85, 0.42), rgba(15, 23, 42, 0.28));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+      0 12px 28px -14px rgba(0, 0, 0, 0.52);
+  }
+  .glass-content { position: relative; z-index: 1; }
+  .glass-icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.8rem;
+    color: #475569;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.24));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 5px rgba(15, 23, 42, 0.06);
+  }
+  .dark .glass-icon {
+    color: #e2e8f0;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 2px 5px rgba(0, 0, 0, 0.14);
+  }
+
+  /* Hero 6-card grid */
+  .hero-features-wrap {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 0 1rem 2rem;
+    display: flex;
+    justify-content: center;
+  }
+  .hero-features {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: 64rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+  .feature-card-inner {
+    height: 100%;
+    min-height: 9.2rem;
+    padding: 1.35rem;
+  }
+  .feature-head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .feature-head h2 {
+    margin: 0;
+    font-size: 0.96rem;
+    font-weight: 650;
+    letter-spacing: 0.02em;
+    color: #1e293b;
+  }
+  .dark .feature-head h2 { color: #ffffff; }
+  .feature-desc {
+    margin: 0.75rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.65;
+    color: #475569;
+  }
+  .dark .feature-desc { color: #cbd5e1; }
+
+  /* ==================== EDITORIAL CONTENT SECTIONS ==================== */
+  .main-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 5.5rem;
+  }
+  .sec-container {
+    position: relative;
+    z-index: 1;
+    max-width: 68rem;
+    margin: 0 auto;
+    padding: 4.5rem 1.5rem 1rem;
+    text-align: center;
+  }
+  .sec-heading {
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(1.9rem, 3.8vw, 2.85rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.22;
+  }
+  .sec-lead {
+    margin: 1.35rem auto 0;
+    max-width: 48rem;
+    font-size: 1.07rem;
+    line-height: 1.85;
+    color: var(--ink-3);
+  }
+  .sec-lead strong { color: var(--ink-2); font-weight: 650; }
+  .dark .sec-lead strong { color: #f1f5f9; }
+  .sec-lead a { color: var(--accent); font-weight: 600; }
+  .sec-lead a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* ==================== SECTION 1: INTERACTIVE CODING RULE DEMO ==================== */
+  .demo-stage {
+    margin: 2.25rem auto 0;
+    max-width: 56rem;
+    padding: 1.6rem;
+    text-align: left;
+  }
+  .formula-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.65rem;
+    margin-bottom: 1.25rem;
+  }
+  .formula-pill {
+    padding: 0.65rem 0.8rem;
+    border-radius: 0.9rem;
+    border: 1px solid var(--border-subtle);
+    background: rgba(255, 255, 255, 0.6);
+    text-align: center;
+  }
+  .dark .formula-pill { background: rgba(15, 23, 42, 0.5); }
+  .formula-pill .fp-k { font-size: 0.74rem; font-weight: 700; color: var(--accent-teal); display: block; }
+  .formula-pill .fp-v { font-family: var(--mono); font-size: 0.86rem; font-weight: 700; color: var(--ink); margin-top: 0.15rem; display: block; }
+
+  .ex-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.15rem;
+  }
+  .ex-tab {
+    border: 1px solid var(--border-subtle);
+    background: rgba(255, 255, 255, 0.55);
+    color: var(--ink-2);
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .ex-tab:hover { border-color: rgba(14, 165, 233, 0.45); color: var(--accent); }
+  .ex-tab.active {
+    background: linear-gradient(135deg, #0d9488, #0284c7);
+    border-color: transparent;
+    color: #ffffff;
+    box-shadow: 0 6px 16px -8px rgba(2, 132, 199, 0.55);
+  }
+  .dark .ex-tab { background: rgba(255, 255, 255, 0.06); color: #cbd5e1; }
+  .dark .ex-tab.active { color: #ffffff; }
+
+  .ex-board {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    padding: 1.25rem 1.35rem;
+    border-radius: 1.15rem;
+    border: 1px solid var(--border-subtle);
+    background: rgba(248, 250, 252, 0.82);
+  }
+  .dark .ex-board { background: rgba(15, 23, 42, 0.58); }
+
+  .ex-char-box {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .ex-big-glyph {
+    min-width: 4.4rem;
+    height: 4.4rem;
+    padding: 0 0.7rem;
+    border-radius: 1rem;
+    background: linear-gradient(145deg, rgba(13, 148, 136, 0.12), rgba(2, 132, 199, 0.12));
+    border: 1px solid rgba(13, 148, 136, 0.22);
+    display: grid;
+    place-items: center;
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .ex-roots-flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .root-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.75rem;
+    border-radius: 0.75rem;
+    background: var(--bg);
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  }
+  .root-chip .rc-g { font-family: var(--serif); font-size: 1.35rem; font-weight: 800; color: var(--ink); line-height: 1; }
+  .root-chip .rc-m { display: flex; flex-direction: column; line-height: 1.2; }
+  .root-chip .rc-code { font-family: var(--mono); font-size: 0.82rem; font-weight: 800; color: var(--accent-teal); }
+  .root-chip .rc-note { font-size: 0.7rem; color: var(--ink-3); }
+  .root-plus { font-weight: 800; color: var(--ink-4); font-size: 0.9rem; }
+
+  .ex-result {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.45rem;
+  }
+  .ex-codes-row { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+  .code-pill {
+    font-family: var(--mono);
+    font-size: 0.95rem;
+    font-weight: 800;
+    padding: 0.3rem 0.75rem;
+    border-radius: 0.65rem;
+    background: var(--accent-soft);
+    color: var(--accent);
+    letter-spacing: 0.06em;
+  }
+  .code-pill.short {
+    background: var(--accent-teal-soft);
+    color: var(--accent-teal);
+  }
+  .ex-rule-note { font-size: 0.78rem; color: var(--ink-3); }
+
+  .s1-strip {
+    margin-top: 1.15rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--border-subtle);
+  }
+  .s1-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+    font-size: 0.8rem;
+    color: var(--ink-3);
+  }
+  .s1-head strong { color: var(--ink-2); }
+  .dark .s1-head strong { color: #e2e8f0; }
+  .s1-keys {
+    display: grid;
+    grid-template-columns: repeat(13, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+  .s1-k {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    padding: 0.32rem 0.2rem;
+    border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.62);
+    border: 1px solid var(--border-subtle);
+    font-size: 0.8rem;
+  }
+  .dark .s1-k { background: rgba(255, 255, 255, 0.05); }
+  .s1-k code { font-family: var(--mono); font-size: 0.74rem; font-weight: 800; color: var(--accent); text-transform: uppercase; }
+  .s1-k span { font-weight: 700; color: var(--ink); }
+
+  /* ==================== SECTION 2: ROOT CHART & DUAL SCHEMES ==================== */
+  .chart-frame {
+    margin: 2.2rem auto 0;
+    max-width: 56rem;
+    padding: 0.9rem;
+  }
+  .chart-btn {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 1.1rem;
+    overflow: hidden;
+    background: #fffdf9;
+    cursor: zoom-in;
+    box-shadow: 0 8px 26px -14px rgba(15, 23, 42, 0.22);
+  }
+  .chart-btn img {
+    width: 100%;
+    height: auto;
+    transition: transform 0.35s ease;
+  }
+  .chart-btn:hover img { transform: scale(1.015); }
+  .chart-zoom-hint {
+    position: absolute;
+    right: 0.85rem;
+    bottom: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.74);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    backdrop-filter: blur(8px);
+    transition: background 0.2s ease;
+  }
+  .chart-btn:hover .chart-zoom-hint { background: rgba(2, 132, 199, 0.9); }
+
+  .scheme-duo {
+    margin: 1.25rem auto 0;
+    max-width: 56rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    text-align: left;
+  }
+  .scheme-card { padding: 1.25rem 1.35rem; }
+  .scheme-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .scheme-card h3 { margin: 0; font-size: 1.05rem; font-weight: 750; color: var(--ink); }
+  .scheme-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.18rem 0.58rem;
+    border-radius: 999px;
+    background: var(--accent-teal-soft);
+    color: var(--accent-teal);
+  }
+  .scheme-badge.trad {
+    background: rgba(217, 119, 6, 0.14);
+    color: #b45309;
+  }
+  .dark .scheme-badge.trad { color: #fbbf24; }
+  .scheme-card p { margin: 0; font-size: 0.86rem; line-height: 1.65; color: var(--ink-3); }
+
+  /* ==================== SECTION 3: KPIs & 1.17B CORPUS BENCHMARK ==================== */
+  .kpi-row {
+    margin: 2.2rem auto 0;
+    max-width: 56rem;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .kpi-card {
+    padding: 1.2rem 1rem;
+    text-align: center;
+  }
+  .kpi-val {
+    font-family: var(--mono);
+    font-size: clamp(1.5rem, 2.5vw, 1.95rem);
+    font-weight: 800;
+    background: linear-gradient(to top right, #059669, #0284c7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+  }
+  .dark .kpi-val {
+    background: linear-gradient(to top right, #34d399, #38bdf8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .kpi-label { margin-top: 0.35rem; font-size: 0.86rem; font-weight: 700; color: var(--ink); }
+  .kpi-sub { margin-top: 0.18rem; font-size: 0.74rem; color: var(--ink-3); }
+
+  .bench-card {
+    margin: 1.4rem auto 0;
+    max-width: 56rem;
+    padding: 1.55rem 1.65rem;
+    text-align: left;
+  }
+  .bench-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-bottom: 1.15rem;
+  }
+  .bench-tabs {
+    display: inline-flex;
+    padding: 0.25rem;
+    border-radius: 0.8rem;
+    background: rgba(148, 163, 184, 0.14);
+    gap: 0.25rem;
+  }
+  .bench-tab {
+    border: 0;
+    background: transparent;
+    color: var(--ink-3);
+    padding: 0.45rem 0.95rem;
+    border-radius: 0.62rem;
+    font-size: 0.82rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .bench-tab.active {
+    background: var(--bg);
+    color: var(--ink);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
+  }
+  .bench-note { font-size: 0.78rem; color: var(--ink-3); }
+
+  .bench-list { display: flex; flex-direction: column; gap: 0.58rem; }
+  .bench-row {
+    display: grid;
+    grid-template-columns: 11.8rem 1fr 14.5rem;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.45rem 0.65rem;
+    border-radius: 0.75rem;
+    transition: background 0.15s ease;
+  }
+  .bench-row.hl { background: rgba(13, 148, 136, 0.08); }
+  .dark .bench-row.hl { background: rgba(45, 212, 191, 0.1); }
+  .bench-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .bench-row.hl .bench-name { font-weight: 750; color: var(--ink); }
+  .bench-track {
+    position: relative;
+    height: 1.25rem;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.14);
+    overflow: hidden;
+  }
+  .bench-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #94a3b8, #cbd5e1);
+    transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .dark .bench-fill { background: linear-gradient(90deg, #475569, #64748b); }
+  .bench-row.hl .bench-fill {
+    background: linear-gradient(90deg, #059669, #0d9488 55%, #0284c7);
+  }
+  .dark .bench-row.hl .bench-fill {
+    background: linear-gradient(90deg, #10b981, #2dd4bf 55%, #38bdf8);
+  }
+  .bench-stats {
+    display: grid;
+    grid-template-columns: 3.1rem 4.9rem 4.8rem;
+    align-items: center;
+    justify-items: end;
+    gap: 0.45rem;
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.78rem;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+  .bench-stats .b-ml {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .bench-row.hl .bench-stats .b-ml { color: var(--accent-teal); }
+
+  /* ==================== SECTION 4: CROSS-PLATFORM ECOSYSTEM ==================== */
+  .eco-section {
+    position: relative;
+    padding: 5.5rem 1.5rem 7rem;
+    text-align: center;
+    overflow: hidden;
+  }
+  .eco-beams {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(ellipse 680px 340px at 25% 15%, rgba(125, 211, 252, 0.3), transparent 76%),
+      radial-gradient(ellipse 640px 380px at 75% 28%, rgba(196, 181, 253, 0.28), transparent 78%),
+      radial-gradient(ellipse 560px 340px at 50% 60%, rgba(153, 246, 228, 0.22), transparent 78%);
+  }
+  .dark .eco-beams {
+    background-image:
+      radial-gradient(ellipse 680px 340px at 25% 15%, rgba(14, 165, 233, 0.16), transparent 78%),
+      radial-gradient(ellipse 640px 380px at 75% 28%, rgba(139, 92, 246, 0.18), transparent 80%),
+      radial-gradient(ellipse 560px 340px at 50% 60%, rgba(20, 184, 166, 0.12), transparent 78%);
+  }
+  .eco-fade {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 180px;
+    background: linear-gradient(to bottom, transparent, var(--bg));
+    z-index: 1;
+    pointer-events: none;
+  }
+  .eco-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 64rem;
+    margin: 0 auto;
+  }
+  .os-row {
+    margin: 2.5rem auto 0;
+    max-width: 48rem;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+  .os-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1.35rem 0.75rem;
+    border-radius: 1.2rem;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    background: rgba(255, 255, 255, 0.42);
+    color: var(--ink-2);
+    font-size: 0.9rem;
+    font-weight: 650;
+    cursor: pointer;
+    box-shadow: 0 8px 24px -14px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    transition: transform 0.22s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .os-card:hover { transform: translateY(-4px) scale(1.05); border-color: rgba(14, 165, 233, 0.5); }
+  .os-card.active {
+    border-color: var(--accent-teal);
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--ink);
+    box-shadow: 0 14px 30px -14px rgba(13, 148, 136, 0.36);
+  }
+  .dark .os-card {
+    border-color: rgba(255, 255, 255, 0.14);
+    background: rgba(30, 41, 59, 0.52);
+    color: #cbd5e1;
+    box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.55);
+  }
+  .dark .os-card.active {
+    border-color: var(--accent-teal);
+    background: rgba(30, 41, 59, 0.88);
+    color: #ffffff;
+  }
+  .os-card svg { width: 2.3rem; height: 2.3rem; }
+  .os-card small { font-size: 0.72rem; font-weight: 500; color: var(--ink-3); }
+
+  .deploy-panel {
+    margin: 1.65rem auto 0;
+    max-width: 48rem;
+    padding: 1.45rem 1.6rem;
+    text-align: left;
+  }
+  .deploy-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+  }
+  .deploy-title { font-size: 1rem; font-weight: 750; color: var(--ink); margin: 0; }
+  .deploy-sub { font-size: 0.82rem; color: var(--ink-3); margin: 0.15rem 0 0; }
+  .code-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    padding: 0.85rem 1rem;
+    border-radius: 0.85rem;
+    background: #0f172a;
+    color: #e2e8f0;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    line-height: 1.55;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .code-box code {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .dark .code-box { background: #020617; border: 1px solid rgba(148, 163, 184, 0.16); }
+  .copy-btn {
+    flex: none;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.08);
+    color: #f8fafc;
+    padding: 0.35rem 0.75rem;
+    border-radius: 0.55rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .copy-btn:hover { background: rgba(56, 189, 248, 0.25); }
+  .deploy-actions {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.82rem;
+    color: var(--ink-3);
+  }
+  .deploy-links { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+  .mini-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 0.65rem;
+    border: 1px solid var(--border-subtle);
+    background: rgba(255, 255, 255, 0.65);
+    color: var(--ink);
+    font-size: 0.82rem;
+    font-weight: 650;
+    transition: all 0.16s ease;
+  }
+  .mini-link:hover { border-color: var(--accent); color: var(--accent); }
+  .dark .mini-link { background: rgba(255, 255, 255, 0.08); color: #f1f5f9; }
+  .mini-link.accent {
+    background: linear-gradient(135deg, #0d9488, #0284c7);
+    border-color: transparent;
+    color: #ffffff;
+  }
+  .mini-link.accent:hover { filter: brightness(1.08); color: #ffffff; }
+
+  /* ==================== FOOTER ==================== */
+  .site-footer {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 2.5rem 2rem 2rem;
+  }
+  .footer-cols {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2.5rem 2rem;
+    padding: 1.5rem 0 3rem;
+  }
+  .footer-col h3 {
+    margin: 0 0 1rem;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #334155;
+  }
+  .dark .footer-col h3 { color: #e2e8f0; }
+  .footer-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .footer-col a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.88rem;
+    color: var(--ink-3);
+    transition: color 0.15s ease;
+  }
+  .footer-col a:hover { color: var(--accent); }
+  .footer-bottom {
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 1.4rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.86rem;
+    color: var(--ink-3);
+  }
+  .footer-brand { display: inline-flex; align-items: center; gap: 0.65rem; color: var(--ink); font-weight: 700; }
+
+  /* ==================== LIGHTBOX MODAL ==================== */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background: rgba(15, 23, 42, 0.84);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+  }
+  .lightbox[data-open="true"] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+  .lightbox-img {
+    max-width: min(94vw, 1560px);
+    max-height: 82vh;
+    border-radius: 0.9rem;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    background: #fffdf9;
+  }
+  .lightbox-bar {
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .lb-btn {
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .lb-btn:hover { background: rgba(255, 255, 255, 0.24); }
+
+  /* ==================== RESPONSIVE ==================== */
+  @media (max-width: 960px) {
+    .hero-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .formula-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .scheme-duo { grid-template-columns: 1fr; }
+    .s1-keys { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .bench-row { grid-template-columns: 9.5rem 1fr 12.2rem; gap: 0.6rem; }
+  }
+  @media (max-width: 640px) {
+    .nav-wrap { padding: 0.85rem 0.65rem 0; }
+    .nav-shell { width: 100%; max-width: 100%; }
+    .nav-bar { padding: 0.25rem 0.35rem 0.25rem 0.65rem; gap: 0.2rem; }
+    .nav-logo-mark { width: 1.65rem; height: 1.65rem; }
+    .nav-logo-text { font-size: 0.9rem; }
+    .nav-actions { gap: 0; }
+    .nav-link { padding: 0.42rem 0.4rem; font-size: 0.8rem; font-weight: 500; }
+    .nav-menu-btn { width: 1.9rem; height: 2.2rem; }
+    .nav-panel { grid-template-columns: 1fr; gap: 0.85rem; padding: 1.1rem; }
+    .hero-top { padding: calc(var(--nav-height) + 2.8rem) 1rem 1.8rem; }
+    .hero-features-wrap { padding: 0 0.9rem 1.8rem; }
+    .hero-features { grid-template-columns: 1fr; }
+    .hero-ctas { display: grid; grid-template-columns: 1fr 1fr; max-width: 21rem; gap: 0.65rem; }
+    .hero-ctas .cta-btn { padding: 0 0.85rem; font-size: 0.86rem; }
+    .hero-ctas > :nth-child(3) { grid-column: 1 / -1; }
+    .sec-container { padding: 3.5rem 1rem 1rem; }
+    .demo-stage, .bench-card, .deploy-panel { padding: 1.15rem; }
+    .s1-keys { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .bench-row { grid-template-columns: 1fr; gap: 0.35rem; padding: 0.55rem 0.6rem; }
+    .bench-stats { justify-items: start; grid-template-columns: auto auto auto; gap: 0.75rem; }
+    .os-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.65rem; }
+    .os-card { padding: 1rem 0.45rem; font-size: 0.82rem; }
+    .footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.2rem; }
+    .ex-result { align-items: flex-start; }
+  }
+</style>
+</head>
+<body id="top">
+
+<!-- ==================== FLOATING LIQUID-GLASS NAVBAR ==================== -->
+<div class="nav-wrap">
+  <div class="nav-shell">
+    <div class="nav-bar">
+      <a class="nav-logo" href="#top" aria-label="青简输入法首页">
+        <svg class="nav-logo-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="nav-qj" x1="8" y1="56" x2="56" y2="8" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#059669"/>
+              <stop offset="55%" stop-color="#0d9488"/>
+              <stop offset="100%" stop-color="#0284c7"/>
+            </linearGradient>
+          </defs>
+          <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#nav-qj)"/>
+          <rect x="17" y="15" width="9" height="34" rx="4.5" fill="#fff"/>
+          <rect x="30" y="15" width="9" height="23" rx="4.5" fill="#fff"/>
+          <circle cx="34.5" cy="44.5" r="4.5" fill="#a7f3d0"/>
+          <rect x="43" y="21" width="6" height="28" rx="3" fill="#fff" fill-opacity="0.65"/>
+        </svg>
+        <span class="nav-logo-text">青简</span>
+      </a>
+
+      <nav class="nav-actions" aria-label="主导航">
+        <a class="nav-link" href="#rules">规则</a>
+        <a class="nav-link" href="./studio.html#lookup">查询</a>
+        <button class="nav-link" type="button" data-trigger="practice" aria-expanded="false" aria-controls="nav-practice">练习</button>
+        <a class="nav-link nav-link-accent" href="#ecosystem">生态下载</a>
+        <button class="nav-menu-btn" type="button" data-trigger="more" aria-label="更多导航与主题" aria-expanded="false" aria-controls="nav-more">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="5" cy="12" r="1.75"></circle>
+            <circle cx="12" cy="12" r="1.75"></circle>
+            <circle cx="19" cy="12" r="1.75"></circle>
+          </svg>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Dropdown 1: Practice & Tools -->
+    <div id="nav-practice" class="nav-dropdown" data-open="false" aria-hidden="true">
+      <div class="nav-panel">
+        <section>
+          <h2 class="nav-cat-tag">零安装体验</h2>
+          <div class="nav-panel-list">
+            <a class="nav-panel-link" href="./studio.html#type">
+              <strong>在线自由试打</strong>
+              <span>全量 10.2 万字 + 20 万词实时输入</span>
+            </a>
+            <a class="nav-panel-link" href="./studio.html#lookup">
+              <strong>查字与整句拆解</strong>
+              <span>秒查 612 字根拆分、大/小码与同重桶</span>
+            </a>
+            <a class="nav-panel-link" href="./studio.html#roots">
+              <strong>交互式字根全表</strong>
+              <span>按字高亮、小码反查与高频例字</span>
+            </a>
+          </div>
+        </section>
+        <section>
+          <h2 class="nav-cat-tag violet">进阶与评测</h2>
+          <div class="nav-panel-list">
+            <a class="nav-panel-link" href="./studio.html#practice">
+              <strong>赛文跟打练习</strong>
+              <span>内置《冰灯》等 6 篇文段，边打边看拆根</span>
+            </a>
+            <a class="nav-panel-link" href="./studio.html#family">
+              <strong>双方案全景总览</strong>
+              <span>鸣玉简 / 和鸣繁完整盲测与指标对比</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Dropdown 2: More Links & Theme -->
+    <div id="nav-more" class="nav-dropdown" data-open="false" aria-hidden="true">
+      <div class="nav-panel">
+        <section>
+          <h2 class="nav-cat-tag">源码与配置</h2>
+          <div class="nav-panel-list">
+            <a class="nav-panel-link" target="_blank" rel="noreferrer" href="https://github.com/RigelNana/rime">
+              <strong>Rime 跨平台配置库</strong>
+              <span>小狼毫 / 鼠须管 / 元书 / Fcitx5</span>
+              <span class="nav-ext">↗</span>
+            </a>
+            <a class="nav-panel-link" target="_blank" rel="noreferrer" href="https://github.com/RigelNana/rime/archive/refs/heads/main.zip">
+              <strong>直接下载 ZIP 方案包</strong>
+              <span>解压即用，内置 ReverseDb 内核</span>
+              <span class="nav-ext">↗</span>
+            </a>
+            <a class="nav-panel-link" target="_blank" rel="noreferrer" href="https://github.com/RigelNana/qingjian">
+              <strong>青简官网仓库</strong>
+              <span>GitHub Pages 静态站点源码</span>
+              <span class="nav-ext">↗</span>
+            </a>
+          </div>
+        </section>
+        <section>
+          <h2 class="nav-cat-tag violet">上游开源生态</h2>
+          <div class="nav-panel-list">
+            <a class="nav-panel-link" target="_blank" rel="noreferrer" href="https://github.com/hanzi-chai/hanzi-chai">
+              <strong>hanzi-chai</strong>
+              <span>汉字字形拆分基础数据</span>
+              <span class="nav-ext">↗</span>
+            </a>
+            <a class="nav-panel-link" target="_blank" rel="noreferrer" href="https://github.com/hanzi-chai/libchai">
+              <strong>libchai</strong>
+              <span>开源算码与评测算法库</span>
+              <span class="nav-ext">↗</span>
+            </a>
+            <a class="nav-panel-link" target="_blank" rel="noreferrer" href="https://rime.im/">
+              <strong>Rime 中州韵</strong>
+              <span>跨平台开源输入法引擎</span>
+              <span class="nav-ext">↗</span>
+            </a>
+          </div>
+        </section>
+        <div class="nav-panel-footer">
+          <div class="nav-ver-badge">
+            <span class="nav-ver-dot"></span>
+            <span>青简 v2 · 鸣玉简 / 和鸣繁</span>
+          </div>
+          <div class="theme-picker" title="切换界面外观">
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+            <span id="theme-label">跟随系统</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+            <select id="theme-select" aria-label="切换主题">
+              <option value="light">浅色</option>
+              <option value="dark">深色</option>
+              <option value="system">跟随系统</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== HERO SECTION ==================== -->
+<header class="hero-header">
+  <div class="hero-beams">
+    <div class="hero-grid"></div>
+  </div>
+  <div class="hero-fade-bottom"></div>
+
+  <div class="hero-top">
+    <h1 class="hero-title-accent">青简输入法</h1>
+    <h1 class="hero-title-main">也许会是最适合你的形码方案</h1>
+    <p class="hero-subtitle" id="hero-typewriter" aria-label="一款26键、612大字根、零查表音托、10万全集的高性能中文形码方案⌨">
+      一款<span class="hl-sky">26键</span>、<span class="hl-sky">612大字根</span>、<span class="hl-sky">零查表音托</span>、<span class="hl-sky">10万全集</span>的高性能中文形码方案⌨
+    </p>
+
+    <div class="hero-ctas">
+      <a class="cta-btn" data-magnetic="true" href="#rules">快速入门</a>
+      <a class="cta-btn primary" data-magnetic="true" href="./studio.html#type">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+          <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"></path>
+        </svg>
+        <span>在线试打</span>
+        <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"></path>
+        </svg>
+      </a>
+      <a class="cta-btn" data-magnetic="true" href="./studio.html#lookup">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7.5"></circle>
+          <path d="m21 21-4.8-4.8"></path>
+        </svg>
+        <span>拆分查询</span>
+        <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- 6 Liquid-Glass Feature Cards -->
+  <div class="hero-features-wrap">
+    <ul class="hero-features">
+      <li>
+        <div class="glass-card feature-card-inner" data-interactive="true">
+          <article class="glass-content">
+            <div class="feature-head">
+              <span class="glass-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456Z"></path>
+                </svg>
+              </span>
+              <h2>极致低重码</h2>
+            </div>
+            <p class="feature-desc">前 3500 常用字全码严格零重码，20 万词库词重仅 5.80%，告别拼音的「你说我猜」，实现遣词用字自由。</p>
+          </article>
+        </div>
+      </li>
+      <li>
+        <div class="glass-card feature-card-inner" data-interactive="true">
+          <article class="glass-content">
+            <div class="feature-head">
+              <span class="glass-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10.05 4.575a1.575 1.575 0 1 0-3.15 0v3m3.15-3v-1.5a1.575 1.575 0 0 1 3.15 0v1.5m-3.15 0 .075 5.925m3.075.75V4.575m0 0a1.575 1.575 0 0 1 3.15 0V15M6.9 7.575a1.575 1.575 0 1 0-3.15 0v8.175a6.75 6.75 0 0 0 6.75 6.75h2.018a5.25 5.25 0 0 0 3.712-1.538l1.732-1.732a5.25 5.25 0 0 0 1.538-3.712l.003-2.024a1.575 1.575 0 1 0-2.228-2.228"></path>
+                </svg>
+              </span>
+              <h2>舒适的手感</h2>
+            </div>
+            <p class="feature-desc">Rust 模拟退火针对真实词频重排字根，字均当量低至 1.325，左右互击率 59.7%，大幅压低跨排与连击。</p>
+          </article>
+        </div>
+      </li>
+      <li>
+        <div class="glass-card feature-card-inner" data-interactive="true">
+          <article class="glass-content">
+            <div class="feature-head">
+              <span class="glass-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m10.5 21 5.25-11.25L21 21m-9-3h7.5M3 5.621a48.474 48.474 0 0 1 6-.371m0 0c1.12 0 2.233.038 3.334.114M9 5.25V3m3.334 2.364C11.176 10.658 7.69 15.08 3 17.502"></path>
+                </svg>
+              </span>
+              <h2>十万大字集</h2>
+            </div>
+            <p class="feature-desc">完整收录 102,389 汉字直达 CJK 扩展全集；鸣玉简与和鸣繁百分百共享简体键位，生僻字与繁体典籍皆零缺字。</p>
+          </article>
+        </div>
+      </li>
+      <li>
+        <div class="glass-card feature-card-inner" data-interactive="true">
+          <article class="glass-content">
+            <div class="feature-head">
+              <span class="glass-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 18v-5.25m0 0a6.01 6.01 0 0 0 1.5-.189m-1.5.189a6.01 6.01 0 0 1-1.5-.189m3.75 7.478a12.06 12.06 0 0 1-4.5 0m3.75 2.383a14.406 14.406 0 0 1-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 1 0-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"></path>
+                </svg>
+              </span>
+              <h2>零查表音托</h2>
+            </div>
+            <p class="feature-desc">612 提纯大字根平均每字仅拆 1.89 根；94.6% 小码直觉取读音首字母，无读音部件按五笔首笔兜底，无需背小码表。</p>
+          </article>
+        </div>
+      </li>
+      <li>
+        <div class="glass-card feature-card-inner" data-interactive="true">
+          <article class="glass-content">
+            <div class="feature-head">
+              <span class="glass-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"></path>
+                </svg>
+              </span>
+              <h2>多样的输入方式</h2>
+            </div>
+            <p class="feature-desc">字词均衡混输、纯单字、可选 6000 空三码高频简词，Rime 内一键热切出简不出全 / 出简让全与字集遮罩。</p>
+          </article>
+        </div>
+      </li>
+      <li>
+        <div class="glass-card feature-card-inner" data-interactive="true">
+          <article class="glass-content">
+            <div class="feature-head">
+              <span class="glass-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918"></path>
+                </svg>
+              </span>
+              <h2>极速全平台生态</h2>
+            </div>
+            <p class="feature-desc">网页离线体验馆即开即练，Rime 原生 C++ 映射内核切方案仅 8 ms，支持 Win、macOS、iOS、Android 与 Linux。</p>
+          </article>
+        </div>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<!-- ==================== MAIN EDITORIAL FLOW ==================== -->
+<main class="main-flow">
+
+  <!-- SECTION 1: ZERO-TABLE PHONETIC RULES & INTERACTIVE DEMO -->
+  <section id="rules" class="sec-container">
+    <h2 class="sec-heading">零查表音托，拆得少、记得快</h2>
+    <p class="sec-lead">
+      青简采用<strong>大字根 + 纯音托双码</strong>设计：<strong>612 个提纯大字根</strong>覆盖绝大部分常用偏旁，日常行文中平均每字仅需拆 <strong>1.89 根</strong>，彻底告别在复杂拆分上耗费精力。字根<strong>94.6% 的小码直接取读音首字母</strong>，剩余 5.4% 无独立读音的笔画散件统一按首笔（<code>横h 竖s 撇p 点d 折z</code>）兜底，无需背诵任何小码对照表，配合 <a href="./studio.html#practice">在线赛文跟打器</a> 即可在真实打字中形成肌肉记忆。
+    </p>
+
+    <div class="glass-card demo-stage">
+      <div class="glass-content">
+        <div class="formula-strip">
+          <div class="formula-pill">
+            <span class="fp-k">一码根（成字根）</span>
+            <span class="fp-v">大码 · 小码 · 首笔</span>
+          </div>
+          <div class="formula-pill">
+            <span class="fp-k">两根字（最常见）</span>
+            <span class="fp-v">大1 · 大2 · 小1 · 小2</span>
+          </div>
+          <div class="formula-pill">
+            <span class="fp-k">三根字</span>
+            <span class="fp-v">大1 · 大2 · 大3 · 末小</span>
+          </div>
+          <div class="formula-pill">
+            <span class="fp-k">四根及以上</span>
+            <span class="fp-v">大1 · 大2 · 大3 · 末大</span>
+          </div>
+        </div>
+
+        <div class="ex-tabs" id="ex-tabs" role="tablist" aria-label="取码示例切换"></div>
+
+        <div class="ex-board" id="ex-board"></div>
+
+        <div class="s1-strip">
+          <div class="s1-head">
+            <span><strong>26 一简高频键位</strong>（单键即出，覆盖 <strong>58.5%</strong> 日常用字频；前 3500 字 <strong>84.5%</strong> 只需 ≤3 码）</span>
+            <a href="./studio.html#lookup" style="color:var(--accent);font-weight:650">去查字馆查任意字 →</a>
+          </div>
+          <div class="s1-keys" id="s1-keys"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: SCHEME INTRO + 612 HD ROOT CHART -->
+  <div class="section-beams-band" id="intro">
+    <section class="sec-container" style="padding-bottom:4.5rem">
+      <h2 class="sec-heading">青简方案简介</h2>
+      <p class="sec-lead">
+        青简是面向现代中文输入重塑的 <strong>26 键四码定长形码丛</strong>。所有编码完全落在 26 个英文字母键内，无需占领标点与数字键，支持第四码唯一自动顶屏，单字与词组通过分级护栏自然混输，避免生僻词压制高频单字。
+      </p>
+      <p class="sec-lead">
+        字根采用双编码体系：主码（大码）经多轮模拟退火与真实亿级语料联合寻优，小码严格遵循音托零查表规则。612 提纯字根按同源形近归并为 <strong>466 组（平均每键 17.9 组）</strong>，并提供<strong>鸣玉简</strong>与<strong>和鸣繁</strong>双璧方案，满足纯简体与简繁混打全部场景。
+      </p>
+
+      <div class="glass-card chart-frame">
+        <div class="glass-content">
+          <button type="button" class="chart-btn" id="open-chart-lb" aria-label="点击放大查看青简 612 字根全图">
+            <img src="./assets/qingjian_v2_mingyu_chart.png" alt="青简输入法·鸣玉 v2 612 提纯大字根全图" loading="lazy" />
+            <span class="chart-zoom-hint">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3M11 8v6M8 11h6"></path>
+              </svg>
+              点击放大高清字根全图
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="scheme-duo">
+        <div class="glass-card scheme-card" data-interactive="true">
+          <div class="glass-content">
+            <div class="scheme-card-top">
+              <h3>青简·鸣玉简 <span style="font-weight:500;font-size:.82rem;color:var(--ink-3)">mingyu</span></h3>
+              <span class="scheme-badge">简体旗舰 · 默认推荐</span>
+            </div>
+            <p>内置 <strong>20 万现代+书面双优精炼简体词库</strong>（已剔除明星与噪声词条），前 3500 字严格 0 重码、20 万出简不出全词重仅 <strong>5.80%</strong>；可选开启 <strong>6000 条空三码零冲突高频简词</strong>。</p>
+          </div>
+        </div>
+        <div class="glass-card scheme-card" data-interactive="true">
+          <div class="glass-content">
+            <div class="scheme-card-top">
+              <h3>青简·和鸣繁 <span style="font-weight:500;font-size:.82rem;color:var(--ink-3)">heming</span></h3>
+              <span class="scheme-badge trad">简繁同打 · 零迁移成本</span>
+            </div>
+            <p>与鸣玉简 <strong>100% 共享简体键位</strong>，仅增设 <strong>15 组独立繁体偏旁</strong>（車頁貝糹馬見門長來鳥魚烏戸飛齒），额外集成 <strong>4 万独立繁词</strong>（合计 24 万词），简繁同屏混输无切换。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- SECTION 3: LOW DUPLICATES & 1.17B CORPUS BENCHMARK -->
+  <section id="benchmark" class="sec-container" style="padding-top:1rem">
+    <h2 class="sec-heading">低重码、十亿级语料实测领先</h2>
+    <p class="sec-lead">
+      我们在涵盖综合网页、百科知识、网文小说、新闻资讯、财经年报、政务时评、法律裁判、知乎问答与科技专利的 <strong>11.68 亿字 × 9 大领域语料</strong>上，联合本机与 GitHub 官方仓库共 <strong>60 套真实输入法</strong>进行了全口径实机评测。无论官版字词混输还是统一白霜 16 万词控制变量布局横评，青简均在<strong>码长、当量与差指法</strong>上全面领先。<a href="./studio.html#family">查看完整盲测表 →</a>
+    </p>
+
+    <div class="kpi-row">
+      <div class="glass-card kpi-card" data-interactive="true">
+        <div class="glass-content">
+          <div class="kpi-val">0 重码</div>
+          <div class="kpi-label">前 3500 常用字</div>
+          <div class="kpi-sub">84.5% 常用字 ≤3 码</div>
+        </div>
+      </div>
+      <div class="glass-card kpi-card" data-interactive="true">
+        <div class="glass-content">
+          <div class="kpi-val">1.996</div>
+          <div class="kpi-label">11.68 亿字实测码长</div>
+          <div class="kpi-sub">纯四码 2.020 · 和鸣 2.023</div>
+        </div>
+      </div>
+      <div class="glass-card kpi-card" data-interactive="true">
+        <div class="glass-content">
+          <div class="kpi-val">1.325</div>
+          <div class="kpi-label">键位当量</div>
+          <div class="kpi-sub">左右互击 59.7% · 差指 15.7%</div>
+        </div>
+      </div>
+      <div class="glass-card kpi-card" data-interactive="true">
+        <div class="glass-content">
+          <div class="kpi-val">8.1 ms</div>
+          <div class="kpi-label">Rime 方案切换</div>
+          <div class="kpi-sub">C++ mmap ReverseDb 内核</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass-card bench-card">
+      <div class="glass-content">
+        <div class="bench-head">
+          <div class="bench-tabs" role="tablist" aria-label="切换评测口径">
+            <button type="button" class="bench-tab active" data-bench="real">官方 Rime 实机横评（11.68 亿字）</button>
+            <button type="button" class="bench-tab" data-bench="ctrl">同白霜 16 万词纯布局对比</button>
+          </div>
+          <span class="bench-note" id="bench-note">综合总码长（越短越好）· 附选重/千字、字均当量与差指法</span>
+        </div>
+        <div class="bench-list" id="bench-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: CROSS-PLATFORM ECOSYSTEM -->
+  <section id="ecosystem" class="eco-section">
+    <div class="eco-beams"></div>
+    <div class="eco-fade"></div>
+
+    <div class="eco-inner">
+      <h2 class="sec-heading">跨平台、开箱即用的生态</h2>
+      <p class="sec-lead">
+        青简原生构建于开源 <strong>Rime（中州韵）</strong>引擎之上，内置 <code>ReverseDb</code> 高速反查引擎与零卡顿遮罩架构：支持 <code>Ctrl+J</code> 随时开启/关闭拆根注释、<code>Ctrl+Shift+O</code> 实时切换鸣玉简/和鸣繁、通规/十万全集与 6000 简词开关。
+      </p>
+      <p class="sec-lead">
+        点击下方任意平台，即可获取对应的部署命令与一键配置包，在所有设备上流畅享受青简打字体验。
+      </p>
+
+      <div class="os-row" id="os-row" role="tablist" aria-label="选择操作系统平台">
+        <button type="button" class="os-card active" data-os="windows">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3 5.55 10.95 4.4v7.05H3V5.55Zm8.95-1.29L21 3v8.45h-9.05V4.26ZM3 12.55h7.95v7.05L3 18.45v-5.9Zm8.95 0H21V21l-9.05-1.26v-7.19Z"></path>
+          </svg>
+          <span>Windows</span>
+          <small>小狼毫 Weasel</small>
+        </button>
+        <button type="button" class="os-card" data-os="macos">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M16.52 12.66c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.19-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.1 8.78.73 1.06 1.6 2.25 2.75 2.2 1.1-.04 1.52-.71 2.86-.71 1.33 0 1.71.71 2.88.69 1.19-.02 1.94-1.08 2.67-2.14.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.32-.89-2.34-3.53ZM14.34 6.1c.61-.74 1.02-1.76.91-2.79-.88.04-1.95.59-2.58 1.32-.56.65-1.06 1.7-.92 2.7.98.08 1.98-.5 2.59-1.23Z"></path>
+          </svg>
+          <span>macOS</span>
+          <small>鼠须管 Squirrel</small>
+        </button>
+        <button type="button" class="os-card" data-os="ios">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="2.5" width="12" height="19" rx="3"></rect>
+            <path d="M10.5 5.5h3M11 18.5h2"></path>
+          </svg>
+          <span>iOS</span>
+          <small>元书 / Hamster</small>
+        </button>
+        <button type="button" class="os-card" data-os="android">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.523 15.341a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm-11.046 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm11.405-6.02 1.997-3.46a.416.416 0 0 0-.152-.567.416.416 0 0 0-.568.152L17.137 8.95A12.14 12.14 0 0 0 12 7.82c-1.85 0-3.59.406-5.137 1.13L4.84 5.446a.416.416 0 0 0-.568-.152.416.416 0 0 0-.152.567l1.997 3.46C2.688 11.186.343 14.658 0 18.76h24c-.344-4.102-2.688-7.574-6.118-9.439Z"></path>
+          </svg>
+          <span>Android</span>
+          <small>同文 Trime</small>
+        </button>
+        <button type="button" class="os-card" data-os="linux">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="4 17 10 11 4 5"></polyline>
+            <line x1="12" y1="19" x2="20" y2="19"></line>
+          </svg>
+          <span>Linux</span>
+          <small>Fcitx5-Rime</small>
+        </button>
+      </div>
+
+      <div class="glass-card deploy-panel" id="deploy-panel"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="site-footer">
+  <div class="footer-cols">
+    <div class="footer-col">
+      <h3>开始</h3>
+      <ul>
+        <li><a href="#rules">快速入门与规则</a></li>
+        <li><a href="#intro">612 字根与双方案</a></li>
+        <li><a href="#benchmark">11.68 亿字实测横评</a></li>
+        <li><a href="#ecosystem">全平台安装指南</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>在线体验馆</h3>
+      <ul>
+        <li><a href="./studio.html#type">自由试打（零安装）</a></li>
+        <li><a href="./studio.html#practice">赛文跟打练习（冰灯）</a></li>
+        <li><a href="./studio.html#lookup">单字与整句拆分查询</a></li>
+        <li><a href="./studio.html#roots">交互式 612 字根全表</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>方案与资源</h3>
+      <ul>
+        <li><a href="./studio.html#family">鸣玉简 / 和鸣繁对比</a></li>
+        <li><a href="#intro" id="footer-open-chart">查看高清字根全图</a></li>
+        <li><a target="_blank" rel="noreferrer" href="https://github.com/RigelNana/rime">Rime 跨平台配置库 ↗</a></li>
+        <li><a target="_blank" rel="noreferrer" href="https://github.com/RigelNana/rime/archive/refs/heads/main.zip">下载最新 ZIP 方案包 ↗</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>开源与致谢</h3>
+      <ul>
+        <li><a target="_blank" rel="noreferrer" href="https://github.com/RigelNana/qingjian">青简官网源码 ↗</a></li>
+        <li><a target="_blank" rel="noreferrer" href="https://github.com/hanzi-chai/hanzi-chai">hanzi-chai 字形库 ↗</a></li>
+        <li><a target="_blank" rel="noreferrer" href="https://github.com/hanzi-chai/libchai">libchai 算码库 ↗</a></li>
+        <li><a target="_blank" rel="noreferrer" href="https://rime.im/">Rime 中州韵 ↗</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-brand">
+      <svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="ft-qj" x1="8" y1="56" x2="56" y2="8" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#059669"/>
+            <stop offset="100%" stop-color="#0284c7"/>
+          </linearGradient>
+        </defs>
+        <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#ft-qj)"/>
+        <rect x="17" y="15" width="9" height="34" rx="4.5" fill="#fff"/>
+        <rect x="30" y="15" width="9" height="23" rx="4.5" fill="#fff"/>
+        <circle cx="34.5" cy="44.5" r="4.5" fill="#a7f3d0"/>
+        <rect x="43" y="21" width="6" height="28" rx="3" fill="#fff" fill-opacity="0.65"/>
+      </svg>
+      <span>青简输入法 · Qingjian v2</span>
+    </div>
+    <div>612 提纯大字根 · 零查表音托四码定长形码输入法丛</div>
+  </div>
+</footer>
+
+<!-- ==================== ROOT CHART LIGHTBOX ==================== -->
+<div class="lightbox" id="chart-lightbox" data-open="false" aria-hidden="true" role="dialog" aria-label="高清字根全图预览">
+  <img class="lightbox-img" src="./assets/qingjian_v2_mingyu_chart.png" alt="青简输入法·鸣玉 v2 612 字根高清全图" />
+  <div class="lightbox-bar">
+    <a class="lb-btn" href="./assets/qingjian_v2_mingyu_chart.png" download="qingjian_v2_mingyu_chart.png">下载高清 PNG 原图</a>
+    <a class="lb-btn" href="./studio.html#roots">打开交互式可搜索字根表 →</a>
+    <button type="button" class="lb-btn" id="close-chart-lb">关闭预览 (Esc)</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  /* ==================== 1. TYPEWRITER SUBTITLE ==================== */
+  const twEl = document.getElementById("hero-typewriter");
+  if (twEl && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const segments = [
+      { t: "一款", hl: false },
+      { t: "26键", hl: true },
+      { t: "、", hl: false },
+      { t: "612大字根", hl: true },
+      { t: "、", hl: false },
+      { t: "零查表音托", hl: true },
+      { t: "、", hl: false },
+      { t: "10万全集", hl: true },
+      { t: "的高性能中文形码方案⌨", hl: false },
+    ];
+    const chars = [];
+    for (const seg of segments) {
+      for (const ch of [...seg.t]) chars.push({ ch, hl: seg.hl });
+    }
+    const base = 240;
+    const step = 38;
+    twEl.innerHTML = chars.map((item, idx) => {
+      const last = idx === chars.length - 1 ? ' data-last="true"' : "";
+      const cls = item.hl ? "typed-ch hl-sky" : "typed-ch";
+      return `<span class="${cls}"${last} style="--type-delay:${base + idx * step}ms;--caret-duration:95ms">${item.ch}</span>`;
+    }).join("");
+  }
+
+  /* ==================== 2. NAVBAR DROPDOWNS & THEME ==================== */
+  const triggers = document.querySelectorAll("[data-trigger]");
+  const dropdowns = {
+    practice: document.getElementById("nav-practice"),
+    more: document.getElementById("nav-more"),
+  };
+  function closeAllDrops() {
+    for (const k of Object.keys(dropdowns)) {
+      dropdowns[k].setAttribute("data-open", "false");
+      dropdowns[k].setAttribute("aria-hidden", "true");
+    }
+    triggers.forEach((b) => b.setAttribute("aria-expanded", "false"));
+  }
+  triggers.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const key = btn.dataset.trigger;
+      const isOpen = dropdowns[key].getAttribute("data-open") === "true";
+      closeAllDrops();
+      if (!isOpen) {
+        dropdowns[key].setAttribute("data-open", "true");
+        dropdowns[key].setAttribute("aria-hidden", "false");
+        btn.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".nav-shell")) closeAllDrops();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeAllDrops();
+      closeLightbox();
+    }
+  });
+
+  // Theme management
+  const themeSel = document.getElementById("theme-select");
+  const themeLbl = document.getElementById("theme-label");
+  const THEME_NAMES = { light: "浅色", dark: "深色", system: "跟随系统" };
+  function getSavedTheme() {
+    try {
+      const q = new URLSearchParams(location.search).get("theme");
+      if (q === "light" || q === "dark") return q;
+      const t = localStorage.getItem("qingjian-theme");
+      return t === "light" || t === "dark" ? t : "system";
+    } catch { return "system"; }
+  }
+  function applyTheme(mode, persist = true) {
+    const dark = mode === "dark" || (mode === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.classList.toggle("dark", dark);
+    if (themeSel) themeSel.value = mode;
+    if (themeLbl) themeLbl.textContent = THEME_NAMES[mode] || "跟随系统";
+    if (persist) {
+      try {
+        if (mode === "system") localStorage.removeItem("qingjian-theme");
+        else localStorage.setItem("qingjian-theme", mode);
+      } catch {}
+    }
+  }
+  applyTheme(getSavedTheme(), false);
+  themeSel?.addEventListener("change", () => applyTheme(themeSel.value, true));
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+    if (getSavedTheme() === "system") applyTheme("system", false);
+  });
+
+  /* ==================== 3. MAGNETIC CTAs & GLASS SHINE ==================== */
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.querySelectorAll('[data-interactive="true"]').forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        const x = ((e.clientX - r.left) / r.width) * 100;
+        const y = ((e.clientY - r.top) / r.height) * 100;
+        card.style.setProperty("--glass-x", x.toFixed(1) + "%");
+        card.style.setProperty("--glass-y", y.toFixed(1) + "%");
+      });
+    });
+    document.querySelectorAll('[data-magnetic="true"]').forEach((el) => {
+      el.addEventListener("pointermove", (e) => {
+        const r = el.getBoundingClientRect();
+        const dx = ((e.clientX - r.left) / r.width - 0.5) * 8;
+        const dy = ((e.clientY - r.top) / r.height - 0.5) * 6;
+        el.style.translate = `${dx.toFixed(1)}px ${dy.toFixed(1)}px`;
+      });
+      el.addEventListener("pointerleave", () => {
+        el.style.translate = "0px 0px";
+      });
+    });
+  }
+
+  /* ==================== 4. INTERACTIVE CODING RULE EXAMPLES ==================== */
+  const EXAMPLES = [
+    {
+      label: "清 · 两根",
+      glyph: "清",
+      roots: [
+        { g: "氵", code: "v · s", note: "大码v / 水s" },
+        { g: "青", code: "a · q", note: "大码a / 青q" },
+      ],
+      full: "vasq",
+      short: "二简 va",
+      rule: "两根字取【大1 + 大2 + 小1 + 小2】→ v + a + s(水) + q(青)",
+      q: "清",
+    },
+    {
+      label: "我 · 成字根",
+      glyph: "我",
+      roots: [
+        { g: "我", code: "e · w · p", note: "大码e / 我w / 首笔撇p" },
+      ],
+      full: "ewp",
+      short: "一简 e",
+      rule: "成字根（一码根）取【大码 + 音托小码 + 首笔】→ e + w(我) + p(撇)",
+      q: "我",
+    },
+    {
+      label: "你 · 两根",
+      glyph: "你",
+      roots: [
+        { g: "亻", code: "i · r", note: "大码i / 人r" },
+        { g: "尔", code: "e · e", note: "大码e / 尔e" },
+      ],
+      full: "iere",
+      short: "一简 i",
+      rule: "两根字【大1大2小1小2】→ iere；常用人称高频直出「一简 i」",
+      q: "你",
+    },
+    {
+      label: "简 · 三根",
+      glyph: "简",
+      roots: [
+        { g: "⺮", code: "w · z", note: "大码w" },
+        { g: "门", code: "l · m", note: "大码l" },
+        { g: "日", code: "z · r", note: "大码z / 末小日r" },
+      ],
+      full: "wlzr",
+      short: "三简 wlz",
+      rule: "三根字取【大1 + 大2 + 大3 + 末小】→ w + l + z + r(日)",
+      q: "简",
+    },
+    {
+      label: "舞 · 四根",
+      glyph: "舞",
+      roots: [
+        { g: "𠂉", code: "w", note: "大1" },
+        { g: "卌", code: "s", note: "大2" },
+        { g: "一", code: "r", note: "大3" },
+        { g: "舛", code: "o", note: "末大" },
+      ],
+      full: "wsro",
+      short: "三简 wsr",
+      rule: "四根及以上取【大1 + 大2 + 大3 + 末大】，全程不取小码 → wsro",
+      q: "舞",
+    },
+    {
+      label: "中国 · 词组",
+      glyph: "中国",
+      roots: [
+        { g: "中", code: "b z", note: "首字前2码 (bzs)" },
+        { g: "国", code: "c s", note: "次字前2码 (csvd)" },
+      ],
+      full: "bzcs",
+      short: "空三简词 bzc",
+      rule: "二字词各取前两码（2+2）；开启「简词」开关后空三码直出 bzc",
+      q: "中国",
+    },
+    {
+      label: "输入法 · 三字词",
+      glyph: "输入法",
+      roots: [
+        { g: "输", code: "c", note: "首字1码" },
+        { g: "入", code: "p", note: "次字1码" },
+        { g: "法", code: "v i", note: "末字2码" },
+      ],
+      full: "cpvi",
+      short: "1+1+2 定长",
+      rule: "三字词取【1+1+2】，四字及以上词取【1+1+1+末1】，统一四码定长",
+      q: "输入法",
+    },
+  ];
+
+  const exTabsEl = document.getElementById("ex-tabs");
+  const exBoardEl = document.getElementById("ex-board");
+  let activeEx = 0;
+  function renderExample(idx) {
+    activeEx = idx;
+    const ex = EXAMPLES[idx];
+    exTabsEl.querySelectorAll(".ex-tab").forEach((b, i) => b.classList.toggle("active", i === idx));
+    const chipsHtml = ex.roots.map((r, i) => `
+      ${i > 0 ? '<span class="root-plus">+</span>' : ""}
+      <div class="root-chip">
+        <span class="rc-g">${r.g}</span>
+        <span class="rc-m">
+          <span class="rc-code">${r.code}</span>
+          <span class="rc-note">${r.note}</span>
+        </span>
+      </div>
+    `).join("");
+    exBoardEl.innerHTML = `
+      <div class="ex-char-box">
+        <div class="ex-big-glyph">${ex.glyph}</div>
+        <div class="ex-roots-flow">${chipsHtml}</div>
+      </div>
+      <div class="ex-result">
+        <div class="ex-codes-row">
+          <span class="code-pill">${ex.full}</span>
+          <span class="code-pill short">${ex.short}</span>
+        </div>
+        <div class="ex-rule-note">${ex.rule} · <a href="./studio.html#lookup?q=${encodeURIComponent(ex.q)}" style="color:var(--accent);font-weight:650">查看详解 →</a></div>
+      </div>
+    `;
+  }
+  exTabsEl.innerHTML = EXAMPLES.map((ex, i) => `<button type="button" class="ex-tab${i === 0 ? " active" : ""}" data-ex="${i}">${ex.label}</button>`).join("");
+  exTabsEl.querySelectorAll(".ex-tab").forEach((b) => b.addEventListener("click", () => renderExample(Number(b.dataset.ex))));
+  renderExample(0);
+
+  // 26 1-code table (verified from audit_shorts_v2.md & live Rime dict)
+  const S1 = [
+    ["a","到"],["b","中"],["c","也"],["d","和"],["e","我"],["f","用"],["g","来"],["h","而"],["i","你"],["j","人"],["k","被"],["l","对"],["m","上"],
+    ["n","从"],["o","就"],["p","都"],["q","在"],["r","的"],["s","了"],["t","这"],["u","是"],["v","为"],["w","年"],["x","与"],["y","后"],["z","时"],
+  ];
+  document.getElementById("s1-keys").innerHTML = S1.map(([k, ch]) => `<div class="s1-k"><code>${k}</code><span>${ch}</span></div>`).join("");
+
+  /* ==================== 5. 11.68亿 BENCHMARK CHART ==================== */
+  const BENCH_DATA = {
+    real: {
+      note: "11.68 亿字 × 9 领域实机官方 Rime 码表（总码长越短越好）",
+      min: 1.85,
+      max: 2.38,
+      rows: [
+        { name: "青简·鸣玉v2 (开简词)", ml: 1.996, dup: "21.3", eq: "2.694", bad: "17.1%", hl: true },
+        { name: "青简·鸣玉v2 (纯四码)", ml: 2.020, dup: "26.3", eq: "2.724", bad: "16.9%", hl: true },
+        { name: "青简·和鸣v2 (简繁混)", ml: 2.023, dup: "29.8", eq: "2.729", bad: "16.9%", hl: true },
+        { name: "宇浩·光华 v3.13", ml: 2.078, dup: "116.0", eq: "2.844", bad: "21.6%" },
+        { name: "虎码官方 (含简词)", ml: 2.083, dup: "27.1", eq: "2.813", bad: "18.9%" },
+        { name: "宇浩·星陈 v3.13", ml: 2.089, dup: "108.7", eq: "2.826", bad: "19.0%" },
+        { name: "蓝三官方", ml: 2.097, dup: "18.8", eq: "2.807", bad: "17.8%" },
+        { name: "虎码官方 (纯字词)", ml: 2.107, dup: "20.2", eq: "2.842", bad: "18.8%" },
+        { name: "白霜五笔86", ml: 2.150, dup: "53.1", eq: "2.978", bad: "27.5%" },
+        { name: "小鹤音形", ml: 2.333, dup: "20.4", eq: "3.178", bad: "20.7%" },
+      ],
+    },
+    ctrl: {
+      note: "控制变量纯布局对比：统一白霜 16 万词 + 统一简码规则（四码形码榜）",
+      min: 1.95,
+      max: 2.16,
+      rows: [
+        { name: "青简·鸣玉v2", ml: 2.040, dup: "21.4", eq: "2.750", bad: "16.9%", hl: true },
+        { name: "蓝宝石", ml: 2.051, dup: "22.0", eq: "2.752", bad: "18.2%" },
+        { name: "虎码", ml: 2.054, dup: "23.6", eq: "2.769", bad: "18.7%" },
+        { name: "张码", ml: 2.059, dup: "30.5", eq: "2.847", bad: "25.8%" },
+        { name: "宇浩·星陈", ml: 2.066, dup: "35.9", eq: "2.789", bad: "19.8%" },
+        { name: "米十五笔", ml: 2.074, dup: "41.0", eq: "2.838", bad: "25.6%" },
+        { name: "宇浩·卿云", ml: 2.075, dup: "35.4", eq: "2.784", bad: "19.7%" },
+        { name: "徐码", ml: 2.076, dup: "35.0", eq: "2.889", bad: "25.0%" },
+        { name: "郑码", ml: 2.123, dup: "63.2", eq: "2.917", bad: "22.5%" },
+      ],
+    },
+  };
+
+  const benchList = document.getElementById("bench-list");
+  const benchNote = document.getElementById("bench-note");
+  function renderBench(key) {
+    const ds = BENCH_DATA[key];
+    benchNote.textContent = ds.note;
+    document.querySelectorAll(".bench-tab").forEach((b) => b.classList.toggle("active", b.dataset.bench === key));
+    benchList.innerHTML = ds.rows.map((r) => {
+      const pct = Math.max(18, Math.min(100, ((r.ml - ds.min) / (ds.max - ds.min)) * 82 + 18));
+      return `
+        <div class="bench-row${r.hl ? " hl" : ""}">
+          <div class="bench-name" title="${r.name}">${r.name}</div>
+          <div class="bench-track"><div class="bench-fill" style="width:${pct.toFixed(1)}%"></div></div>
+          <div class="bench-stats">
+            <span class="b-ml">${r.ml.toFixed(3)}</span>
+            <span title="选重/千字">重 ${r.dup}</span>
+            <span title="差指法率">差 ${r.bad}</span>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+  document.querySelectorAll(".bench-tab").forEach((b) => b.addEventListener("click", () => renderBench(b.dataset.bench)));
+  renderBench("real");
+
+  /* ==================== 6. CROSS-PLATFORM DEPLOY GUIDE ==================== */
+  const OS_GUIDES = {
+    windows: {
+      title: "Windows · 小狼毫 (Weasel)",
+      sub: "内置完整青简词库、Lua 遮罩过滤器与 ReverseDb 高速拆根反查，切方案仅 ~8 ms",
+      cmd: "git clone https://github.com/RigelNana/rime.git %APPDATA%\\Rime && \"%ProgramFiles(x86)%\\Rime\\weasel-0.16.3\\WeaselDeployer.exe\" /deploy",
+      tip: "安装小狼毫后克隆配置到 %APPDATA%\\Rime 并重新部署，按 F4 选择「青简输入法丛」即可开打。",
+    },
+    macos: {
+      title: "macOS · 鼠须管 (Squirrel)",
+      sub: "与 Windows 100% 同源配置，原生支持 Apple Silicon 与 Intel Mac",
+      cmd: "git clone https://github.com/RigelNana/rime.git ~/Library/Rime",
+      tip: "克隆到 ~/Library/Rime 后，点击顶部菜单栏鼠须管图标选择「重新部署」，按 Ctrl+` 切换至青简。",
+    },
+    ios: {
+      title: "iOS / iPadOS · 元书 / 仓输入法 (Hamster)",
+      sub: "直接导入 GitHub main.zip 配置包，移动端同样享受 20 万双优词与四码顶屏",
+      cmd: "https://github.com/RigelNana/rime/archive/refs/heads/main.zip",
+      tip: "在元书 / Hamster 中点击「导入 ZIP 方案包」并重新部署，即可启用青简·鸣玉简与和鸣繁。",
+    },
+    android: {
+      title: "Android · 同文输入法 (Trime)",
+      sub: "将配置仓库放入 /sdcard/rime 目录后一键部署即可使用",
+      cmd: "git clone https://github.com/RigelNana/rime.git /sdcard/rime",
+      tip: "也可直接下载 ZIP 解压至手机根目录 rime/ 文件夹，打开同文触发「重新部署」。",
+    },
+    linux: {
+      title: "Linux · Fcitx5-Rime / IBus-Rime",
+      sub: "支持 Wayland / X11 主流发行版，开箱即享完整字集与快捷开关",
+      cmd: "git clone https://github.com/RigelNana/rime.git ~/.local/share/fcitx5/rime",
+      tip: "IBus-Rime 用户请克隆至 ~/.config/ibus/rime，随后重启输入法或右键触发部署。",
+    },
+  };
+
+  const deployPanel = document.getElementById("deploy-panel");
+  function renderOs(osKey) {
+    const g = OS_GUIDES[osKey];
+    document.querySelectorAll(".os-card").forEach((c) => c.classList.toggle("active", c.dataset.os === osKey));
+    deployPanel.innerHTML = `
+      <div class="glass-content">
+        <div class="deploy-top">
+          <div>
+            <h3 class="deploy-title">${g.title}</h3>
+            <p class="deploy-sub">${g.sub}</p>
+          </div>
+        </div>
+        <div class="code-box">
+          <code>${g.cmd}</code>
+          <button type="button" class="copy-btn" id="copy-deploy-cmd">复制</button>
+        </div>
+        <div class="deploy-actions">
+          <span>${g.tip}</span>
+          <div class="deploy-links">
+            <a class="mini-link accent" href="./studio.html#type">先在网页试打 →</a>
+            <a class="mini-link" target="_blank" rel="noreferrer" href="https://github.com/RigelNana/rime/archive/refs/heads/main.zip">下载 ZIP 包</a>
+            <a class="mini-link" target="_blank" rel="noreferrer" href="https://github.com/RigelNana/rime">GitHub 仓库 ↗</a>
+          </div>
+        </div>
+      </div>
+    `;
+    document.getElementById("copy-deploy-cmd").addEventListener("click", (e) => {
+      const btn = e.currentTarget;
+      navigator.clipboard?.writeText(g.cmd);
+      btn.textContent = "已复制 ✓";
+      setTimeout(() => { btn.textContent = "复制"; }, 1400);
+    });
+  }
+  document.querySelectorAll(".os-card").forEach((c) => c.addEventListener("click", () => renderOs(c.dataset.os)));
+  renderOs("windows");
+
+  /* ==================== 7. ROOT CHART LIGHTBOX ==================== */
+  const lb = document.getElementById("chart-lightbox");
+  function openLightbox() {
+    lb.setAttribute("data-open", "true");
+    lb.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+  function closeLightbox() {
+    if (lb.getAttribute("data-open") !== "true") return;
+    lb.setAttribute("data-open", "false");
+    lb.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+  document.getElementById("open-chart-lb").addEventListener("click", openLightbox);
+  document.getElementById("footer-open-chart").addEventListener("click", (e) => {
+    e.preventDefault();
+    openLightbox();
+  });
+  document.getElementById("close-chart-lb").addEventListener("click", closeLightbox);
+  lb.addEventListener("click", (e) => {
+    if (e.target === lb) closeLightbox();
+  });
+})();
+</script>
+</body>
+</html>

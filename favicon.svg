@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="qj-bg" x1="8" y1="56" x2="56" y2="8" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="55%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="qj-shine" x1="12" y1="8" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#qj-bg)"/>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#qj-shine)"/>
+  <rect x="4.75" y="4.75" width="54.5" height="54.5" rx="15.25" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.5"/>
+  <!-- Stylized bamboo slip & jade keycap glyph -->
+  <rect x="17" y="15" width="9" height="34" rx="4.5" fill="#ffffff" fill-opacity="0.95"/>
+  <rect x="30" y="15" width="9" height="23" rx="4.5" fill="#ffffff" fill-opacity="0.95"/>
+  <circle cx="34.5" cy="44.5" r="4.5" fill="#a7f3d0"/>
+  <rect x="43" y="21" width="6" height="28" rx="3" fill="#ffffff" fill-opacity="0.62"/>
+</svg>
