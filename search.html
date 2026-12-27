@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>拆分查询 — 青简输入法</title>
+<meta name="description" content="输入任意汉字、词句或 1~4 位编码，即时查看青简输入法（鸣玉简 / 和鸣繁）612 字根拆分、音托小码公式与同码候选桶。" />
+<link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+<script id="theme-init">
+(function () {
+  var q = ""; try { q = new URLSearchParams(location.search).get("theme") || ""; } catch (e) {}
+  var theme = q || "";
+  if (!theme) { try { theme = localStorage.getItem("qingjian-theme") || ""; } catch (e) {} }
+  var dark = theme === "dark" || (theme !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.classList.toggle("dark", dark);
+})();
+</script>
+<link rel="stylesheet" href="./assets/common.css" />
+<style>
+  /* Exact tiger-code.com/search ambient mint + warm amber + sky + tilted luminous halo */
+  .search-page {
+    position: relative;
+    isolation: isolate;
+    min-height: 100svh;
+    padding: calc(var(--nav-height) + 3.2rem) 1.25rem 5rem;
+  }
+  .search-ambient {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 65% 55% at 5% 15%, rgba(167, 243, 208, 0.42), transparent 75%),
+      radial-gradient(ellipse 55% 60% at 95% 35%, rgba(253, 230, 138, 0.3), transparent 75%),
+      radial-gradient(ellipse 60% 55% at 50% 95%, rgba(186, 230, 253, 0.34), transparent 80%),
+      #f8fbfa;
+  }
+  .search-ambient::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(15, 118, 110, 0.045) 1px, transparent 0),
+      linear-gradient(90deg, rgba(15, 118, 110, 0.045) 1px, transparent 0);
+    background-size: 48px 48px;
+    -webkit-mask-image: linear-gradient(180deg, transparent, black 25%, transparent 90%);
+    mask-image: linear-gradient(180deg, transparent, black 25%, transparent 90%);
+  }
+  .search-ambient::after {
+    content: "";
+    position: absolute;
+    top: 9%;
+    left: 50%;
+    width: min(70rem, 130vw);
+    height: min(34rem, 70vh);
+    border: 1px solid rgba(255, 255, 255, 0.68);
+    border-radius: 50%;
+    box-shadow: 0 0 70px 15px rgba(255, 255, 255, 0.3), inset 0 0 70px rgba(255, 255, 255, 0.26);
+    transform: translateX(-50%) rotate(-18deg);
+  }
+  .dark .search-ambient {
+    background:
+      radial-gradient(ellipse 65% 55% at 5% 15%, rgba(20, 184, 166, 0.2), transparent 75%),
+      radial-gradient(ellipse 55% 60% at 95% 35%, rgba(245, 158, 11, 0.1), transparent 75%),
+      radial-gradient(ellipse 60% 55% at 50% 95%, rgba(56, 189, 248, 0.16), transparent 80%),
+      #101b2a;
+  }
+  .dark .search-ambient::before {
+    background-image:
+      linear-gradient(rgba(153, 246, 228, 0.07) 1px, transparent 0),
+      linear-gradient(90deg, rgba(153, 246, 228, 0.07) 1px, transparent 0);
+  }
+  .dark .search-ambient::after {
+    border-color: rgba(125, 211, 252, 0.16);
+    box-shadow: 0 0 70px 15px rgba(56, 189, 248, 0.08), inset 0 0 70px 15px rgba(56, 189, 248, 0.06);
+  }
+
+  .search-wrap {
+    max-width: 70rem;
+    margin: 0 auto;
+  }
+  .search-hero {
+    max-width: 44rem;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .search-hero h1 {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 2.55rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  .search-hero p {
+    margin: 0.75rem 0 0;
+    font-size: 0.96rem;
+    color: var(--ink-3);
+  }
+  .scheme-bar-wrap {
+    margin-top: 1.1rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* Liquid-Glass Pill Search Bar */
+  .search-box-outer {
+    max-width: 44rem;
+    margin: 1.6rem auto 0;
+  }
+  .search-box {
+    border-radius: 999px;
+    padding: 0.42rem 0.45rem 0.42rem 1.25rem;
+  }
+  .search-form {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  .search-icon { color: var(--ink-4); flex: none; }
+  .search-input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--ink);
+    font-size: 1rem;
+    padding: 0.55rem 0.2rem;
+  }
+  .search-input::placeholder { color: var(--ink-4); }
+  .search-clear {
+    border: 0;
+    background: rgba(148, 163, 184, 0.18);
+    color: var(--ink-3);
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 50%;
+    display: none;
+    place-items: center;
+    cursor: pointer;
+    flex: none;
+    font-size: 0.9rem;
+    transition: background 0.15s ease;
+  }
+  .search-clear.show { display: grid; }
+  .search-clear:hover { background: rgba(148, 163, 184, 0.32); color: var(--ink); }
+  .search-submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    height: 2.8rem;
+    padding: 0 1.3rem;
+    border: 0;
+    border-radius: 999px;
+    background: #1e293b;
+    color: #ffffff;
+    font-size: 0.88rem;
+    font-weight: 650;
+    cursor: pointer;
+    flex: none;
+    transition: background 0.18s ease, transform 0.15s ease;
+  }
+  .search-submit:hover { background: #0f172a; }
+  .search-submit.ready { background: linear-gradient(135deg, #0d9488, #0284c7); }
+  .dark .search-submit { background: #334155; }
+  .dark .search-submit.ready { background: linear-gradient(135deg, #0d9488, #0284c7); }
+
+  .search-hints {
+    margin-top: 0.95rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    font-size: 0.78rem;
+    color: var(--ink-3);
+  }
+  .hint-chip {
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.56);
+    color: var(--ink-2);
+    border-radius: 0.6rem;
+    padding: 0.24rem 0.62rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .hint-chip:hover { border-color: var(--accent); color: var(--accent); background: rgba(255, 255, 255, 0.86); }
+  .dark .hint-chip { background: rgba(255, 255, 255, 0.06); color: #cbd5e1; }
+  .dark .hint-chip:hover { background: rgba(255, 255, 255, 0.13); color: #7dd3fc; }
+
+  /* Empty state */
+  .empty-box {
+    max-width: 56rem;
+    margin: 2.8rem auto 0;
+    border-radius: 1.6rem;
+    border: 1.5px dashed rgba(148, 163, 184, 0.35);
+    padding: 4.5rem 1.5rem;
+    text-align: center;
+    color: var(--ink-3);
+  }
+  .empty-box h2 { margin: 1rem 0 0; font-size: 1.05rem; font-weight: 650; color: var(--ink-2); }
+  .empty-box p { margin: 0.45rem 0 0; font-size: 0.86rem; }
+
+  /* Word Summary Banner */
+  .results-area { margin-top: 2.3rem; }
+  .word-card {
+    max-width: 64rem;
+    margin: 0 auto 1.35rem;
+    padding: 1.25rem 1.45rem;
+  }
+  .word-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+  }
+  .word-title-wrap { display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap; }
+  .word-text { font-family: var(--serif); font-size: 1.65rem; font-weight: 800; color: var(--ink); letter-spacing: 0.04em; }
+  .word-parts { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; margin-top: 0.85rem; }
+  .wp-chip {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: 0.65rem;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid var(--border);
+    font-size: 0.86rem;
+  }
+  .dark .wp-chip { background: rgba(15, 23, 42, 0.55); }
+  .wp-chip b { font-family: var(--serif); font-size: 1.05rem; color: var(--ink); }
+  .wp-chip code { font-size: 0.8rem; color: var(--accent-teal); font-weight: 800; }
+  .wp-chip.skip { opacity: 0.52; }
+
+  /* Character Result Cards Grid */
+  .char-grid {
+    max-width: 64rem;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(29.5rem, 1fr));
+    gap: 1.15rem;
+  }
+  .char-grid.single { grid-template-columns: minmax(0, 48rem); justify-content: center; }
+
+  .char-card { padding: 1.35rem 1.45rem; }
+  .cc-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.05rem;
+  }
+  .cc-glyph {
+    width: 4.5rem;
+    height: 4.5rem;
+    flex: none;
+    border-radius: 1.1rem;
+    background: linear-gradient(145deg, rgba(13, 148, 136, 0.12), rgba(2, 132, 199, 0.12));
+    border: 1px solid rgba(13, 148, 136, 0.22);
+    display: grid;
+    place-items: center;
+    font-family: var(--serif);
+    font-size: 2.75rem;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .cc-meta { flex: 1; min-width: 0; }
+  .cc-codes { display: flex; align-items: center; flex-wrap: wrap; gap: 0.45rem; }
+  .cc-full {
+    font-family: var(--mono);
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+  }
+  .cc-tags {
+    margin-top: 0.45rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .mini-tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.14rem 0.48rem;
+    border-radius: 0.42rem;
+    background: rgba(148, 163, 184, 0.14);
+    color: var(--ink-3);
+  }
+  .mini-tag.ok { background: var(--ok-soft); color: var(--ok); }
+  .mini-tag.warn { background: var(--warn-soft); color: var(--warn); }
+
+  /* Decomposition root strip */
+  .cc-roots {
+    margin-top: 1.05rem;
+    padding: 0.9rem 1rem;
+    border-radius: 1rem;
+    background: rgba(248, 250, 252, 0.72);
+    border: 1px solid var(--border);
+  }
+  .dark .cc-roots { background: rgba(15, 23, 42, 0.55); }
+  .cc-root-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+  .r-tile {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.75rem;
+    border-radius: 0.8rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .r-tile:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .r-tile-glyph { color: var(--ink); display: grid; place-items: center; min-width: 1.7rem; }
+  .r-tile-info { display: flex; flex-direction: column; line-height: 1.25; }
+  .r-tile-code { font-family: var(--mono); font-size: 0.82rem; font-weight: 800; color: var(--accent-teal); }
+  .r-tile-code b { color: var(--accent); }
+  .r-tile-desc { font-size: 0.72rem; color: var(--ink-3); max-width: 9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .r-plus { font-weight: 800; color: var(--ink-4); font-size: 0.88rem; }
+
+  .cc-formula {
+    margin-top: 0.7rem;
+    padding-top: 0.65rem;
+    border-top: 1px dashed var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    font-size: 0.78rem;
+    color: var(--ink-3);
+  }
+  .cc-formula strong { color: var(--ink-2); }
+
+  /* Same-code bucket strip */
+  .cc-bucket {
+    margin-top: 0.9rem;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    font-size: 0.78rem;
+    color: var(--ink-3);
+  }
+  .b-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.22rem 0.55rem;
+    border-radius: 0.55rem;
+    background: rgba(148, 163, 184, 0.12);
+    border: 1px solid transparent;
+    color: var(--ink-2);
+    cursor: pointer;
+    font-size: 0.82rem;
+    transition: all 0.14s ease;
+  }
+  .b-pill:hover { border-color: var(--accent); color: var(--accent); }
+  .b-pill.me { background: var(--accent-teal-soft); border-color: rgba(13, 148, 136, 0.3); color: var(--accent-teal); font-weight: 700; }
+  .b-pill small { font-size: 0.68rem; opacity: 0.75; }
+
+  /* Reverse code lookup grid */
+  .code-rev-grid {
+    max-width: 60rem;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+    gap: 0.85rem;
+  }
+  .rev-card {
+    padding: 1rem 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .rev-txt { font-family: var(--serif); font-size: 1.55rem; font-weight: 800; color: var(--ink); }
+  .rev-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 0.2rem; }
+
+  @media (max-width: 640px) {
+    .search-page { padding: calc(var(--nav-height) + 2rem) 0.9rem 3.5rem; }
+    .char-grid { grid-template-columns: 1fr; }
+    .search-box { border-radius: 1.25rem; padding: 0.35rem 0.35rem 0.35rem 0.9rem; }
+    .search-submit { height: 2.55rem; padding: 0 1rem; }
+  }
+</style>
+</head>
+<body>
+<div id="qj-navbar"></div>
+
+<main class="search-page">
+  <div class="search-ambient" aria-hidden="true"></div>
+  <div class="search-wrap">
+    <header class="search-hero">
+      <h1>拆分查询</h1>
+      <p>输入汉字、整句话或 1~4 位编码，查看 612 字根拆解、音托公式与同码候选。</p>
+      <div class="scheme-bar-wrap">
+        <div class="seg-group" id="scheme-seg" role="tablist" aria-label="切换方案">
+          <button type="button" class="seg-btn active" data-sc="mingyu">鸣玉简 · 简体旗舰</button>
+          <button type="button" class="seg-btn" data-sc="heming">和鸣繁 · 简繁混打</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="search-box-outer">
+      <div class="glass-card search-box">
+        <div class="glass-content">
+          <form class="search-form" id="search-form" role="search">
+            <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7.5"></circle><path d="m21 21-4.6-4.6"></path>
+            </svg>
+            <input id="q-input" class="search-input" type="text" autocomplete="off" placeholder="输入汉字、一句话，或编码（如 vasq / bzcs）…" aria-label="输入要查询的汉字或编码" />
+            <button type="button" class="search-clear" id="q-clear" aria-label="清空">×</button>
+            <button type="submit" class="search-submit" id="q-submit">
+              <span>查询</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"></path>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="search-hints">
+        <span>输入即查询，也可按 Enter 确认</span>
+        <span aria-hidden="true">·</span>
+        <span>试一试</span>
+        <button type="button" class="hint-chip" data-q="青简">青简</button>
+        <button type="button" class="hint-chip" data-q="清">清</button>
+        <button type="button" class="hint-chip" data-q="事">事</button>
+        <button type="button" class="hint-chip" data-q="舞">舞</button>
+        <button type="button" class="hint-chip" data-q="國">國</button>
+        <button type="button" class="hint-chip" data-q="中国">中国</button>
+        <button type="button" class="hint-chip" data-q="bzcs">bzcs</button>
+      </div>
+    </div>
+
+    <section class="results-area" id="results-area">
+      <div class="qj-loader">
+        <div class="qj-dots"><span></span><span></span><span></span></div>
+        <div>正在加载青简 10.2 万字集与 24 万词库…</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="./assets/common.js"></script>
+<script>
+(() => {
+  QJ.initChrome("search");
+
+  let schemeId = "mingyu";
+  let ready = false;
+  const inp = document.getElementById("q-input");
+  const clearBtn = document.getElementById("q-clear");
+  const submitBtn = document.getElementById("q-submit");
+  const resEl = document.getElementById("results-area");
+
+  function renderEmpty() {
+    resEl.innerHTML = `
+      <div class="empty-box">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto;opacity:.55" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+        </svg>
+        <h2>从一个汉字开始</h2>
+        <p>查询结果将在这里即时展示。支持单字、整句拆解、词组编码与 1~4 码反查。</p>
+      </div>`;
+  }
+
+  function renderCharCard(info) {
+    const tags = [];
+    if (info.mask & 1) tags.push('<span class="mini-tag ok">前3500 · 0重</span>');
+    if (info.mask & 2) tags.push('<span class="mini-tag">GB2312</span>');
+    if (info.mask & 4) tags.push('<span class="mini-tag">通规8105</span>');
+    if ((info.mask & 8) && !(info.mask & 4)) tags.push('<span class="mini-tag warn">核心繁</span>');
+    tags.push(`<span class="mini-tag">${info.unicode}</span>`);
+    if (info.freq > 0) tags.push(`<span class="mini-tag">字频 ${info.freq.toLocaleString()}</span>`);
+
+    const rootTiles = info.roots.map((r, i) => {
+      const desc = (r.root[4] || "").replace(/^随[^:]+:/, "");
+      const codeStr = info.roots.length === 1
+        ? `<b>${r.d}</b>·${r.x1}·${r.x2}`
+        : `<b>${r.d}</b>·${r.x1}`;
+      return `
+        ${i > 0 ? '<span class="r-plus">+</span>' : ""}
+        <a class="r-tile" href="./roots.html?key=${r.d}&q=${encodeURIComponent(info.ch)}" title="在字根表中查看「${QJ.esc(r.root[1])}」（大码 ${r.d} / 小码 ${r.x1}）">
+          <span class="r-tile-glyph">${QJ.renderGlyph(r.rIdx, 24)}</span>
+          <span class="r-tile-info">
+            <span class="r-tile-code">${codeStr}</span>
+            <span class="r-tile-desc">${QJ.esc(desc || "字根")}</span>
+          </span>
+        </a>`;
+    }).join("");
+
+    const otherDiff = info.other.full !== info.full || info.other.shortCode !== info.shortCode
+      ? `<span class="code-chip warn" title="${info.other.name}版编码">${info.other.name}: ${info.other.shortCode ? info.other.shortCode + " / " : ""}${info.other.full}</span>`
+      : `<span class="code-chip muted">鸣玉/和鸣同码</span>`;
+
+    const bucketHtml = info.bucket.slice(0, 10).map((b, i) => `
+      <button type="button" class="b-pill${b.text === info.ch ? " me" : ""}" data-jump="${QJ.esc(b.text)}">
+        <span>${i + 1}. ${QJ.esc(b.text)}</span><small>${b.tag}</small>
+      </button>`).join("");
+
+    return `
+      <article class="glass-card char-card" data-interactive="true">
+        <div class="glass-content">
+          <div class="cc-head">
+            <div class="cc-glyph">${QJ.esc(info.ch)}</div>
+            <div class="cc-meta">
+              <div class="cc-codes">
+                <span class="cc-full">${info.full}</span>
+                ${info.shortCode ? `<span class="code-chip teal">${QJ.lvName(info.shortLv)} ${info.shortCode}</span>` : ""}
+                ${otherDiff}
+              </div>
+              <div class="cc-tags">${tags.join("")}</div>
+            </div>
+          </div>
+
+          <div class="cc-roots">
+            <div class="cc-root-row">${rootTiles}</div>
+            <div class="cc-formula">
+              <span><strong>${info.ruleTag}</strong> · ${QJ.esc(info.formula)}</span>
+              <a href="./roots.html?q=${encodeURIComponent(info.ch)}" style="color:var(--accent);font-weight:650">字根图定位 →</a>
+            </div>
+          </div>
+
+          <div class="cc-bucket">
+            <span>全码 <code>${info.full}</code> 同桶：</span>
+            ${bucketHtml || "<span>唯一候选</span>"}
+          </div>
+        </div>
+      </article>`;
+  }
+
+  function runSearch(raw, syncUrl = true) {
+    const q = (raw || "").trim();
+    clearBtn.classList.toggle("show", q.length > 0);
+    submitBtn.classList.toggle("ready", q.length > 0);
+    if (syncUrl) {
+      const u = new URL(location.href);
+      if (q) u.searchParams.set("q", q); else u.searchParams.delete("q");
+      try { history.replaceState(null, "", u); } catch {}
+    }
+    if (!ready) return;
+    if (!q) { renderEmpty(); return; }
+
+    // 1) Pure ASCII 1-4 letters -> Reverse code lookup
+    if (/^[a-zA-Z]{1,4}$/.test(q)) {
+      const code = q.toLowerCase();
+      const cands = QJ.queryCandidates(code, schemeId, { shortMode: "keep", charsetMask: "full_100k", wordMode: true, jianciMode: true, wantComp: true });
+      if (!cands.length) {
+        resEl.innerHTML = `<div class="empty-box"><h2>编码 <code>${code}</code> 暂无匹配候选</h2><p>可尝试输入 1~4 位字母编码或直接输入中文汉字。</p></div>`;
+        return;
+      }
+      resEl.innerHTML = `
+        <div class="glass-card word-card">
+          <div class="glass-content word-top">
+            <div class="word-title-wrap">
+              <span class="code-chip" style="font-size:1.1rem;padding:.35rem .85rem">${code}</span>
+              <span style="color:var(--ink-2);font-weight:650">编码反查 · 共 ${cands.length} 条候选（点击任意字词查看拆解）</span>
+            </div>
+          </div>
+        </div>
+        <div class="code-rev-grid">
+          ${cands.slice(0, 60).map((c, idx) => `
+            <div class="glass-card rev-card" data-interactive="true" data-jump="${QJ.esc(c.text)}">
+              <div class="glass-content" style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:.6rem">
+                <span class="rev-txt">${QJ.esc(c.text)}</span>
+                <span class="rev-meta">
+                  <span class="code-chip ${c.isWord ? "" : "teal"}">#${idx + 1} ${c.tag}${c.comp ? " +" + c.comp : ""}</span>
+                  ${c.isTrad ? '<span class="mini-tag warn">繁</span>' : ""}
+                </span>
+              </div>
+            </div>`).join("")}
+        </div>`;
+      bindJumps();
+      return;
+    }
+
+    // 2) Chinese characters / word / sentence
+    const hanChars = [...q].filter((c) => QJ.charIdx.has(c));
+    if (!hanChars.length) {
+      resEl.innerHTML = `<div class="empty-box"><h2>未识别到可拆解的汉字或编码</h2><p>当前收录 102,389 汉字（含 CJK 扩展全集），请输入中文字符或 1~4 位英文字母。</p></div>`;
+      return;
+    }
+
+    let html = "";
+    // If 2..12 chars, also show word coding card
+    const pureWord = hanChars.join("");
+    if (hanChars.length >= 2 && hanChars.length <= 12) {
+      const wInfo = QJ.lookupWord(pureWord, schemeId);
+      if (wInfo) {
+        const partsHtml = wInfo.parts.map((p) => `
+          <span class="wp-chip${p.take ? "" : " skip"}">
+            <b>${QJ.esc(p.ch)}</b>
+            <span>${p.take ? `取 <code>${p.take}</code>` : "略"}</span>
+            <small style="color:var(--ink-4)">(${p.ab})</small>
+          </span>`).join("");
+        const wBucket = wInfo.bucket.slice(0, 8).map((b, i) => `
+          <button type="button" class="b-pill${b.text === pureWord ? " me" : ""}" data-jump="${QJ.esc(b.text)}">
+            <span>${i + 1}. ${QJ.esc(b.text)}</span><small>${b.tag}</small>
+          </button>`).join("");
+        html += `
+          <section class="glass-card word-card">
+            <div class="glass-content">
+              <div class="word-top">
+                <div class="word-title-wrap">
+                  <span class="word-text">${QJ.esc(pureWord)}</span>
+                  <span class="code-chip" style="font-size:1rem">${wInfo.code}</span>
+                  ${wInfo.jianCi ? `<span class="code-chip teal">空三简词 ${wInfo.jianCi}</span>` : ""}
+                  <span class="mini-tag ${wInfo.inDict ? "ok" : ""}">${wInfo.inDict ? `词库收录 · 频 ${wInfo.inDict.f.toLocaleString()}` : "按规则合成词码"}</span>
+                  <span class="mini-tag">${wInfo.rule}</span>
+                </div>
+              </div>
+              <div class="word-parts">${partsHtml}</div>
+              <div class="cc-bucket" style="margin-top:.85rem">
+                <span>词码 <code>${wInfo.code}</code> 同桶：</span>${wBucket || "<span>唯一候选</span>"}
+              </div>
+            </div>
+          </section>`;
+      }
+    }
+
+    // Deduplicate chars preserving reading order (cap 24 cards for snappy UI)
+    const uniq = [];
+    const seen = new Set();
+    for (const c of hanChars) {
+      if (!seen.has(c)) { seen.add(c); uniq.push(c); }
+      if (uniq.length >= 24) break;
+    }
+    const cards = uniq.map((c) => QJ.lookupChar(c, schemeId)).filter(Boolean).map(renderCharCard).join("");
+    html += `<div class="char-grid${uniq.length === 1 ? " single" : ""}">${cards}</div>`;
+    resEl.innerHTML = html;
+    bindJumps();
+  }
+
+  function bindJumps() {
+    resEl.querySelectorAll("[data-jump]").forEach((el) => {
+      el.addEventListener("click", () => {
+        inp.value = el.dataset.jump;
+        runSearch(inp.value);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+  }
+
+  // Controls
+  document.getElementById("search-form").addEventListener("submit", (e) => { e.preventDefault(); runSearch(inp.value); });
+  inp.addEventListener("input", () => runSearch(inp.value));
+  clearBtn.addEventListener("click", () => { inp.value = ""; inp.focus(); runSearch(""); });
+  document.querySelectorAll(".hint-chip").forEach((b) => {
+    b.addEventListener("click", () => { inp.value = b.dataset.q; runSearch(inp.value); });
+  });
+  document.querySelectorAll("#scheme-seg .seg-btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      schemeId = b.dataset.sc;
+      document.querySelectorAll("#scheme-seg .seg-btn").forEach((x) => x.classList.toggle("active", x === b));
+      runSearch(inp.value, false);
+    });
+  });
+
+  // Boot engine
+  QJ.load().then(() => {
+    QJ.getIndex("mingyu");
+    ready = true;
+    const initQ = new URLSearchParams(location.search).get("q") || "";
+    if (initQ) inp.value = initQ;
+    runSearch(initQ, false);
+  }).catch((err) => {
+    resEl.innerHTML = `<div class="empty-box"><h2>数据加载失败</h2><p>${QJ.esc(err.message)}</p></div>`;
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>612 字根对照表与方案速查 — 青简输入法</title>
+<meta name="description" content="青简输入法（鸣玉简 / 和鸣繁）612 提纯大字根完整对照表、26 键交互键盘图、高清字根图与取码规则速查。" />
+<link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+<script id="theme-init">
+(function () {
+  var q = ""; try { q = new URLSearchParams(location.search).get("theme") || ""; } catch (e) {}
+  var theme = q || "";
+  if (!theme) { try { theme = localStorage.getItem("qingjian-theme") || ""; } catch (e) {} }
+  var dark = theme === "dark" || (theme !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.classList.toggle("dark", dark);
+})();
+</script>
+<link rel="stylesheet" href="./assets/common.css" />
+<style>
+  /* Clean docs shell matching tiger-code.com/docs/comparisonTable */
+  .docs-page {
+    position: relative;
+    padding-top: calc(var(--nav-height) + 1.5rem);
+    min-height: 100svh;
+  }
+  .docs-ambient {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 640px 280px at 22% 0%, rgba(125, 211, 252, 0.2), transparent 76%),
+      radial-gradient(ellipse 600px 300px at 82% 8%, rgba(196, 181, 253, 0.16), transparent 78%),
+      var(--bg);
+  }
+  .dark .docs-ambient {
+    background:
+      radial-gradient(ellipse 640px 280px at 22% 0%, rgba(14, 165, 233, 0.12), transparent 76%),
+      radial-gradient(ellipse 600px 300px at 82% 8%, rgba(139, 92, 246, 0.12), transparent 78%),
+      var(--bg);
+  }
+
+  .docs-layout {
+    max-width: 84rem;
+    margin: 0 auto;
+    padding: 0 1.5rem 5rem;
+    display: grid;
+    grid-template-columns: 16.5rem minmax(0, 1fr);
+    gap: 2.25rem;
+    align-items: start;
+  }
+
+  /* Left sticky docs sidebar (tiger-code style) */
+  .docs-sidebar {
+    position: sticky;
+    top: calc(var(--nav-height) + 1.25rem);
+    max-height: calc(100dvh - var(--nav-height) - 2rem);
+    overflow-y: auto;
+    padding-right: 0.5rem;
+  }
+  .side-search {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.7rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow: 0 2px 8px -4px rgba(15, 23, 42, 0.08);
+    transition: border-color 0.15s ease;
+  }
+  .side-search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .dark .side-search { background: rgba(30, 41, 59, 0.65); }
+  .side-search input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--ink);
+    font-size: 0.84rem;
+  }
+  .side-search kbd {
+    font-size: 0.68rem;
+    padding: 0.1rem 0.35rem;
+    border-radius: 0.35rem;
+    border: 1px solid var(--border);
+    color: var(--ink-4);
+    background: var(--bg-subtle);
+  }
+
+  .side-group { margin-top: 1.35rem; }
+  .side-label {
+    font-size: 0.76rem;
+    font-weight: 750;
+    color: var(--ink);
+    margin: 0 0 0.55rem;
+    letter-spacing: 0.02em;
+  }
+  .side-nav {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-left: 1px solid var(--border);
+  }
+  .side-nav button, .side-nav a {
+    display: block;
+    width: 100%;
+    text-align: left;
+    border: 0;
+    border-left: 2px solid transparent;
+    margin-left: -1px;
+    background: transparent;
+    padding: 0.38rem 0 0.38rem 0.9rem;
+    font-size: 0.86rem;
+    color: var(--ink-3);
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .side-nav button:hover, .side-nav a:hover { color: var(--ink); border-left-color: var(--border-strong); }
+  .side-nav button.active {
+    color: var(--accent);
+    font-weight: 650;
+    border-left-color: var(--accent);
+  }
+
+  .az-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.28rem;
+  }
+  .az-btn {
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.55);
+    color: var(--ink-2);
+    border-radius: 0.45rem;
+    padding: 0.24rem 0;
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+  .az-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .az-btn.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .dark .az-btn { background: rgba(255, 255, 255, 0.05); color: #cbd5e1; }
+  .dark .az-btn.active { color: #0f172a; }
+
+  /* Main content column */
+  .docs-main { min-width: 0; }
+  .docs-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .docs-kicker { font-size: 0.8rem; font-weight: 700; color: var(--accent-teal); margin: 0 0 0.25rem; }
+  .docs-title { margin: 0; font-size: clamp(1.65rem, 3vw, 2.1rem); font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+  .docs-sub { margin: 0.4rem 0 0; font-size: 0.9rem; color: var(--ink-3); }
+
+  .toolbar-bar {
+    margin-top: 1.15rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .filter-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .hit-banner {
+    margin-top: 0.85rem;
+    padding: 0.65rem 1rem;
+    border-radius: 0.85rem;
+    background: var(--accent-teal-soft);
+    color: var(--accent-teal);
+    font-size: 0.84rem;
+    font-weight: 600;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .hit-banner.show { display: flex; }
+
+  /* ==================== VIEW 1: EXACT TIGER COMPARISON TABLE ==================== */
+  .tbl-wrap {
+    margin-top: 1.15rem;
+    border-radius: 1rem;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow: 0 8px 24px -18px rgba(15, 23, 42, 0.16);
+  }
+  .dark .tbl-wrap { background: rgba(15, 23, 42, 0.62); }
+  .root-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.94rem;
+  }
+  .root-tbl thead th {
+    text-align: left;
+    padding: 0.85rem 1.05rem;
+    background: #f1f5f9;
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 0.86rem;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .dark .root-tbl thead th { background: rgba(30, 41, 59, 0.85); }
+  .root-tbl tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.12s ease;
+    cursor: pointer;
+  }
+  .root-tbl tbody tr:last-child { border-bottom: 0; }
+  .root-tbl tbody tr:hover { background: rgba(14, 165, 233, 0.05); }
+  .root-tbl tbody tr.hit { background: rgba(13, 148, 136, 0.12); }
+  .root-tbl td {
+    padding: 0.72rem 1.05rem;
+    vertical-align: middle;
+    color: var(--ink-2);
+  }
+  .key-group-row {
+    background: rgba(241, 245, 249, 0.75) !important;
+    cursor: default !important;
+  }
+  .dark .key-group-row { background: rgba(30, 41, 59, 0.5) !important; }
+  .key-group-row td {
+    padding: 0.5rem 1.05rem;
+    font-size: 0.8rem;
+    font-weight: 750;
+    color: var(--ink);
+  }
+  .key-badge {
+    display: inline-grid;
+    place-items: center;
+    width: 1.65rem;
+    height: 1.65rem;
+    border-radius: 0.45rem;
+    background: linear-gradient(135deg, #0d9488, #0284c7);
+    color: #ffffff;
+    font-family: var(--mono);
+    font-size: 0.88rem;
+    font-weight: 800;
+    margin-right: 0.5rem;
+    text-transform: uppercase;
+  }
+  .rt-glyphs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    color: var(--ink);
+  }
+  .rt-main { font-weight: 700; color: var(--ink); }
+  .rt-var { opacity: 0.78; }
+  .rt-code {
+    font-family: var(--mono);
+    font-size: 0.96rem;
+    font-weight: 750;
+    color: var(--ink);
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+  .rt-code .c-d { color: var(--accent); }
+  .rt-code .c-x { color: var(--accent-teal); }
+  .rt-code .c-s { font-size: 0.76rem; color: var(--ink-4); font-weight: 600; margin-left: 0.25rem; }
+  .phon-hl {
+    display: inline-block;
+    padding: 0 0.16rem;
+    border-radius: 0.25rem;
+    background: rgba(250, 204, 21, 0.45);
+    color: var(--ink);
+    font-weight: 800;
+  }
+  .dark .phon-hl { background: rgba(250, 204, 21, 0.28); color: #fef08a; }
+  .rt-ex-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.32rem;
+  }
+  .rt-ex {
+    padding: 0.1rem 0.36rem;
+    border-radius: 0.35rem;
+    color: var(--ink-2);
+    font-size: 0.96rem;
+    transition: background 0.12s ease, color 0.12s ease;
+  }
+  .rt-ex:hover { background: var(--accent-soft); color: var(--accent); }
+
+  /* ==================== VIEW 2: INTERACTIVE 26-KEY QWERTY KEYBOARD ==================== */
+  .kb-rows { margin-top: 1.2rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .kb-row { display: grid; gap: 0.55rem; }
+  .kb-row.r1 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .kb-row.r2 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .kb-row.r3 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (min-width: 1220px) {
+    .kb-row.r1 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  }
+  .kcard {
+    padding: 0.8rem 0.85rem;
+    border-radius: 1.1rem;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(16px);
+    transition: border-color 0.15s ease;
+  }
+  .dark .kcard { background: rgba(30, 41, 59, 0.55); }
+  .kcard.left { border-top: 3px solid #0284c7; }
+  .kcard.right { border-top: 3px solid #0d9488; }
+  .kcard.has-hit { border-color: var(--accent-teal); box-shadow: 0 0 0 2px var(--accent-teal-soft); }
+  .kcard-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 0.55rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px dashed var(--border);
+  }
+  .kcard-l { font-family: var(--mono); font-size: 1.15rem; font-weight: 850; color: var(--ink); text-transform: uppercase; }
+  .kcard.left .kcard-l { color: var(--accent); }
+  .kcard.right .kcard-l { color: var(--accent-teal); }
+  .kcard-j1 {
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.1rem 0.45rem;
+    border-radius: 0.45rem;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .kcard-roots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+  .kr-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.22rem;
+    padding: 0.2rem 0.42rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+  .kr-pill:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .kr-pill.hit { background: linear-gradient(135deg, #0d9488, #0284c7); border-color: transparent; color: #ffffff; }
+  .kr-pill.hit small { color: rgba(255, 255, 255, 0.85); }
+  .kr-pill.trad { border-color: rgba(217, 119, 6, 0.45); background: var(--warn-soft); }
+  .kr-pill small { font-family: var(--mono); font-size: 0.68rem; color: var(--ink-4); font-weight: 700; }
+
+  /* ==================== VIEW 3: HD CHART & RULES ==================== */
+  .view-panel { display: none; }
+  .view-panel.active { display: block; }
+  .rules-cards {
+    margin-top: 1.25rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .rule-box { padding: 1.35rem 1.45rem; }
+  .rule-box h3 { margin: 0 0 0.6rem; font-size: 1.02rem; font-weight: 750; color: var(--ink); }
+  .rule-box p, .rule-box li { font-size: 0.88rem; line-height: 1.7; color: var(--ink-3); }
+  .rule-box ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+  .rule-box strong { color: var(--ink-2); }
+
+  /* Root detail modal contents */
+  .rm-top { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+  .rm-glyph {
+    width: 4.5rem; height: 4.5rem; border-radius: 1.1rem; flex: none;
+    background: linear-gradient(145deg, rgba(13, 148, 136, 0.14), rgba(2, 132, 199, 0.14));
+    border: 1px solid rgba(13, 148, 136, 0.25);
+    display: grid; place-items: center; color: var(--ink);
+  }
+  .rm-ex-grid { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.7rem; }
+  .rm-ex {
+    display: inline-flex; align-items: baseline; gap: 0.35rem;
+    padding: 0.35rem 0.65rem; border-radius: 0.65rem;
+    background: var(--bg-subtle); border: 1px solid var(--border);
+    transition: border-color 0.14s ease;
+  }
+  .rm-ex:hover { border-color: var(--accent); color: var(--accent); }
+  .rm-ex b { font-family: var(--serif); font-size: 1.05rem; color: var(--ink); }
+  .rm-ex code { font-size: 0.75rem; color: var(--accent-teal); font-weight: 750; }
+
+  @media (max-width: 960px) {
+    .docs-layout { grid-template-columns: 1fr; gap: 1.25rem; }
+    .docs-sidebar { position: static; max-height: none; padding-right: 0; }
+    .az-grid { grid-template-columns: repeat(9, 1fr); }
+    .kb-row.r1, .kb-row.r2, .kb-row.r3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rules-cards { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .docs-layout { padding: 0 0.9rem 3.5rem; }
+    .root-tbl thead th, .root-tbl td { padding: 0.6rem 0.65rem; font-size: 0.84rem; }
+    .kb-row.r1, .kb-row.r2, .kb-row.r3 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div id="qj-navbar"></div>
+
+<div class="docs-page">
+  <div class="docs-ambient" aria-hidden="true"></div>
+  <div class="docs-layout">
+
+    <!-- Left Docs Sidebar -->
+    <aside class="docs-sidebar" aria-label="字根与文档导航">
+      <div class="side-search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ink-4);flex:none" aria-hidden="true">
+          <circle cx="11" cy="11" r="7.5"></circle><path d="m21 21-4.6-4.6"></path>
+        </svg>
+        <input id="root-search" type="text" autocomplete="off" placeholder="搜汉字 / 字根 / 编码…" aria-label="检索字根或汉字" />
+        <kbd>Ctrl K</kbd>
+      </div>
+
+      <div class="side-group">
+        <p class="side-label">视图切换</p>
+        <ul class="side-nav" id="view-nav">
+          <li><button type="button" class="active" data-view="table">字根对照表（A–Z）</button></li>
+          <li><button type="button" data-view="keyboard">26 键键盘全景</button></li>
+          <li><button type="button" data-view="chart">高清字根全图</button></li>
+          <li><button type="button" data-view="rules">取码与快捷键速查</button></li>
+        </ul>
+      </div>
+
+      <div class="side-group">
+        <p class="side-label">快速工具</p>
+        <ul class="side-nav">
+          <li><a href="./search.html">拆分查询 ↗</a></li>
+          <li><a href="./practice.html?mode=base">基础字根练习 ↗</a></li>
+          <li><a href="./practice.html?mode=split">必拆字练习 ↗</a></li>
+          <li><a href="./practice.html?mode=type">赛文跟打练习 ↗</a></li>
+        </ul>
+      </div>
+
+      <div class="side-group">
+        <p class="side-label">按大码键位筛选（点击取消）</p>
+        <div class="az-grid" id="az-grid"></div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <main class="docs-main">
+      <header class="docs-header">
+        <div>
+          <p class="docs-kicker">612 提纯大字根 · 零查表音托体系</p>
+          <h1 class="docs-title" id="docs-title">青简字根对照表</h1>
+          <p class="docs-sub" id="docs-sub">同源形近归并 466 组（平均每键 17.9 组），输入任意汉字可高亮其拆出的全部字根。</p>
+        </div>
+        <div class="seg-group" id="scheme-seg" role="tablist" aria-label="切换方案">
+          <button type="button" class="seg-btn active" data-sc="mingyu">鸣玉简</button>
+          <button type="button" class="seg-btn" data-sc="heming">和鸣繁</button>
+        </div>
+      </header>
+
+      <div class="toolbar-bar" id="filter-toolbar">
+        <div class="filter-row">
+          <div class="seg-group" id="root-filter-seg">
+            <button type="button" class="seg-btn active" data-f="all">全部字根</button>
+            <button type="button" class="seg-btn" data-f="core">核心高频</button>
+            <button type="button" class="seg-btn" data-f="pua">散件笔画</button>
+            <button type="button" class="seg-btn" data-f="trad" id="btn-f-trad" style="display:none">★ 独立繁旁</button>
+          </div>
+          <button type="button" class="pill-btn" id="btn-reset-filter" style="display:none">重置筛选</button>
+        </div>
+        <div style="font-size:0.8rem;color:var(--ink-3)" id="root-count-label">正在加载字根表…</div>
+      </div>
+
+      <div class="hit-banner" id="hit-banner">
+        <span id="hit-text"></span>
+        <a id="hit-search-link" href="./search.html" style="text-decoration:underline;font-weight:700">去拆分查询查看完整公式 →</a>
+      </div>
+
+      <div id="loading-wrap" class="qj-loader">
+        <div class="qj-dots"><span></span><span></span><span></span></div>
+        <div>正在加载 612 字根与高频例字…</div>
+      </div>
+
+      <!-- VIEW 1: TIGER-STYLE COMPARISON TABLE -->
+      <section id="panel-table" class="view-panel active">
+        <div class="tbl-wrap" id="tbl-wrap" style="display:none">
+          <table class="root-tbl">
+            <thead>
+              <tr>
+                <th style="width:28%">主根 + 变体</th>
+                <th style="width:14%">编码</th>
+                <th style="width:30%">音托读音 / 助记</th>
+                <th style="width:28%">高频例字</th>
+              </tr>
+            </thead>
+            <tbody id="root-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VIEW 2: INTERACTIVE 26-KEY KEYBOARD -->
+      <section id="panel-keyboard" class="view-panel">
+        <div class="kb-rows" id="kb-rows"></div>
+      </section>
+
+      <!-- VIEW 3: HD PNG CHART -->
+      <section id="panel-chart" class="view-panel">
+        <div class="glass-card" style="margin-top:1.25rem;padding:1rem">
+          <div class="glass-content">
+            <img src="./assets/qingjian_v2_mingyu_chart.png" alt="青简输入法·鸣玉 v2 612 提纯大字根全图" style="width:100%;border-radius:0.9rem;background:#fffdf9" />
+            <div style="margin-top:0.9rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem">
+              <span style="font-size:0.86rem;color:var(--ink-3)">高清 PNG 原图（含 26 键大/小码、一简提示与五笔兜底速查）</span>
+              <div style="display:flex;gap:0.55rem">
+                <a class="pill-btn primary" href="./assets/qingjian_v2_mingyu_chart.png" download="qingjian_v2_mingyu_chart.png">下载高清原图</a>
+                <a class="pill-btn" href="./practice.html?mode=base">去练基础字根 →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: CODING RULES & SHORTCUTS -->
+      <section id="panel-rules" class="view-panel">
+        <div class="rules-cards">
+          <article class="glass-card rule-box">
+            <div class="glass-content">
+              <h3>单字取码公式（四码定长）</h3>
+              <ul>
+                <li><strong>一码根（成字根）</strong>：<code>大码 + 小码 + 首笔</code>（如 我 = <code>ewp</code>，一简 <code>e</code>）</li>
+                <li><strong>两根字（DDXX）</strong>：<code>大1 + 大2 + 小1 + 小2</code>（如 清 = <code>vasq</code>，二简 <code>va</code>）</li>
+                <li><strong>三根字（DDDX）</strong>：<code>大1 + 大2 + 大3 + 末小</code>（如 简 = <code>wlzr</code>，三简 <code>wlz</code>）</li>
+                <li><strong>四根及以上</strong>：<code>大1 + 大2 + 大3 + 末大</code>（如 舞 = <code>wsro</code>，全程不取小码）</li>
+              </ul>
+            </div>
+          </article>
+          <article class="glass-card rule-box">
+            <div class="glass-content">
+              <h3>零查表小码规则</h3>
+              <ul>
+                <li><strong>94.6% 有音部件</strong>：直接取读音拼音首字母（如 氵水→<code>s</code>，青→<code>q</code>，亻人→<code>r</code>）</li>
+                <li><strong>5.4% 无音笔画散件</strong>：统一按首笔五码兜底：<code>横h · 竖s · 撇p · 点d · 折z</code></li>
+                <li><strong>无需背小码表</strong>：只需记住 612 大字根落在 26 键哪一个大码，小码靠语感即得。</li>
+              </ul>
+            </div>
+          </article>
+          <article class="glass-card rule-box">
+            <div class="glass-content">
+              <h3>词组与空三码简词</h3>
+              <ul>
+                <li><strong>二字词（2+2）</strong>：每字前两码（如 宝宝 = <code>gsgs</code>，中国 = <code>bzcs</code>）</li>
+                <li><strong>三字词（1+1+2）</strong>：前两字首码 + 末字前两码（如 输入法 = <code>cpvi</code>）</li>
+                <li><strong>四字及以上词</strong>：一二三末字各取首码（<code>1+1+1+末1</code>）</li>
+                <li><strong>6000 空三码简词</strong>：可选热开关，零单字冲突解放 2509 条四码撞车词（如 中国 <code>bzc</code>）。</li>
+              </ul>
+            </div>
+          </article>
+          <article class="glass-card rule-box">
+            <div class="glass-content">
+              <h3>Rime 实机快捷键与遮罩</h3>
+              <ul>
+                <li><code>Ctrl + J</code>：随时开关<strong>实时拆根注释</strong>（基于原生 C++ ReverseDb，冷启动仅 2.8 ms）</li>
+                <li><code>Ctrl + Shift + O</code> / <code>F4</code>：切换<strong>鸣玉简 / 和鸣繁</strong>、<strong>简词开关</strong>、<strong>出简不出全 / 出简让全</strong>、<strong>通规 / 十万全集</strong></li>
+                <li><code>Space</code> 首选 · <code>;</code> 选二 · <code>'</code> 选三 · 第四码唯一自动顶屏。</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- Root Detail Modal -->
+<div class="qj-modal-bg" id="root-modal-bg" data-open="false" aria-hidden="true">
+  <div class="qj-modal" id="root-modal"></div>
+</div>
+
+<script src="./assets/common.js"></script>
+<script>
+(() => {
+  QJ.initChrome("roots");
+
+  let schemeId = "mingyu";
+  let curView = "table";
+  let filterType = "all";
+  let filterKey = "";
+  let queryStr = "";
+  let ready = false;
+
+  const searchInp = document.getElementById("root-search");
+  const tbody = document.getElementById("root-tbody");
+  const tblWrap = document.getElementById("tbl-wrap");
+  const kbRows = document.getElementById("kb-rows");
+  const countLbl = document.getElementById("root-count-label");
+  const resetBtn = document.getElementById("btn-reset-filter");
+  const hitBanner = document.getElementById("hit-banner");
+  const hitText = document.getElementById("hit-text");
+  const hitLink = document.getElementById("hit-search-link");
+  const modalBg = document.getElementById("root-modal-bg");
+  const modalEl = document.getElementById("root-modal");
+
+  // Build A-Z sidebar key jump buttons
+  const azGrid = document.getElementById("az-grid");
+  azGrid.innerHTML = "abcdefghijklmnopqrstuvwxyz".split("").map((k) =>
+    `<button type="button" class="az-btn" data-k="${k}">${k}</button>`
+  ).join("");
+  azGrid.querySelectorAll(".az-btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      filterKey = filterKey === b.dataset.k ? "" : b.dataset.k;
+      syncAzButtons();
+      renderCurrent();
+    });
+  });
+  function syncAzButtons() {
+    azGrid.querySelectorAll(".az-btn").forEach((b) => b.classList.toggle("active", b.dataset.k === filterKey));
+  }
+
+  function highlightPhonetic(desc, x1) {
+    const clean = (desc || "").replace(/^随[^:]+:/, "");
+    if (!clean) return `<span style="color:var(--ink-4)">小码 ${x1}</span>`;
+    const escClean = QJ.esc(clean);
+    const re = new RegExp(`^(${x1})`, "i");
+    if (re.test(clean)) {
+      return escClean.replace(re, '<span class="phon-hl">$1</span>');
+    }
+    return `${escClean} <span class="code-chip muted" style="font-size:.72rem;padding:.05rem .38rem;margin-left:.25rem">小码 ${x1}</span>`;
+  }
+
+  function getHitRootSet(q) {
+    const set = new Set();
+    const matchedChars = [];
+    for (const ch of [...q]) {
+      if (QJ.charIdx.has(ch)) {
+        const ci = QJ.charIdx.get(ch);
+        matchedChars.push(ch);
+        for (const r of QJ.decodeSplitSeq(QJ.sp612[ci])) set.add(r);
+      }
+    }
+    return { set, matchedChars };
+  }
+
+  function getFilteredGroups() {
+    const idx = QJ.getIndex(schemeId);
+    const q = queryStr.trim().toLowerCase();
+    const { set: hitRoots, matchedChars } = getHitRootSet(queryStr.trim());
+
+    if (matchedChars.length) {
+      hitBanner.classList.add("show");
+      hitText.textContent = `已高亮「${matchedChars.join("")}」拆出的 ${hitRoots.size} 个字根`;
+      hitLink.href = `./search.html?q=${encodeURIComponent(matchedChars.join(""))}`;
+    } else {
+      hitBanner.classList.remove("show");
+    }
+
+    // Group roots by (d, grp)
+    const grouped = [];
+    const seenGrp = new Set();
+    for (const [rIdx, info] of idx.rootInfo) {
+      if (seenGrp.has(info.grp)) continue;
+      seenGrp.add(info.grp);
+      const members = (idx.groupsMap.get(info.grp) || [rIdx]).map((m) => idx.rootInfo.get(m)).filter(Boolean);
+      members.sort((a, b) => b.uses - a.uses);
+      const main = members[0];
+      const maxUses = Math.max(...members.map((m) => m.uses));
+      const anyPua = members.some((m) => m.root[3] === 1 || !!m.root[5]);
+      const anyTrad = members.some((m) => m.isTrad);
+      const anyHit = members.some((m) => hitRoots.has(m.rIdx));
+
+      if (filterKey && main.d !== filterKey) continue;
+      if (filterType === "core" && maxUses < 80) continue;
+      if (filterType === "pua" && !anyPua) continue;
+      if (filterType === "trad" && !anyTrad) continue;
+
+      if (q) {
+        if (matchedChars.length) {
+          const directGlyph = members.some((m) => queryStr.includes(m.root[1]) || (m.root[4] || "").includes(queryStr.trim()));
+          if (!anyHit && !directGlyph) continue;
+        } else {
+          const code2 = (main.d + main.x1).toLowerCase();
+          const code3 = (main.d + main.x1 + main.x2).toLowerCase();
+          const descAll = members.map((m) => (m.root[4] || "").toLowerCase()).join(" ");
+          if (!code2.includes(q) && !code3.includes(q) && !descAll.includes(q)) continue;
+        }
+      }
+      grouped.push({ main, members, anyHit, anyTrad, maxUses });
+    }
+
+    grouped.sort((a, b) => {
+      if (a.main.d !== b.main.d) return a.main.d.localeCompare(b.main.d);
+      if (a.main.x1 !== b.main.x1) return a.main.x1.localeCompare(b.main.x1);
+      return b.maxUses - a.maxUses;
+    });
+    return { grouped, hitRoots };
+  }
+
+  function renderTable() {
+    const idx = QJ.getIndex(schemeId);
+    const { grouped } = getFilteredGroups();
+    countLbl.textContent = `当前显示 ${grouped.length} 组字根（共 ${grouped.reduce((s, g) => s + g.members.length, 0)} 个字根）`;
+    resetBtn.style.display = (filterKey || filterType !== "all" || queryStr.trim()) ? "" : "none";
+
+    let html = "";
+    let lastKey = "";
+    for (const g of grouped) {
+      const m = g.main;
+      if (m.d !== lastKey) {
+        lastKey = m.d;
+        const j1 = idx.jian1ByKey.get(m.d) || "";
+        const hand = QJ.LEFT_KEYS.has(m.d) ? "左手" : "右手";
+        html += `<tr class="key-group-row"><td colspan="4"><span class="key-badge">${m.d}</span>${m.d.toUpperCase()} 键 · ${hand}${j1 ? ` · 一简「${j1}」` : ""}</td></tr>`;
+      }
+      const glyphsHtml = g.members.map((mem, i) =>
+        `<span class="${i === 0 ? "rt-main" : "rt-var"}">${QJ.renderGlyph(mem.rIdx, i === 0 ? 22 : 18)}</span>`
+      ).join("");
+      const exIds = idx.rootExamples.get(m.rIdx) || [];
+      const exHtml = exIds.slice(0, 6).map((ci) => {
+        const ch = QJ.chars[ci];
+        return `<a class="rt-ex" href="./search.html?q=${encodeURIComponent(ch)}" onclick="event.stopPropagation()">${QJ.esc(ch)}</a>`;
+      }).join("");
+      html += `
+        <tr class="${g.anyHit ? "hit" : ""}" data-ridx="${m.rIdx}">
+          <td><div class="rt-glyphs">${glyphsHtml}${g.anyTrad ? ' <span class="code-chip warn" style="font-size:.66rem;padding:.05rem .35rem">繁旁</span>' : ""}</div></td>
+          <td><span class="rt-code"><span class="c-d">${m.d}</span><span class="c-x">${m.x1}</span><span class="c-s">·${m.x2}</span></span></td>
+          <td>${highlightPhonetic(m.root[4], m.x1)}</td>
+          <td><div class="rt-ex-list">${exHtml || '<span style="color:var(--ink-4)">—</span>'}</div></td>
+        </tr>`;
+    }
+    tbody.innerHTML = html || `<tr><td colspan="4" style="text-align:center;padding:3rem;color:var(--ink-3)">未找到匹配的字根，可尝试重置筛选。</td></tr>`;
+    tblWrap.style.display = "";
+    tbody.querySelectorAll("tr[data-ridx]").forEach((tr) => {
+      tr.addEventListener("click", () => openRootModal(Number(tr.dataset.ridx)));
+    });
+  }
+
+  function renderKeyboard() {
+    const idx = QJ.getIndex(schemeId);
+    const { set: hitRoots, matchedChars } = getHitRootSet(queryStr.trim());
+    if (matchedChars.length) {
+      hitBanner.classList.add("show");
+      hitText.textContent = `已高亮「${matchedChars.join("")}」拆出的 ${hitRoots.size} 个字根`;
+      hitLink.href = `./search.html?q=${encodeURIComponent(matchedChars.join(""))}`;
+    } else {
+      hitBanner.classList.remove("show");
+    }
+    const q = queryStr.trim().toLowerCase();
+    let totalShown = 0;
+
+    kbRows.innerHTML = QJ.QWERTY.map((row, ri) => {
+      const cards = [...row].map((k) => {
+        if (filterKey && filterKey !== k) return "";
+        const roots = (idx.keyRoots.get(k) || []).slice().sort((a, b) => b.uses - a.uses);
+        const filtered = roots.filter((r) => {
+          if (filterType === "core" && r.uses < 80) return false;
+          if (filterType === "pua" && !(r.root[3] === 1 || !!r.root[5])) return false;
+          if (filterType === "trad" && !r.isTrad) return false;
+          if (q && !hitRoots.size) {
+            const desc = (r.root[4] || "").toLowerCase();
+            if (!(r.d + r.x1).includes(q) && !desc.includes(q)) return false;
+          }
+          return true;
+        });
+        totalShown += filtered.length;
+        const hasHit = filtered.some((r) => hitRoots.has(r.rIdx));
+        const j1 = idx.jian1ByKey.get(k) || "";
+        const hand = QJ.LEFT_KEYS.has(k) ? "left" : "right";
+        const pills = filtered.map((r) => {
+          const isHit = hitRoots.has(r.rIdx);
+          return `<button type="button" class="kr-pill${isHit ? " hit" : ""}${r.isTrad ? " trad" : ""}" data-ridx="${r.rIdx}" title="${QJ.esc(r.root[4] || "")} (${r.d}${r.x1}${r.x2})">${QJ.renderGlyph(r.rIdx, 16)}<small>${r.x1}</small></button>`;
+        }).join("");
+        return `
+          <div class="kcard ${hand}${hasHit ? " has-hit" : ""}">
+            <div class="kcard-head">
+              <span class="kcard-l">${k}</span>
+              ${j1 ? `<span class="kcard-j1">一简 ${j1}</span>` : ""}
+            </div>
+            <div class="kcard-roots">${pills || '<span style="font-size:.76rem;color:var(--ink-4)">无匹配</span>'}</div>
+          </div>`;
+      }).join("");
+      return `<div class="kb-row r${ri + 1}">${cards}</div>`;
+    }).join("");
+
+    countLbl.textContent = `26 键键盘全景 · 当前展示 ${totalShown} 个字根`;
+    resetBtn.style.display = (filterKey || filterType !== "all" || queryStr.trim()) ? "" : "none";
+    kbRows.querySelectorAll(".kr-pill").forEach((b) => {
+      b.addEventListener("click", () => openRootModal(Number(b.dataset.ridx)));
+    });
+  }
+
+  function openRootModal(rIdx) {
+    const idx = QJ.getIndex(schemeId);
+    const info = idx.rootInfo.get(rIdx);
+    if (!info) return;
+    const members = (idx.groupsMap.get(info.grp) || [rIdx]).map((m) => idx.rootInfo.get(m)).filter(Boolean);
+    const exIds = idx.rootExamples.get(rIdx) || [];
+    const exHtml = exIds.map((ci) => {
+      const ch = QJ.chars[ci];
+      const full = QJ.unpackCode(idx.charFullInt[ci]);
+      const sh = idx.shortCodeByChar.get(ci);
+      return `<a class="rm-ex" href="./search.html?q=${encodeURIComponent(ch)}"><b>${QJ.esc(ch)}</b><code>${sh ? sh + " / " : ""}${full}</code></a>`;
+    }).join("");
+
+    modalEl.innerHTML = `
+      <div class="rm-top">
+        <div class="rm-glyph">${QJ.renderGlyph(rIdx, 40)}</div>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:.45rem;flex-wrap:wrap">
+            <span class="code-chip" style="font-size:1rem">大码 ${info.d.toUpperCase()}</span>
+            <span class="code-chip teal" style="font-size:1rem">小码 ${info.x1}</span>
+            <span class="code-chip muted">首笔 ${QJ.STROKE_LABELS[info.x2] || info.x2}</span>
+          </div>
+          <p style="margin:.45rem 0 0;font-size:.88rem;color:var(--ink-2)"><strong>助记：</strong>${QJ.esc((info.root[4] || "字根").replace(/^随[^:]+:/, ""))} · 全集构字 <strong>${info.uses}</strong> 次</p>
+        </div>
+        <button type="button" class="pill-btn" id="close-rm">关闭</button>
+      </div>
+      ${members.length > 1 ? `
+        <div style="margin-bottom:.9rem">
+          <div style="font-size:.8rem;font-weight:700;color:var(--ink-3);margin-bottom:.4rem">同源归并组（共 ${members.length} 项共享大码 ${info.d.toUpperCase()}）</div>
+          <div style="display:flex;flex-wrap:wrap;gap:.45rem">${members.map((m) => `<span class="kr-pill">${QJ.renderGlyph(m.rIdx, 18)}<small>${m.d}${m.x1}</small></span>`).join("")}</div>
+        </div>` : ""}
+      <div>
+        <div style="font-size:.8rem;font-weight:700;color:var(--ink-3)">高频例字（点击跳转拆分查询）</div>
+        <div class="rm-ex-grid">${exHtml || '<span style="font-size:.84rem;color:var(--ink-4)">暂无常用例字</span>'}</div>
+      </div>`;
+    modalBg.setAttribute("data-open", "true");
+    modalBg.setAttribute("aria-hidden", "false");
+    document.getElementById("close-rm").addEventListener("click", closeRootModal);
+  }
+  function closeRootModal() {
+    modalBg.setAttribute("data-open", "false");
+    modalBg.setAttribute("aria-hidden", "true");
+  }
+  modalBg.addEventListener("click", (e) => { if (e.target === modalBg) closeRootModal(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeRootModal();
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); searchInp.focus(); searchInp.select(); }
+  });
+
+  const VIEW_TITLES = {
+    table: ["青简字根对照表", "同源形近归并 466 组（平均每键 17.9 组），输入任意汉字可高亮其拆出的全部字根。"],
+    keyboard: ["26 键交互键盘全景", "蓝色左手 / 青色右手分布，点击任意字根查看同源组与高频例字。"],
+    chart: ["高清 612 字根全图", "完整一图流方案图，适合桌面参考与打印。"],
+    rules: ["取码与快捷键速查", "四码定长公式、零查表音托小码与 Rime 实机遮罩快捷键。"],
+  };
+
+  function switchView(v) {
+    curView = v;
+    document.querySelectorAll("#view-nav button").forEach((b) => b.classList.toggle("active", b.dataset.view === v));
+    document.querySelectorAll(".view-panel").forEach((p) => p.classList.toggle("active", p.id === "panel-" + v));
+    document.getElementById("docs-title").textContent = VIEW_TITLES[v][0];
+    document.getElementById("docs-sub").textContent = VIEW_TITLES[v][1];
+    document.getElementById("filter-toolbar").style.display = (v === "table" || v === "keyboard") ? "" : "none";
+    if (ready) renderCurrent();
+  }
+
+  function renderCurrent() {
+    if (!ready) return;
+    if (curView === "table") renderTable();
+    else if (curView === "keyboard") renderKeyboard();
+  }
+
+  document.querySelectorAll("#view-nav button").forEach((b) => b.addEventListener("click", () => switchView(b.dataset.view)));
+  document.querySelectorAll("#scheme-seg .seg-btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      schemeId = b.dataset.sc;
+      document.querySelectorAll("#scheme-seg .seg-btn").forEach((x) => x.classList.toggle("active", x === b));
+      document.getElementById("btn-f-trad").style.display = schemeId === "heming" ? "" : "none";
+      if (schemeId !== "heming" && filterType === "trad") {
+        filterType = "all";
+        document.querySelectorAll("#root-filter-seg .seg-btn").forEach((x) => x.classList.toggle("active", x.dataset.f === "all"));
+      }
+      renderCurrent();
+    });
+  });
+  document.querySelectorAll("#root-filter-seg .seg-btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      filterType = b.dataset.f;
+      document.querySelectorAll("#root-filter-seg .seg-btn").forEach((x) => x.classList.toggle("active", x === b));
+      renderCurrent();
+    });
+  });
+  searchInp.addEventListener("input", () => {
+    queryStr = searchInp.value;
+    if (curView !== "table" && curView !== "keyboard") switchView("table");
+    else renderCurrent();
+  });
+  resetBtn.addEventListener("click", () => {
+    filterKey = ""; filterType = "all"; queryStr = ""; searchInp.value = "";
+    syncAzButtons();
+    document.querySelectorAll("#root-filter-seg .seg-btn").forEach((x) => x.classList.toggle("active", x.dataset.f === "all"));
+    renderCurrent();
+  });
+
+  // Boot
+  QJ.load().then(() => {
+    QJ.getIndex("mingyu");
+    ready = true;
+    document.getElementById("loading-wrap").style.display = "none";
+    const params = new URLSearchParams(location.search);
+    if (params.get("key") && /^[a-z]$/i.test(params.get("key"))) {
+      filterKey = params.get("key").toLowerCase();
+      syncAzButtons();
+    }
+    if (params.get("q")) {
+      queryStr = params.get("q");
+      searchInp.value = queryStr;
+    }
+    const v = params.get("view");
+    if (v && VIEW_TITLES[v]) switchView(v);
+    else renderCurrent();
+  }).catch((err) => {
+    document.getElementById("loading-wrap").innerHTML = `<div>字根数据加载失败：${QJ.esc(err.message)}</div>`;
+  });
+})();
+</script>
+</body>
+</html>
