@@ -701,8 +701,8 @@
               </div>
               <span style="margin-left:.3rem">字集</span>
               <div class="seg-group" id="mask-cs-seg">
-                <button type="button" class="seg-btn active" data-v="tygf">通规8105</button>
-                <button type="button" class="seg-btn" data-v="simp_trad">简繁常用</button>
+                <button type="button" class="seg-btn active" data-v="basic">基本区</button>
+                <button type="button" class="seg-btn" data-v="tygf">通规8105</button>
                 <button type="button" class="seg-btn" data-v="full_100k">十万全集</button>
               </div>
             </div>
@@ -845,7 +845,7 @@
     // IME shared (type & free)
     cnMode: true,
     shortMode: "cjbcq",
-    charsetMask: "tygf",
+    charsetMask: "basic",
     userPickedCs: false,
     wordMode: true,
     jianciMode: false,
@@ -1554,10 +1554,6 @@
     b.addEventListener("click", () => {
       S.schemeId = b.dataset.sc;
       document.querySelectorAll("#scheme-seg .seg-btn").forEach((x) => x.classList.toggle("active", x === b));
-      if (!S.userPickedCs) {
-        S.charsetMask = S.schemeId === "heming" ? "simp_trad" : "tygf";
-        document.querySelectorAll("#mask-cs-seg .seg-btn").forEach((x) => x.classList.toggle("active", x.dataset.v === S.charsetMask));
-      }
       if (S.mode === "base") initBaseDrill();
       else if (S.mode === "split") initSplitDrill();
       else { updateIme(); renderVkb(); if (S.mode === "type") renderPassage(); }

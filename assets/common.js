@@ -531,7 +531,7 @@
     const idx = getIndex(schemeId);
     const sc = idx.sc;
     const shortMode = opts.shortMode || "cjbcq";
-    const charsetMask = opts.charsetMask || (sc.isMix ? "simp_trad" : "tygf");
+    const charsetMask = opts.charsetMask || "basic";
     const wordMode = opts.wordMode !== false;
     const jianciMode = !!opts.jianciMode;
     const wantComp = opts.wantComp !== false;
@@ -545,7 +545,11 @@
       if (charsetMask === "full_100k") return true;
       const m = CHAR_MASK[ci];
       if (m & 4) return true;
-      if (charsetMask === "simp_trad" && (m & 8)) return true;
+      if (sc.isMix && (m & 8)) return true;
+      if (charsetMask === "basic") {
+        const cp = CHARS[ci].codePointAt(0) || 0;
+        if (cp >= 0x4E00 && cp <= 0x9FFF) return true;
+      }
       return false;
     };
 
