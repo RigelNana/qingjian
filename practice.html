@@ -1635,7 +1635,7 @@
   });
 
   // Free buttons
-  document.getElementById("btn-free-demo").addEventListener("click", () => commitText("青简输入法丛：鸣玉简、和鸣繁，零查表音托双璧。"));
+  document.getElementById("btn-free-demo").addEventListener("click", () => commitText("青简输入法：鸣玉简、和鸣繁，零查表音托双璧。"));
   document.getElementById("btn-free-clear").addEventListener("click", () => { freeEd.value = ""; document.getElementById("free-stats").innerHTML = "已输入 <b>0</b> 字"; freeEd.focus(); });
   document.getElementById("btn-free-copy").addEventListener("click", (e) => {
     navigator.clipboard?.writeText(freeEd.value);
