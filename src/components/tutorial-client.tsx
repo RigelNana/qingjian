@@ -677,7 +677,7 @@ export function TutorialClient() {
                       仅利用单字完全用不到的空三码位，与全部单字 100% 零冲突；Rime 默认开启，随时可按 <kbd className="rounded border px-1 font-mono">Ctrl+Shift+C</kbd> 关闭。
                     </p>
                     <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                      {["便是", "越高", "维度", "不妨", "找出", "不可以", "为什么会", "你的"].map((w) => {
+                      {["就是", "一个", "但是", "所以", "我们", "因为", "还是", "宝宝"].map((w) => {
                         const c3 = idx?.jianCiByWord.get(w) ?? "";
                         const full = qingjian.lookupWord(w, scheme)?.code ?? "";
                         return (
