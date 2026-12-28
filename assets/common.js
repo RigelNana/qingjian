@@ -302,16 +302,21 @@
 
   function lvName(lv) { return lv === 1 ? "一简" : lv === 2 ? "二简" : "三简"; }
 
+  const PUA_REMAP = { 0xf000: 0xec05, 0xf003: 0xec03, 0xf004: 0xe0d1, 0xf00a: 0xe1a6, 0xf00b: 0xe1a7 };
+  const STROKE_CHAR = { "1": "一", "2": "丨", "3": "丿", "4": "丶", "5": "乙", "6": "乚" };
+
   function renderGlyph(rIdx, sizePx = 22, extraClass = "") {
     const r = DATA?.roots[rIdx];
     if (!r) return "";
-    const svg = r[5];
-    if (svg) {
-      const [vb, sw, ds] = svg;
-      const paths = ds.map((d) => `<path d="${d}" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`).join("");
-      return `<svg class="gsvg ${extraClass}" style="width:${sizePx}px;height:${sizePx}px" viewBox="${vb}" aria-hidden="true">${paths}</svg>`;
+    const id = r[0];
+    if (id === "卄") return `<span class="gch ${extraClass}" style="font-size:${sizePx}px">艹</span>`;
+    if (STROKE_CHAR[id]) return `<span class="gch ${extraClass}" style="font-size:${sizePx}px">${STROKE_CHAR[id]}</span>`;
+    const cp = id.codePointAt(0);
+    if (cp >= 0xe000 && cp <= 0xf8ff) {
+      const ch = String.fromCodePoint(PUA_REMAP[cp] || cp);
+      return `<span class="gch gch-pua ${extraClass}" style="font-size:${sizePx}px">${ch}</span>`;
     }
-    return `<span class="gch ${extraClass}" style="font-size:${sizePx}px">${esc(r[1])}</span>`;
+    return `<span class="gch ${extraClass}" style="font-size:${sizePx}px">${esc(id)}</span>`;
   }
 
   async function load() {
