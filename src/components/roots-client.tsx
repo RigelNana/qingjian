@@ -527,7 +527,7 @@ export function RootsClient() {
                       <li><strong className="text-foreground">二字词（2+2）</strong>：每字前两码（中国 <code>bzcs</code>）</li>
                       <li><strong className="text-foreground">三字词（1+1+2）</strong>：前两字首码 + 末字前两码（输入法 <code>cpvi</code>）</li>
                       <li><strong className="text-foreground">四字及以上</strong>：一二三末首码（中华人民共和国 <code>bajc</code>）</li>
-                      <li><strong className="text-foreground">6,000 空三码简词</strong>：默认开启，按词频优先与单字零冲突（但是 <code>iou</code>、一个 <code>rhj</code>、宝宝 <code>gsg</code>）。</li>
+                      <li><strong className="text-foreground">6,000 空三码简词</strong>：默认「简词不出全」，按 <code>Ctrl+Shift+C</code> 可三态切换「简词不出全 → 简词关 → 简词出全」（但是 <code>iou</code>、一个 <code>rhj</code>、宝宝 <code>gsg</code>）。</li>
                     </ul>
                   </CardContent>
                 </Card>

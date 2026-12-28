@@ -674,7 +674,7 @@ export function TutorialClient() {
                   <div>
                     <h3 className="mb-2 text-base font-bold text-foreground">6,000 空三码零冲突简词（默认开启）</h3>
                     <p className="mb-3 text-xs leading-relaxed text-muted-foreground">
-                      仅利用单字完全用不到的空三码位，与全部单字 100% 零冲突；Rime 默认开启，随时可按 <kbd className="rounded border px-1 font-mono">Ctrl+Shift+C</kbd> 关闭。
+                      仅利用单字完全用不到的空三码位，与全部单字 100% 零冲突；Rime 默认开启「简词不出全」（解放四码撞车词为首选），按 <kbd className="rounded border px-1 font-mono">Ctrl+Shift+C</kbd> 可在「简词不出全 → 简词关 → 简词出全」间三态切换。
                     </p>
                     <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                       {["就是", "一个", "但是", "所以", "我们", "因为", "还是", "宝宝"].map((w) => {
