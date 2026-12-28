@@ -62,6 +62,7 @@
             </a>
 
             <nav class="nav-actions" aria-label="主导航">
+              <a class="nav-link" href="./tutorial.html"${isCur("tutorial")}>教程</a>
               <a class="nav-link" href="./roots.html"${isCur("roots")}>字根</a>
               <a class="nav-link" href="./search.html"${isCur("search")}>查询</a>
               <button class="nav-link" type="button" data-trigger="practice" aria-expanded="false" aria-controls="nav-practice"${isCur("practice")}>练习</button>
@@ -115,6 +116,10 @@
                   <a class="nav-panel-link" href="./index.html">
                     <strong>青简官网首页</strong>
                     <span>方案特性、取码演示与 11.68 亿字横评</span>
+                  </a>
+                  <a class="nav-panel-link" href="./tutorial.html"${isCur("tutorial")}>
+                    <strong>完整方案教程</strong>
+                    <span>四码规则、宇浩同源拆分、禁手与 Rime 遮罩</span>
                   </a>
                   <a class="nav-panel-link" target="_blank" rel="noreferrer" href="https://github.com/RigelNana/rime">
                     <strong>Rime 跨平台配置库</strong>
