@@ -333,7 +333,7 @@ export function TutorialClient() {
           <Separator />
           <div className="flex flex-col gap-1 text-sm text-muted-foreground">
             <Link href="/roots/" className="rounded-md px-2 py-1 hover:bg-muted hover:text-foreground">612 字根对照表 ↗</Link>
-            <Link href="/search/" className="rounded-md px-2 py-1 hover:bg-muted hover:text-foreground">实时拆分查询 ↗</Link>
+            <Link href="/search/" className="rounded-md px-2 py-1 hover:bg-muted hover:text-foreground">单字拆分查询 ↗</Link>
             <Link href="/practice/?mode=base" className="rounded-md px-2 py-1 hover:bg-muted hover:text-foreground">基础字根练习 ↗</Link>
             <Link href="/practice/?mode=type" className="rounded-md px-2 py-1 hover:bg-muted hover:text-foreground">赛文跟打试打 ↗</Link>
           </div>
@@ -1049,7 +1049,7 @@ export function TutorialClient() {
                   { href: "/roots/", t: "612 字根对照表", d: "A–Z 检索 466 组主根变体与交互键盘图" },
                   { href: "/practice/?mode=base", t: "基础字根练习", d: "间隔重复助你快速建立肌肉记忆" },
                   { href: "/practice/?mode=split", t: "高频必拆字特训", d: "实战巩固单字四码槽位直觉" },
-                  { href: "/search/", t: "在线拆分查询", d: "输入任意汉字、整句或编码查同码桶" },
+                  { href: "/search/", t: "在线单字查询", d: "输入任意汉字或编码查拆解与同码单字" },
                 ].map((c) => (
                   <Link
                     key={c.href}

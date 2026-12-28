@@ -236,7 +236,7 @@ export function RootsClient() {
           <Separator />
           <div className="flex flex-col gap-1 text-sm text-muted-foreground">
             <Link href="/tutorial/" className="rounded-md px-2 py-1 hover:bg-muted hover:text-foreground">完整方案教程 ↗</Link>
-            <Link href="/search/" className="rounded-md px-2 py-1 hover:bg-muted hover:text-foreground">拆分查询 ↗</Link>
+            <Link href="/search/" className="rounded-md px-2 py-1 hover:bg-muted hover:text-foreground">单字拆分查询 ↗</Link>
             <Link href="/practice/?mode=base" className="rounded-md px-2 py-1 hover:bg-muted hover:text-foreground">基础字根练习 ↗</Link>
           </div>
         </aside>
@@ -304,7 +304,7 @@ export function RootsClient() {
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-primary/25 bg-primary/10 px-4 py-2.5 text-xs font-semibold text-primary">
               <span>已高亮「{matchedChars.join("")}」拆出的 {hitRoots.size} 个字根</span>
               <Link href={`/search/?q=${encodeURIComponent(matchedChars.join(""))}&scheme=${scheme}`} className="underline">
-                去拆分查询查看完整公式 →
+                去单字查询查看完整公式 →
               </Link>
             </div>
           )}

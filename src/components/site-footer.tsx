@@ -21,7 +21,7 @@ export function SiteFooter() {
           <div className="flex flex-col gap-2.5">
             <h3 className="text-sm font-bold text-foreground">在线练习与查询</h3>
             <ul className="flex flex-col gap-2 text-sm text-muted-foreground">
-              <li><Link href="/search/" className="transition-colors hover:text-primary">单字与整句拆分查询</Link></li>
+              <li><Link href="/search/" className="transition-colors hover:text-primary">单字拆分查询</Link></li>
               <li><Link href="/practice/?mode=base" className="transition-colors hover:text-primary">基础 612 字根练习</Link></li>
               <li><Link href="/practice/?mode=split" className="transition-colors hover:text-primary">高频必拆字练习</Link></li>
               <li><Link href="/practice/?mode=type" className="transition-colors hover:text-primary">赛文跟打（冰灯）</Link></li>

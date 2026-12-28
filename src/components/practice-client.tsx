@@ -1222,7 +1222,7 @@ export function PracticeClient() {
                             <span className="text-muted-foreground">{freeLastInfo.w.rule}</span>
                           </div>
                           <Link href={`/search/?q=${encodeURIComponent(freeLastInfo.w.word)}&scheme=${scheme}`} className="font-semibold text-primary hover:underline">
-                            查看详解 →
+                            逐字拆解 →
                           </Link>
                         </>
                       ) : (

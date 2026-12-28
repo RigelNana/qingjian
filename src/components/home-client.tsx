@@ -149,7 +149,7 @@ export function HomeClient() {
             <Button size="lg" variant="outline" asChild className="rounded-full bg-background/75 px-5 backdrop-blur-sm">
               <Link href="/search/">
                 <Search data-icon="inline-start" />
-                拆分查询
+                单字查询
               </Link>
             </Button>
           </motion.div>
@@ -257,7 +257,7 @@ export function HomeClient() {
                       <p className="text-xs text-muted-foreground md:text-right">
                         {curEx.rule} ·{" "}
                         <Link href={`/search/?q=${encodeURIComponent(curEx.q)}`} className="font-semibold text-primary underline underline-offset-4">
-                          查看详解 →
+                          {[...curEx.q].length > 1 ? "逐字拆解 →" : "查看详解 →"}
                         </Link>
                       </p>
                     </div>
@@ -273,7 +273,7 @@ export function HomeClient() {
                   </span>
                   <div className="flex items-center gap-4">
                     <Link href="/tutorial/" className="font-semibold text-primary hover:underline">阅读完整教程 →</Link>
-                    <Link href="/search/" className="font-semibold text-primary hover:underline">拆分查询 →</Link>
+                    <Link href="/search/" className="font-semibold text-primary hover:underline">单字查询 →</Link>
                   </div>
                 </div>
                 <div className="grid grid-cols-6 gap-1.5 sm:grid-cols-13">

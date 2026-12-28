@@ -16,7 +16,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { lvName, qingjian, type CharLookupResult, type SchemeId } from "@/lib/qingjian-engine";
 import { cn } from "@/lib/utils";
 
-const QUICK_HINTS = ["青简", "清", "商", "恭", "舞", "國", "中国", "bzcs"] as const;
+const QUICK_HINTS = ["青", "简", "清", "商", "恭", "舞", "國", "vvqs"] as const;
 
 function CharResultCard({
   info,
@@ -110,9 +110,9 @@ function CharResultCard({
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
-            <span>全码 <code className="rounded bg-muted px-1 font-mono text-foreground">{info.full}</code> 同桶：</span>
+            <span>全码 <code className="rounded bg-muted px-1 font-mono text-foreground">{info.full}</code> 同码单字：</span>
             {info.bucket.length === 0 ? (
-              <span>唯一候选</span>
+              <span>唯一单字</span>
             ) : (
               info.bucket.slice(0, 10).map((b, i) => (
                 <button
@@ -159,8 +159,8 @@ export function SearchClient() {
     return qingjian.queryCandidates(trimmed.toLowerCase(), scheme, {
       shortMode: "keep",
       charsetMask: "full_100k",
-      wordMode: true,
-      jianciMode: true,
+      wordMode: false,
+      jianciMode: false,
       wantComp: true,
     });
   }, [ready, isCodeQuery, trimmed, scheme]);
@@ -169,11 +169,6 @@ export function SearchClient() {
     if (!ready || !trimmed || isCodeQuery) return [];
     return [...trimmed].filter((c) => qingjian.charIdx.has(c));
   }, [ready, trimmed, isCodeQuery]);
-
-  const wordResult = React.useMemo(() => {
-    if (!ready || hanChars.length < 2 || hanChars.length > 12) return null;
-    return qingjian.lookupWord(hanChars.join(""), scheme);
-  }, [ready, hanChars, scheme]);
 
   const uniqChars = React.useMemo(() => {
     const seen = new Set<string>();
@@ -199,9 +194,9 @@ export function SearchClient() {
 
       <div className="mx-auto flex max-w-5xl flex-col gap-7 px-4 sm:px-6">
         <header className="flex flex-col items-center gap-3 text-center">
-          <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">拆分查询</h1>
+          <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">单字拆分查询</h1>
           <p className="max-w-xl text-sm text-muted-foreground">
-            输入任意汉字、整句话或 1~4 位编码，即时查看 612 字根拆解、音托公式与同码候选桶。
+            输入任意汉字（支持连续多字批量拆解）或 1~4 位编码，即时查看 612 字根拆解、音托公式与同码单字。
           </p>
           <ToggleGroup
             type="single"
@@ -224,7 +219,7 @@ export function SearchClient() {
             <Input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="输入汉字、一句话，或编码（如 vvqs / bzcs）…"
+              placeholder="输入汉字或 1~4 位单字编码（如清、商、恭、vvqs）…"
               className="border-0 bg-transparent px-1 shadow-none focus-visible:ring-0"
             />
             {query && (
@@ -265,8 +260,8 @@ export function SearchClient() {
           <Card className="mx-auto w-full max-w-xl border-dashed bg-card/65 py-14 text-center">
             <CardContent className="flex flex-col items-center gap-2">
               <Grid2x2 className="size-9 text-muted-foreground/50" />
-              <h2 className="text-base font-bold text-foreground">从一个汉字或编码开始</h2>
-              <p className="text-xs text-muted-foreground">覆盖 102,389 Unicode 17 全字集、24 万词库与 1~4 码候选反查。</p>
+              <h2 className="text-base font-bold text-foreground">从一个汉字或单字编码开始</h2>
+              <p className="text-xs text-muted-foreground">覆盖 102,389 Unicode 17 全字集单字拆解与 1~4 码单字反查。</p>
             </CardContent>
           </Card>
         ) : isCodeQuery ? (
@@ -275,12 +270,12 @@ export function SearchClient() {
               <CardContent className="flex flex-wrap items-center gap-3 p-4">
                 <Badge className="px-3 py-1 font-mono text-base">{trimmed.toLowerCase()}</Badge>
                 <span className="text-sm font-semibold text-foreground">
-                  编码反查 · 共 {reverseCands.length} 条候选（点击任意字词查看拆解）
+                  单字编码反查 · 共 {reverseCands.length} 个单字（点击任意汉字查看拆解）
                 </span>
               </CardContent>
             </Card>
             {reverseCands.length === 0 ? (
-              <Card className="p-10 text-center text-sm text-muted-foreground">编码 {trimmed.toLowerCase()} 暂无匹配候选。</Card>
+              <Card className="p-10 text-center text-sm text-muted-foreground">编码 {trimmed.toLowerCase()} 暂无匹配单字。</Card>
             ) : (
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
                 {reverseCands.slice(0, 60).map((c, idx) => (
@@ -291,7 +286,7 @@ export function SearchClient() {
                     className="flex items-center justify-between gap-2 rounded-xl border border-border/75 bg-card/85 p-3.5 text-left transition-all hover:-translate-y-0.5 hover:border-primary"
                   >
                     <span className="font-sans text-xl font-extrabold text-foreground">{c.text}</span>
-                    <Badge variant={c.isWord ? "default" : "secondary"} className="font-mono text-[11px]">
+                    <Badge variant="secondary" className="font-mono text-[11px]">
                       #{idx + 1} {c.tag}
                       {c.comp ? ` +${c.comp}` : ""}
                     </Badge>
@@ -302,63 +297,10 @@ export function SearchClient() {
           </div>
         ) : hanChars.length === 0 ? (
           <Card className="p-10 text-center text-sm text-muted-foreground">
-            未识别到可拆解的汉字或编码，请输入中文或 1~4 位英文字母。
+            未识别到可拆解的汉字或编码，请输入中文汉字或 1~4 位英文字母。
           </Card>
         ) : (
           <div className="flex flex-col gap-5">
-            {wordResult && (
-              <Card className="border-primary/25 bg-card/90 shadow-md">
-                <CardContent className="flex flex-col gap-3.5 p-5">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-sans text-2xl font-extrabold text-foreground">{wordResult.word}</span>
-                    <Badge className="px-3 py-0.5 font-mono text-base font-extrabold">{wordResult.code}</Badge>
-                    {wordResult.jianCi && (
-                      <Badge variant="secondary" className="font-mono text-xs text-primary">空三简词 {wordResult.jianCi}</Badge>
-                    )}
-                    <Badge variant="outline" className="text-xs">
-                      {wordResult.inDict ? `词库收录 · 频 ${wordResult.inDict.f.toLocaleString()}` : "按规则合成词码"}
-                    </Badge>
-                    <Badge variant="outline" className="text-xs">{wordResult.rule}</Badge>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {wordResult.parts.map((p, i) => (
-                      <span
-                        key={p.ch + i}
-                        className={cn(
-                          "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-sm",
-                          p.take ? "border-border bg-muted/45 text-foreground" : "border-dashed opacity-55",
-                        )}
-                      >
-                        <strong>{p.ch}</strong>
-                        <span className="text-xs">{p.take ? <>取 <code className="font-mono font-bold text-primary">{p.take}</code></> : "略"}</span>
-                        <span className="font-mono text-[11px] text-muted-foreground">({p.ab})</span>
-                      </span>
-                    ))}
-                  </div>
-                  <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
-                    <span>词码 <code className="rounded bg-muted px-1 font-mono text-foreground">{wordResult.code}</code> 同桶：</span>
-                    {wordResult.bucket.length === 0 ? (
-                      <span>唯一候选</span>
-                    ) : (
-                      wordResult.bucket.slice(0, 8).map((b, i) => (
-                        <button
-                          key={`${b.text}-${i}`}
-                          type="button"
-                          onClick={() => jumpTo(b.text)}
-                          className={cn(
-                            "rounded-md px-2 py-0.5 text-xs transition-colors hover:text-primary",
-                            b.text === wordResult.word ? "bg-primary/12 font-bold text-primary" : "bg-muted/60 text-foreground",
-                          )}
-                        >
-                          {i + 1}. {b.text}
-                        </button>
-                      ))
-                    )}
-                  </div>
-                </CardContent>
-              </Card>
-            )}
-
             <div className={cn("grid gap-4", uniqChars.length === 1 ? "mx-auto w-full max-w-2xl grid-cols-1" : "md:grid-cols-2")}>
               {uniqChars.map((info) => (
                 <CharResultCard key={info.ch} info={info} scheme={scheme} onJump={jumpTo} />

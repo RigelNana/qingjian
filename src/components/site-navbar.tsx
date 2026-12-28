@@ -43,7 +43,7 @@ import { cn } from "@/lib/utils";
 const NAV_ITEMS = [
   { href: "/tutorial/", label: "教程", match: "/tutorial" },
   { href: "/roots/", label: "字根", match: "/roots" },
-  { href: "/search/", label: "查询", match: "/search" },
+  { href: "/search/", label: "查字", match: "/search" },
 ] as const;
 
 const PRACTICE_LINKS = [
@@ -247,7 +247,7 @@ export function SiteNavbar() {
                   className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-semibold hover:bg-muted"
                 >
                   <Search className="size-4 text-primary" />
-                  <span>实时拆分查询</span>
+                  <span>单字拆分查询</span>
                 </Link>
                 <Separator className="my-2" />
                 <div className="px-3 text-xs font-semibold text-muted-foreground">在线练习</div>

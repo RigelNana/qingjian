@@ -655,7 +655,8 @@ class QingjianEngine {
     const bucket = this.queryCandidates(full, schemeId, {
       shortMode: "keep",
       charsetMask: "full_100k",
-      wordMode: true,
+      wordMode: false,
+      jianciMode: false,
       wantComp: false,
     });
     const otherId: SchemeId = schemeId === "mingyu" ? "heming" : "mingyu";
