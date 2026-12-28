@@ -259,7 +259,7 @@ export function SearchClient() {
             <CardContent className="flex flex-col items-center gap-2">
               <Grid2x2 className="size-9 text-muted-foreground/50" />
               <h2 className="text-base font-bold text-foreground">从一个汉字或单字编码开始</h2>
-              <p className="text-xs text-muted-foreground">覆盖 102,389 Unicode 17 全字集单字拆解与 1~4 码单字反查。</p>
+              <p className="text-xs text-muted-foreground">覆盖 103,404 Unicode 18 全字集（含兼容/兼补）单字拆解与 1~4 码单字反查。</p>
             </CardContent>
           </Card>
         ) : isCodeQuery ? (

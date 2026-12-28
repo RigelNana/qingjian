@@ -117,8 +117,8 @@ export function HomeClient() {
             className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg"
           >
             26 键全覆盖 · <strong className="font-semibold text-foreground">613 提纯大字根（466 组）</strong> · 前 3,500 常用字
-            <strong className="font-semibold text-foreground">严格 0 重码</strong> · 支持 Unicode 17{" "}
-            <strong className="font-semibold text-foreground">102,389 全字集</strong>与百万大词库。
+            <strong className="font-semibold text-foreground">严格 0 重码</strong> · 支持 Unicode 18{" "}
+            <strong className="font-semibold text-foreground">103,404 全字集</strong>与百万大词库。
           </motion.p>
 
           <motion.div

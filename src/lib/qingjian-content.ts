@@ -179,7 +179,7 @@ export const OS_GUIDES = [
 ] as const;
 
 export const RIME_SHORTCUTS = [
-  { name: "字集三档遮罩", key: "Ctrl + H", state: "常用 (9,762) → 基本区 (21,500) → 全字集 (102,389)", scope: "编码中", desc: "日常屏蔽生僻扩展字；打古籍/生僻字按一下原地放行。" },
+  { name: "字集三档遮罩", key: "Ctrl + H", state: "常用 (9,762) → 基本区 (21,500) → 全字集 (103,404)", scope: "编码中", desc: "日常屏蔽生僻扩展字；打古籍/生僻字按一下原地放行（Unicode 18.0 全 CJK 含兼容/兼补）。" },
   { name: "限 3 重遮罩", key: "Ctrl + Shift + L", state: "不限重（默认） ↔ 限3重", scope: "编码中", desc: "默认不限重显示全部精准候选；编码中按一下可临时截断至前 3 精准候选（空格 / ; / ' 盲选），不截断反查与补全。" },
   { name: "简全三态遮罩", key: "Ctrl + Shift + J", state: "出简不出全（默认） → 出简让全 → 简全共存", scope: "编码中", desc: "新手切「出简让全」：敲全码自动提示〔简xx〕，无痛过渡简码。" },
   { name: "空三码高频简词", key: "Ctrl + Shift + C", state: "简词不出全（默认） → 简词关 → 简词出全", scope: "编码中", desc: "6,000 条零单字冲突空三码简词（如 oau 就是、rhj 一个、iou 但是、gsg 宝宝）；默认「简词不出全」抑制其 4 码全码，原地解放三宝/便是/一脸等四码次选词。" },
@@ -187,7 +187,7 @@ export const RIME_SHORTCUTS = [
   { name: "百万大词库", key: "Ctrl + Shift + B", state: "标准词库 (20万) ↔ 大词库 (108万)", scope: "随时", desc: "按需懒加载 88 万雾凇 + 白霜 + 萌娘四码词，严格追加在标准候选之后。" },
   { name: "鸣玉 / 和鸣热切", key: "Ctrl + Shift + M", state: "鸣玉简（默认） ↔ 和鸣繁 (+15 繁旁)", scope: "编码中", desc: "0ms 热切 15 组独立繁旁，简体键位 100% 一致。" },
   { name: "字词 / 纯单字", key: "Ctrl + Shift + D", state: "字词混输（默认） ↔ 纯单字", scope: "随时", desc: "练习单字或打人名/生僻单字时一键屏蔽多字词。" },
-  { name: "实时拆分注释", key: "Ctrl + J", state: "拆隐（默认） ↔ 拆显", scope: "编码中", desc: "候选旁显示〔字根 · 全码 · 简码〕，覆盖 10.2 万全集。" },
+  { name: "实时拆分注释", key: "Ctrl + J", state: "拆隐（默认） ↔ 拆显", scope: "编码中", desc: "候选旁显示〔字根 · 全码 · 简码〕，覆盖 10.3 万全集。" },
   { name: "拼音反查（含大词库）", key: "` + 拼音", state: "随时触发（如 `qing / `sanguoqunyingzhuan）", scope: "输入引导", desc: "反查当前鸣玉/和鸣精确编码；标准库未命中时自动回落查 88 万大词库编码。" },
   { name: "简繁 / 注音 / Emoji", key: "Ctrl + O / P / I", state: "简中↔繁中 · 拼↔pīn · 🈚↔🈶", scope: "编码中", desc: "与虎码 / 蓝三完全同键，随时按需开关。" },
   { name: "U区 / U编注释", key: "Ctrl + U / Y", state: "U区关↔开 · U编关↔开", scope: "编码中", desc: "显示 Unicode 扩展分区（如 Ext-B）与十六进制码点。" },
