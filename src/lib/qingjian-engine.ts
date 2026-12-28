@@ -32,6 +32,7 @@ export interface RawScheme {
   s2: string;
   s3: string;
   jianci?: string;
+  freqOverrides?: number[];
 }
 
 export interface RawQingjianData {
@@ -112,6 +113,7 @@ export interface SchemeIndex {
   shortBuckets: Map<number, number[]>;
   fullBuckets: Map<number, number[]>;
   jianCiByWord: Map<string, string>;
+  freqOverrideMap: Map<number, number>;
   buildMs: number;
 }
 
@@ -318,8 +320,16 @@ class QingjianEngine {
       }
     }
 
+    const freqOverrideMap = new Map<number, number>();
+    if (sc.freqOverrides) {
+      for (let i = 0; i + 1 < sc.freqOverrides.length; i += 2) {
+        freqOverrideMap.set(sc.freqOverrides[i]!, sc.freqOverrides[i + 1]!);
+      }
+    }
+    const freqOfIdx = (ci: number) => freqOverrideMap.get(ci) ?? this.charFreq[ci]!;
+
     for (const ex of rootExamples.values()) {
-      ex.sort((a, b) => this.charFreq[b]! - this.charFreq[a]!);
+      ex.sort((a, b) => freqOfIdx(b) - freqOfIdx(a));
       if (ex.length > 18) ex.length = 18;
     }
 
@@ -354,7 +364,7 @@ class QingjianEngine {
       sc, rootInfo, groupsMap, keyRoots, rootExamples, jian1ByKey,
       charA, charB, charFullInt, charFullLen,
       shortLevelByChar, shortCodeByChar,
-      shortBuckets, fullBuckets, jianCiByWord,
+      shortBuckets, fullBuckets, jianCiByWord, freqOverrideMap,
       buildMs: Math.round(performance.now() - t0),
     };
     this.idxCache.set(sc.id, idx);
@@ -396,14 +406,17 @@ class QingjianEngine {
       return false;
     };
 
+    const freqOf = (ci: number) => idx.freqOverrideMap.get(ci) ?? this.charFreq[ci]!;
+
     const charGuardWeight = (ci: number) => {
       const m = this.charMask[ci]!;
-      const f = this.charFreq[ci]!;
+      const f = freqOf(ci);
       if ((m & 1) && (m & 4)) return 100000000 + f;
       if (sc.isMix && (m & 8) && !(m & 4)) return 50000000 + f;
-      if (m & 2) return f * 2 + 200;
+      if ((m & 2) && (m & 4)) return f * 2 + 200;
       if (m & 4) return f + 30;
-      return 1 + f * 1e-6;
+      if (m & 2) return Math.max(1, f * 2);
+      return 1;
     };
 
     if (len <= 3) {
@@ -415,7 +428,7 @@ class QingjianEngine {
         if (seenText.has(txt)) continue;
         if (!isShort && !charPassMask(ci)) continue;
         const slv = idx.shortLevelByChar[ci]!;
-        let w = isShort ? 200000000 + this.charFreq[ci]! : charGuardWeight(ci);
+        let w = isShort ? 200000000 + freqOf(ci) : charGuardWeight(ci);
         let tag = isShort ? lvName(len) : "3码全";
         if (!isShort && slv && slv < len) {
           if (shortMode === "cjbcq") continue;
@@ -424,7 +437,7 @@ class QingjianEngine {
         seenText.add(txt);
         out.push({ text: txt, isWord: false, ci, weight: w, tag, isTrad: !!(this.charMask[ci]! & 8) && !(this.charMask[ci]! & 4), comp: "" });
       }
-      out.sort((a, b) => b.weight - a.weight);
+      out.sort((a, b) => b.weight - a.weight || a.ci - b.ci);
       if (maxDup > 0 && out.length > maxDup) out.length = maxDup;
 
       if (wantComp && len >= 2 && out.length === 0) {
@@ -468,12 +481,12 @@ class QingjianEngine {
       let tag = (this.charMask[ci]! & 4) ? "字" : (this.charMask[ci]! & 8) ? "繁" : "僻";
       if (slv && slv < 4) {
         if (shortMode === "cjbcq") continue;
-        if (shortMode === "cjrf") { w = 1 + this.charFreq[ci]! * 1e-7; tag = "让全"; }
+        if (shortMode === "cjrf") { w = 1 + freqOf(ci) * 1e-7; tag = "让全"; }
       }
       seenText.add(txt);
       out.push({ text: txt, isWord: false, ci, weight: w, tag, isTrad: !!(this.charMask[ci]! & 8) && !(this.charMask[ci]! & 4), comp: "" });
     }
-    out.sort((a, b) => b.weight - a.weight);
+    out.sort((a, b) => b.weight - a.weight || a.ci - b.ci);
     if (maxDup > 0 && out.length > maxDup) out.length = maxDup;
     return out;
   }
@@ -488,7 +501,7 @@ class QingjianEngine {
     const shortLv = idx.shortLevelByChar[ci]!;
     const shortCode = shortLv ? (idx.shortCodeByChar.get(ci) ?? null) : null;
     const mask = this.charMask[ci]!;
-    const freq = this.charFreq[ci]!;
+    const freq = idx.freqOverrideMap.get(ci) ?? this.charFreq[ci]!;
 
     let ruleTag = "";
     let formula = "";
