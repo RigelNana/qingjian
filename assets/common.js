@@ -374,16 +374,21 @@
     const rootD = new Uint8Array(620);
     const rootX1 = new Uint8Array(620);
     const rootX2 = new Uint8Array(620);
+    const rootX3 = new Uint8Array(620);
+    const strokeKey = (ch) => ({ "1": "h", "2": "s", "3": "p", "4": "d", "5": "z", "6": "z" }[ch] || "h");
     const rootInfo = new Map();
     const groupsMap = new Map();
     const keyRoots = new Map();
     for (const ch of "abcdefghijklmnopqrstuvwxyz") keyRoots.set(ch, []);
 
     for (const [rIdx, d, x1, x2, uses, grp, isTrad] of sc.layout) {
+      const st = (DATA.roots[rIdx]?.[2]) || "1";
+      const x3 = strokeKey(st[st.length - 1]);
       rootD[rIdx] = d.charCodeAt(0) - 96;
       rootX1[rIdx] = x1.charCodeAt(0) - 96;
       rootX2[rIdx] = x2.charCodeAt(0) - 96;
-      const info = { rIdx, d, x1, x2, uses, grp, isTrad, root: DATA.roots[rIdx] };
+      rootX3[rIdx] = x3.charCodeAt(0) - 96;
+      const info = { rIdx, d, x1, x2, x3, uses, grp, isTrad, root: DATA.roots[rIdx] };
       rootInfo.set(rIdx, info);
       let g = groupsMap.get(grp);
       if (!g) groupsMap.set(grp, (g = []));
@@ -412,10 +417,10 @@
       const r0 = ((enc.charCodeAt(0) - 65) << 5) | (enc.charCodeAt(1) - 65);
       let a, b, c, d, codeInt, clen;
       if (n === 1) {
-        a = rootD[r0]; b = rootX1[r0]; c = rootX2[r0];
-        codeInt = (a << 10) | (b << 5) | c;
-        clen = 3;
-        pushBucket(shortBuckets, codeInt, i);
+        a = rootD[r0]; b = rootX1[r0]; c = rootX2[r0]; d = rootX3[r0];
+        codeInt = (a << 15) | (b << 10) | (c << 5) | d;
+        clen = 4;
+        pushBucket(fullBuckets, codeInt, i);
       } else if (n === 2) {
         const r1 = ((enc.charCodeAt(2) - 65) << 5) | (enc.charCodeAt(3) - 65);
         a = rootD[r0]; b = rootD[r1]; c = rootX1[r1]; d = rootX1[r0];
@@ -675,7 +680,7 @@
     if (roots.length === 1) {
       const r = roots[0];
       ruleTag = "成字根（一码根）";
-      formula = `大码 ${r.d} + 小码 ${r.x1} + 首笔 ${STROKE_LABELS[r.x2] || r.x2} = ${full}`;
+      formula = `大码 ${r.d} + 小码 ${r.x1} + 首笔 ${STROKE_LABELS[r.x2] || r.x2} + 末笔 ${STROKE_LABELS[r.x3] || r.x3} = ${full}`;
     } else if (roots.length === 2) {
       const [r0, r1] = roots;
       ruleTag = "两根字 (DDX2X1)";

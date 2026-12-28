@@ -535,9 +535,9 @@
             <div class="glass-content">
               <h3>单字取码公式（四码定长）</h3>
               <ul>
-                <li><strong>一码根（成字根）</strong>：<code>大码 + 小码 + 首笔</code>（如 我 = <code>ewp</code>，一简 <code>e</code>）</li>
+                <li><strong>一码根（成字根）</strong>：<code>大码 + 小码 + 首笔 + 末笔</code>（全表统一四码，如 我 = <code>ewpd</code> 一简 <code>e</code>，隶 = <code>wlzd</code>）</li>
                 <li><strong>两根字（DDX2X1）</strong>：<code>大1 + 大2 + 末小 + 首小</code>（末小优先，如 清 = <code>vvqs</code> 二简 <code>vv</code>，河 = <code>veks</code> 三简 <code>vek</code>）</li>
-                <li><strong>三根字（DDDX）</strong>：<code>大1 + 大2 + 大3 + 末小</code>（如 简 = <code>wlzr</code>，与两根字统一「末小在前」）</li>
+                <li><strong>三根字（DDDX）</strong>：<code>大1 + 大2 + 大3 + 末小</code>（如 简 = <code>wlzr</code> 三简 <code>wlz</code>，与两根字统一「末小在前」）</li>
                 <li><strong>四根及以上</strong>：<code>大1 + 大2 + 大3 + 末大</code>（如 舞 = <code>wwro</code>，二简 <code>ww</code>，全程不取小码）</li>
               </ul>
             </div>
@@ -817,6 +817,7 @@
             <span class="code-chip" style="font-size:1rem">大码 ${info.d.toUpperCase()}</span>
             <span class="code-chip teal" style="font-size:1rem">小码 ${info.x1}</span>
             <span class="code-chip muted">首笔 ${QJ.STROKE_LABELS[info.x2] || info.x2}</span>
+            <span class="code-chip muted">末笔 ${QJ.STROKE_LABELS[info.x3] || info.x3}</span>
           </div>
           <p style="margin:.45rem 0 0;font-size:.88rem;color:var(--ink-2)"><strong>助记：</strong>${QJ.esc((info.root[4] || "字根").replace(/^随[^:]+:/, ""))} · 全集构字 <strong>${info.uses}</strong> 次</p>
         </div>

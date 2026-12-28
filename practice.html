@@ -895,7 +895,7 @@
     split: `<h2 style="margin:0 0 .7rem;color:var(--ink)">必拆字练习须知</h2>
       <ol style="margin:0;padding-left:1.25rem;line-height:1.9;font-size:.9rem">
         <li>精选覆盖高频主根与复合结构的必拆汉字，直接敲英文键盘作答。</li>
-        <li>输入完整 4 码（或 3 码成字根）正确即自动过关；开启「简码过关」后，输入一/二/三简再按 <code>Space</code> 也可直接过关。</li>
+        <li>输入完整 4 码正确即自动过关；开启「简码过关」后，输入一/二/三简再按 <code>Space</code> 也可直接过关。</li>
         <li>卡壳时按 <code>Tab</code> 查看字根分解与取码公式，按错自动短间隔复现。</li>
       </ol>`,
     type: `<h2 style="margin:0 0 .7rem;color:var(--ink)">跟打与自由试打说明</h2>
@@ -959,6 +959,7 @@
         <span class="code-chip">大码 ${r.d.toUpperCase()}</span>
         <span class="code-chip teal">小码 ${r.x1}</span>
         <span class="code-chip muted">首笔 ${QJ.STROKE_LABELS[r.x2] || r.x2}</span>
+        <span class="code-chip muted">末笔 ${QJ.STROKE_LABELS[r.x3] || r.x3}</span>
         <span>${QJ.esc(desc)}${exs ? ` · 例字：${QJ.esc(exs)}` : ""}</span>`;
     } else {
       document.getElementById("b-hint").innerHTML = `直接敲击键盘输入${need === 1 ? "<strong>大码</strong>" : "<strong>大码 + 音托小码</strong>"} · 忘记请按 <code>Space</code> 看提示`;
