@@ -4,8 +4,8 @@ import { RootsClient } from "@/components/roots-client";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export const metadata: Metadata = {
-  title: "612 字根对照表与方案速查",
-  description: "青简输入法（鸣玉简 / 和鸣繁）612 提纯大字根完整对照表、26 键交互键盘图、高清字根图与取码规则速查。",
+  title: "613 字根对照表与方案速查",
+  description: "青简输入法（鸣玉简 / 和鸣繁）613 提纯大字根完整对照表、26 键交互键盘图、高清字根图与取码规则速查。",
 };
 
 export default function RootsPage() {

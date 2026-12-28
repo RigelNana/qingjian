@@ -5,7 +5,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export const metadata: Metadata = {
   title: "字根与必拆字练习",
-  description: "青简输入法（鸣玉简 / 和鸣繁）在线特训台：612 基础字根间隔重复记忆与高频必拆字拆根练习。",
+  description: "青简输入法（鸣玉简 / 和鸣繁）在线特训台：613 基础字根间隔重复记忆与高频必拆字拆根练习。",
 };
 
 export default function PracticePage() {

@@ -5,7 +5,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export const metadata: Metadata = {
   title: "单字拆分查询",
-  description: "输入任意汉字或 1~4 位编码，即时查看青简输入法（鸣玉简 / 和鸣繁）10.2 万全字集单字拆分、音托小码公式与同码单字。",
+  description: "输入任意汉字或 1~4 位编码，即时查看青简输入法（鸣玉简 / 和鸣繁）Unicode 18 10.3 万全字集单字拆分、音托小码公式与同码单字。",
 };
 
 export default function SearchPage() {
