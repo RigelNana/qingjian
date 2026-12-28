@@ -115,7 +115,7 @@ export function SiteNavbar() {
             );
           })}
 
-          <DropdownMenu>
+          <DropdownMenu modal={false}>
             <DropdownMenuTrigger asChild>
               <button
                 type="button"
@@ -160,7 +160,7 @@ export function SiteNavbar() {
 
         {/* Right Controls */}
         <div className="flex items-center gap-1">
-          <DropdownMenu>
+          <DropdownMenu modal={false}>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" size="icon" className="rounded-full" aria-label="切换主题与更多资源">
                 {mounted && theme === "dark" ? (
