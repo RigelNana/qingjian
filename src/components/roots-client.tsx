@@ -159,7 +159,10 @@ export function RootsClient() {
   const modalExamples = idx && modalInfo ? idx.rootExamples.get(modalInfo.rIdx) ?? [] : [];
 
   const hasFilter = Boolean(filterKey || filterType !== "all" || query.trim());
-  const chartUrl = assetPath("/assets/qingjian_v2_mingyu_chart.png");
+  const chartUrl = assetPath(
+    scheme === "heming" ? "/assets/qingjian_v2_heming_chart.png" : "/assets/qingjian_v2_mingyu_chart.png",
+  );
+  const chartFileName = scheme === "heming" ? "qingjian_v2_heming_chart.png" : "qingjian_v2_mingyu_chart.png";
 
   return (
     <div className="relative pt-24 pb-20">
@@ -477,13 +480,17 @@ export function RootsClient() {
             <Card className="border-border/80 bg-card/85">
               <CardContent className="flex flex-col gap-4 p-4 sm:p-5">
                 <div className="overflow-hidden rounded-xl border bg-white p-2">
-                  <img src={chartUrl} alt="青简输入法 612 高清字根全图" className="w-full" />
+                  <img src={chartUrl} alt={scheme === "heming" ? "青简·和鸣繁 612 高清字根全图" : "青简·鸣玉简 612 高清字根全图"} className="w-full" />
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <span className="text-xs text-muted-foreground">高清 PNG 原图（思源黑体 + ChaiSans 开源字形，适合桌面参考与打印）</span>
+                  <span className="text-xs text-muted-foreground">
+                    {scheme === "heming"
+                      ? "和鸣繁高清 PNG 原图（橙色标示 15 组独立繁旁，其余与鸣玉 100% 同键）"
+                      : "鸣玉简高清 PNG 原图（思源黑体 + ChaiSans 开源字形，适合桌面参考与打印）"}
+                  </span>
                   <div className="flex gap-2">
                     <Button asChild size="sm">
-                      <a href={chartUrl} download="qingjian_v2_mingyu_chart.png">
+                      <a href={chartUrl} download={chartFileName}>
                         <Download data-icon="inline-start" />
                         下载高清原图
                       </a>

@@ -39,6 +39,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/motion-primitives";
 import { assetPath } from "@/lib/assets";
 import { BENCH_DATA, HOME_EXAMPLES, OS_GUIDES, S1_KEYS } from "@/lib/qingjian-content";
@@ -54,12 +55,17 @@ const OS_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
 
 export function HomeClient() {
   const [exIdx, setExIdx] = React.useState(0);
+  const [chartScheme, setChartScheme] = React.useState<"mingyu" | "heming">("mingyu");
   const [osId, setOsId] = React.useState<string>("windows");
   const [copied, setCopied] = React.useState(false);
 
   const curEx = HOME_EXAMPLES[exIdx]!;
   const curOs = OS_GUIDES.find((o) => o.id === osId) ?? OS_GUIDES[0]!;
-  const chartUrl = assetPath("/assets/qingjian_v2_mingyu_chart.png");
+  const chartUrl = assetPath(
+    chartScheme === "heming" ? "/assets/qingjian_v2_heming_chart.png" : "/assets/qingjian_v2_mingyu_chart.png",
+  );
+  const chartName = chartScheme === "heming" ? "qingjian_v2_heming_chart.png" : "qingjian_v2_mingyu_chart.png";
+  const chartLabel = chartScheme === "heming" ? "青简·和鸣繁 v2（482 组 · 橙色标注 15 组独立繁旁）" : "青简·鸣玉简 v2（466 组归并主根）";
 
   const handleCopy = async () => {
     try {
@@ -292,14 +298,25 @@ export function HomeClient() {
       <section id="intro" className="relative scroll-mt-24 py-16">
         <div className="qj-hero-ambient pointer-events-none absolute inset-0 -z-10 opacity-60" />
         <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6">
-          <FadeIn className="max-w-3xl">
-            <Badge variant="outline" className="mb-3 rounded-full text-primary">一系双璧 · 612 大字根</Badge>
-            <h2 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
-              高清字根全图与鸣玉 / 和鸣双方案
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-              612 个提纯字根按同源形近归并为 <strong className="text-foreground">466 组主根（平均每键 17.9 组）</strong>，全部采用开源 <code>ChaiSans</code> + 思源黑体矢量字形排布。点击下方字根图可放大或下载原图。
-            </p>
+          <FadeIn className="flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-3xl">
+              <Badge variant="outline" className="mb-3 rounded-full text-primary">一系双璧 · 612 大字根</Badge>
+              <h2 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+                高清字根全图与鸣玉 / 和鸣双方案
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                612 个提纯字根按同源形近归并为 <strong className="text-foreground">466 组（鸣玉简）</strong> / <strong className="text-foreground">482 组（和鸣繁）</strong>，全部采用思源黑体 + 开源 <code>ChaiSans</code> 矢量字形排布。点击下方切换或放大下载原图。
+              </p>
+            </div>
+            <ToggleGroup
+              type="single"
+              value={chartScheme}
+              onValueChange={(v) => { if (v === "mingyu" || v === "heming") setChartScheme(v); }}
+              variant="outline"
+            >
+              <ToggleGroupItem value="mingyu" className="px-3.5 text-xs font-bold">鸣玉简字根图</ToggleGroupItem>
+              <ToggleGroupItem value="heming" className="px-3.5 text-xs font-bold">和鸣繁字根图</ToggleGroupItem>
+            </ToggleGroup>
           </FadeIn>
 
           <FadeIn delay={0.06}>
@@ -311,7 +328,7 @@ export function HomeClient() {
                 >
                   <img
                     src={chartUrl}
-                    alt="青简输入法·鸣玉 v2 612 提纯大字根全图"
+                    alt={chartLabel}
                     className="w-full rounded-xl transition-transform duration-300 group-hover:scale-[1.008]"
                   />
                   <span className="absolute right-5 bottom-5 inline-flex items-center gap-1.5 rounded-full bg-foreground/85 px-3.5 py-1.5 text-xs font-semibold text-background shadow-md backdrop-blur-sm">
@@ -322,25 +339,36 @@ export function HomeClient() {
               </DialogTrigger>
               <DialogContent className="max-w-6xl p-4 sm:p-6">
                 <DialogHeader>
-                  <DialogTitle>青简输入法 · 鸣玉 v2 高清字根全图</DialogTitle>
-                  <DialogDescription>612 提纯大字根归并 466 组，支持下载原图或前往交互式对照表检索。</DialogDescription>
+                  <DialogTitle>{chartLabel}</DialogTitle>
+                  <DialogDescription>支持下载高清 PNG 原图，或切换鸣玉简 / 和鸣繁查看 15 组独立繁旁排布。</DialogDescription>
                 </DialogHeader>
                 <div className="max-h-[72vh] overflow-auto rounded-xl border bg-white p-2">
-                  <img src={chartUrl} alt="青简字根全图放大预览" className="w-full" />
+                  <img src={chartUrl} alt={chartLabel} className="w-full" />
                 </div>
-                <div className="flex flex-wrap justify-end gap-2">
-                  <Button variant="outline" asChild>
-                    <a href={chartUrl} download="qingjian_v2_mingyu_chart.png">
-                      <Download data-icon="inline-start" />
-                      下载高清 PNG 原图
-                    </a>
-                  </Button>
-                  <Button asChild>
-                    <Link href="/roots/">
-                      打开交互字根对照表
-                      <ArrowRight data-icon="inline-end" />
-                    </Link>
-                  </Button>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <ToggleGroup
+                    type="single"
+                    value={chartScheme}
+                    onValueChange={(v) => { if (v === "mingyu" || v === "heming") setChartScheme(v); }}
+                    variant="outline"
+                  >
+                    <ToggleGroupItem value="mingyu" className="text-xs font-bold">鸣玉简</ToggleGroupItem>
+                    <ToggleGroupItem value="heming" className="text-xs font-bold">和鸣繁</ToggleGroupItem>
+                  </ToggleGroup>
+                  <div className="flex flex-wrap gap-2">
+                    <Button variant="outline" asChild>
+                      <a href={chartUrl} download={chartName}>
+                        <Download data-icon="inline-start" />
+                        下载高清 PNG 原图
+                      </a>
+                    </Button>
+                    <Button asChild>
+                      <Link href="/roots/">
+                        打开交互字根对照表
+                        <ArrowRight data-icon="inline-end" />
+                      </Link>
+                    </Button>
+                  </div>
                 </div>
               </DialogContent>
             </Dialog>
