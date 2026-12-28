@@ -332,7 +332,7 @@ export function TutorialClient() {
           ))}
           <Separator />
           <div className="flex flex-col gap-1 text-sm text-muted-foreground">
-            <Link href="/roots/" className="rounded-md px-2 py-1 hover:bg-muted hover:text-foreground">612 字根对照表 ↗</Link>
+            <Link href="/roots/" className="rounded-md px-2 py-1 hover:bg-muted hover:text-foreground">613 字根对照表 ↗</Link>
             <Link href="/search/" className="rounded-md px-2 py-1 hover:bg-muted hover:text-foreground">单字拆分查询 ↗</Link>
             <Link href="/practice/?mode=base" className="rounded-md px-2 py-1 hover:bg-muted hover:text-foreground">基础字根练习 ↗</Link>
             <Link href="/practice/?mode=split" className="rounded-md px-2 py-1 hover:bg-muted hover:text-foreground">高频必拆字练习 ↗</Link>
@@ -407,7 +407,7 @@ export function TutorialClient() {
                 {[
                   { t: "26 键四码定长", d: "充分利用 A–Z 全 26 键（五笔仅 25 键无 Z），任意字词最长 4 码，唯一自动上屏。" },
                   { t: "乱序退火排布", d: "字根由模拟退火在十亿语料上联合寻优，不强行分区，换取极致低重与手感。" },
-                  { t: "612 大字根 · 466 组", d: "拆分不细碎，行文平均每字仅拆 1.89 根；同源归并后实际仅记 466 组主根。" },
+                  { t: "613 大字根 · 466 组", d: "拆分不细碎，行文平均每字仅拆 1.89 根；同源归并后实际仅记 466 组主根。" },
                   { t: "Unicode 17 全字集", d: "覆盖 102,389 字（基本区至扩展 J 区），配 20 万双优词库与可选 108 万大词库。" },
                 ].map((c) => (
                   <Card key={c.t} className="border-border/75 bg-card/85">
@@ -467,7 +467,7 @@ export function TutorialClient() {
                     <TableRow>
                       <TableCell className="font-semibold">读音 / 俗称首字母</TableCell>
                       <TableCell>
-                        <Badge variant="secondary" className="font-mono text-primary">568 / 612 (92.8%)</Badge>
+                        <Badge variant="secondary" className="font-mono text-primary">569 / 613 (92.8%)</Badge>
                         <div className="mt-0.5 text-[11px] text-muted-foreground">按使用频次达 96.3%</div>
                       </TableCell>
                       <TableCell className="text-xs leading-relaxed text-muted-foreground">
@@ -478,7 +478,7 @@ export function TutorialClient() {
                     <TableRow>
                       <TableCell className="font-semibold">首笔五笔画兜底</TableCell>
                       <TableCell>
-                        <Badge variant="outline" className="font-mono">44 / 612 (7.2%)</Badge>
+                        <Badge variant="outline" className="font-mono">44 / 613 (7.2%)</Badge>
                         <div className="mt-0.5 text-[11px] text-muted-foreground">按使用频次仅 3.7%</div>
                       </TableCell>
                       <TableCell className="text-xs leading-relaxed text-muted-foreground">
@@ -885,7 +885,7 @@ export function TutorialClient() {
               <Badge variant="secondary" className="w-fit rounded-full text-primary">09 · 归并与双璧</Badge>
               <h2 className="text-2xl font-extrabold text-foreground">字根归并变体与「鸣玉简 × 和鸣繁」</h2>
               <p className="text-sm leading-7 text-muted-foreground">
-                612 个字根按同源形近归并到 <strong className="text-foreground">466 组主根</strong>下共享大码与小码；同时以一系双璧优雅化解「繁简归并 vs 繁简分离」的两难。
+                613 个字根按同源形近归并到 <strong className="text-foreground">466 组主根</strong>下共享大码与小码；同时以一系双璧优雅化解「繁简归并 vs 繁简分离」的两难。
               </p>
 
               {ready && (
@@ -1046,7 +1046,7 @@ export function TutorialClient() {
 
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {[
-                  { href: "/roots/", t: "612 字根对照表", d: "A–Z 检索 466 组主根变体与交互键盘图" },
+                  { href: "/roots/", t: "613 字根对照表", d: "A–Z 检索 466 组主根变体与交互键盘图" },
                   { href: "/practice/?mode=base", t: "基础字根练习", d: "间隔重复助你快速建立肌肉记忆" },
                   { href: "/practice/?mode=split", t: "高频必拆字特训", d: "实战巩固单字四码槽位直觉" },
                   { href: "/search/", t: "在线单字查询", d: "输入任意汉字或编码查拆解与同码单字" },

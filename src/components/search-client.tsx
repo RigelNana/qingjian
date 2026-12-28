@@ -194,7 +194,7 @@ export function SearchClient() {
         <header className="flex flex-col items-center gap-3 text-center">
           <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">单字拆分查询</h1>
           <p className="max-w-xl text-sm text-muted-foreground">
-            输入任意汉字（支持连续多字批量拆解）或 1~4 位编码，即时查看 612 字根拆解、音托公式与同码单字。
+            输入任意汉字（支持连续多字批量拆解）或 1~4 位编码，即时查看 613 字根拆解、音托公式与同码单字。
           </p>
           <ToggleGroup
             type="single"

@@ -12,7 +12,7 @@ export function SiteFooter() {
             <ul className="flex flex-col gap-2 text-sm text-muted-foreground">
               <li><Link href="/tutorial/" className="transition-colors hover:text-primary">完整方案教程（入门必读）</Link></li>
               <li><Link href="/#rules" className="transition-colors hover:text-primary">快速入门与规则</Link></li>
-              <li><Link href="/#intro" className="transition-colors hover:text-primary">612 字根与双方案</Link></li>
+              <li><Link href="/#intro" className="transition-colors hover:text-primary">613 字根与双方案</Link></li>
               <li><Link href="/#benchmark" className="transition-colors hover:text-primary">11.68 亿字实测横评</Link></li>
               <li><Link href="/#ecosystem" className="transition-colors hover:text-primary">全平台安装指南</Link></li>
             </ul>
@@ -22,7 +22,7 @@ export function SiteFooter() {
             <h3 className="text-sm font-bold text-foreground">在线练习与查询</h3>
             <ul className="flex flex-col gap-2 text-sm text-muted-foreground">
               <li><Link href="/search/" className="transition-colors hover:text-primary">单字拆分查询</Link></li>
-              <li><Link href="/practice/?mode=base" className="transition-colors hover:text-primary">基础 612 字根练习</Link></li>
+              <li><Link href="/practice/?mode=base" className="transition-colors hover:text-primary">基础 613 字根练习</Link></li>
               <li><Link href="/practice/?mode=split" className="transition-colors hover:text-primary">高频必拆字练习</Link></li>
             </ul>
           </div>
@@ -30,7 +30,7 @@ export function SiteFooter() {
           <div className="flex flex-col gap-2.5">
             <h3 className="text-sm font-bold text-foreground">字根与资源</h3>
             <ul className="flex flex-col gap-2 text-sm text-muted-foreground">
-              <li><Link href="/roots/" className="transition-colors hover:text-primary">612 字根对照表（A–Z）</Link></li>
+              <li><Link href="/roots/" className="transition-colors hover:text-primary">613 字根对照表（A–Z）</Link></li>
               <li><Link href="/roots/?view=keyboard" className="transition-colors hover:text-primary">26 键交互键盘全景</Link></li>
               <li><Link href="/roots/?view=chart" className="transition-colors hover:text-primary">查看高清字根全图</Link></li>
               <li>
@@ -64,7 +64,7 @@ export function SiteFooter() {
             <BrandMark className="size-6" />
             <span>青简输入法 · Qingjian v2</span>
           </div>
-          <div>612 提纯大字根 · 零查表音托四码定长形码方案 · Next.js + shadcn/ui + Motion</div>
+          <div>613 提纯大字根 · 零查表音托四码定长形码方案 · Next.js + shadcn/ui + Motion</div>
         </div>
       </div>
     </footer>

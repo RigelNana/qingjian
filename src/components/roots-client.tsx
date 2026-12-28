@@ -36,7 +36,7 @@ type FilterType = "all" | "core" | "pua" | "trad";
 const VIEW_META: Record<ViewId, [string, string]> = {
   table: ["青简字根对照表", "同源形近归并 466 组（平均每键 17.9 组），输入任意汉字可高亮其拆出的全部字根。"],
   keyboard: ["26 键交互键盘全景", "蓝色左手 / 青色右手分布，点击任意字根查看同源组与高频例字。"],
-  chart: ["高清 612 字根全图", "完整一图流方案图，适合桌面参考与打印。"],
+  chart: ["高清 613 字根全图", "完整一图流方案图，适合桌面参考与打印。"],
   rules: ["取码与快捷键速查", "四码定长公式、零查表音托小码与 Rime 实机遮罩快捷键。"],
 };
 
@@ -122,7 +122,7 @@ export function RootsClient() {
       const members = (idx.groupsMap.get(info.grp) ?? [rIdx])
         .map((m) => idx.rootInfo.get(m)!)
         .filter(Boolean)
-        .sort((a, b) => b.uses - a.uses);
+        .sort((a, b) => (a.root[4]?.startsWith("随") ? 1 : 0) - (b.root[4]?.startsWith("随") ? 1 : 0) || b.uses - a.uses);
       const main = members[0]!;
       const maxUses = Math.max(...members.map((m) => m.uses));
       const anyPua = members.some((m) => m.root[3] === 1 || !!m.root[5]);
@@ -245,7 +245,7 @@ export function RootsClient() {
         <main className="flex min-w-0 flex-col gap-5">
           <header className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-5">
             <div>
-              <p className="text-xs font-bold text-primary">612 提纯大字根 · 零查表音托体系</p>
+              <p className="text-xs font-bold text-primary">613 提纯大字根 · 零查表音托体系</p>
               <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
                 {VIEW_META[view][0]}
               </h1>
@@ -295,7 +295,7 @@ export function RootsClient() {
               <span className="text-xs text-muted-foreground">
                 {ready
                   ? `显示 ${groupedRows.length} 组字根（共 ${groupedRows.reduce((s, g) => s + g.members.length, 0)} 个）`
-                  : "正在加载 612 字根…"}
+                  : "正在加载 613 字根…"}
               </span>
             </div>
           )}
@@ -480,7 +480,7 @@ export function RootsClient() {
             <Card className="border-border/80 bg-card/85">
               <CardContent className="flex flex-col gap-4 p-4 sm:p-5">
                 <div className="overflow-hidden rounded-xl border bg-white p-2">
-                  <img src={chartUrl} alt={scheme === "heming" ? "青简·和鸣繁 612 高清字根全图" : "青简·鸣玉简 612 高清字根全图"} className="w-full" />
+                  <img src={chartUrl} alt={scheme === "heming" ? "青简·和鸣繁 613 高清字根全图" : "青简·鸣玉简 613 高清字根全图"} className="w-full" />
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <span className="text-xs text-muted-foreground">

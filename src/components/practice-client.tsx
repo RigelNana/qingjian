@@ -422,7 +422,7 @@ export function PracticeClient() {
                   <SelectContent>
                     <SelectGroup>
                       <SelectItem value="core">高频核心 180 根</SelectItem>
-                      <SelectItem value="all">全部 612 字根</SelectItem>
+                      <SelectItem value="all">全部 613 字根</SelectItem>
                       <SelectItem value="char">成字根专练</SelectItem>
                       <SelectItem value="left">左手区字根</SelectItem>
                       <SelectItem value="right">右手区字根</SelectItem>

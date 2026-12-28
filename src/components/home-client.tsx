@@ -116,7 +116,7 @@ export function HomeClient() {
             transition={{ duration: 0.5, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
             className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg"
           >
-            26 键全覆盖 · <strong className="font-semibold text-foreground">612 提纯大字根（466 组）</strong> · 前 3,500 常用字
+            26 键全覆盖 · <strong className="font-semibold text-foreground">613 提纯大字根（466 组）</strong> · 前 3,500 常用字
             <strong className="font-semibold text-foreground">严格 0 重码</strong> · 支持 Unicode 17{" "}
             <strong className="font-semibold text-foreground">102,389 全字集</strong>与百万大词库。
           </motion.p>
@@ -143,7 +143,7 @@ export function HomeClient() {
             <Button size="lg" variant="outline" asChild className="rounded-full bg-background/75 px-5 backdrop-blur-sm">
               <Link href="/roots/">
                 <Grid2x2 data-icon="inline-start" />
-                612 字根表
+                613 字根表
               </Link>
             </Button>
             <Button size="lg" variant="outline" asChild className="rounded-full bg-background/75 px-5 backdrop-blur-sm">
@@ -164,7 +164,7 @@ export function HomeClient() {
             拆得少、记得快，全单字统一四码
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-            612 个提纯大字根覆盖绝大部分高频偏旁，行文平均每字仅拆 <strong className="text-foreground">1.89 根</strong>。
+            613 个提纯大字根覆盖绝大部分高频偏旁，行文平均每字仅拆 <strong className="text-foreground">1.89 根</strong>。
             <strong className="text-foreground">92.8%（按使用频次达 96.3%）</strong>的小码直接取读音/俗称首字母，其余纯形散件统一按首笔（<code>横h 竖s 撇p 点d 折z</code>）兜底，零例外规则，无需死背小码对照表。
           </p>
         </FadeIn>
@@ -300,12 +300,12 @@ export function HomeClient() {
         <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6">
           <FadeIn className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-3xl">
-              <Badge variant="outline" className="mb-3 rounded-full text-primary">一系双璧 · 612 大字根</Badge>
+              <Badge variant="outline" className="mb-3 rounded-full text-primary">一系双璧 · 613 大字根</Badge>
               <h2 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
                 高清字根全图与鸣玉 / 和鸣双方案
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                612 个提纯字根按同源形近归并为 <strong className="text-foreground">466 组（鸣玉简）</strong> / <strong className="text-foreground">482 组（和鸣繁）</strong>，全部采用思源黑体 + 开源 <code>ChaiSans</code> 矢量字形排布。点击下方切换或放大下载原图。
+                613 个提纯字根按同源形近归并为 <strong className="text-foreground">466 组（鸣玉简）</strong> / <strong className="text-foreground">482 组（和鸣繁）</strong>，全部采用思源黑体 + 开源 <code>ChaiSans</code> 矢量字形排布。点击下方切换或放大下载原图。
               </p>
             </div>
             <ToggleGroup
@@ -572,7 +572,7 @@ export function HomeClient() {
                         </a>
                       </Button>
                       <Button size="sm" variant="outline" asChild>
-                        <Link href="/practice/?mode=base">练习 612 字根 →</Link>
+                        <Link href="/practice/?mode=base">练习 613 字根 →</Link>
                       </Button>
                       <Button size="sm" variant="ghost" asChild>
                         <a href="https://github.com/RigelNana/rime" target="_blank" rel="noreferrer">

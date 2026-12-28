@@ -47,7 +47,7 @@ const NAV_ITEMS = [
 ] as const;
 
 const PRACTICE_LINKS = [
-  { href: "/practice/?mode=base", title: "基础字根练习", desc: "间隔重复记忆 612 字根大/小码" },
+  { href: "/practice/?mode=base", title: "基础字根练习", desc: "间隔重复记忆 613 字根大/小码" },
   { href: "/practice/?mode=split", title: "必拆字练习", desc: "高频核心字拆根特训，四码直觉敲击" },
 ] as const;
 
@@ -220,7 +220,7 @@ export function SiteNavbar() {
                   <BrandMark className="size-6" />
                   <span>青简输入法</span>
                 </SheetTitle>
-                <SheetDescription>612 提纯大字根 · 零查表音托四码定长</SheetDescription>
+                <SheetDescription>613 提纯大字根 · 零查表音托四码定长</SheetDescription>
               </SheetHeader>
               <div className="flex flex-col gap-1.5 px-4 pt-2">
                 <Link
@@ -237,7 +237,7 @@ export function SiteNavbar() {
                   className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-semibold hover:bg-muted"
                 >
                   <Grid2x2 className="size-4 text-primary" />
-                  <span>612 字根对照与键盘图</span>
+                  <span>613 字根对照与键盘图</span>
                 </Link>
                 <Link
                   href="/search/"
