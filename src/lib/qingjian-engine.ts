@@ -40,8 +40,6 @@ export interface RawQingjianData {
   charFreqs: number[];
   charMasks: number[];
   sp612: string;
-  wordsSimp: string;
-  wordsTrad: string;
   schemes: RawScheme[];
 }
 
@@ -94,10 +92,8 @@ export interface WordLookupResult {
   word: string;
   code: string;
   jianCi: string | null;
-  inDict: { code: string; f: number } | null;
   parts: { ch: string; ci: number; ab: string; take: string }[];
   rule: string;
-  bucket: CandidateItem[];
 }
 
 export interface SchemeIndex {
@@ -115,9 +111,7 @@ export interface SchemeIndex {
   shortCodeByChar: Map<number, string>;
   shortBuckets: Map<number, number[]>;
   fullBuckets: Map<number, number[]>;
-  jianCiBuckets: Map<number, { w: string; c3: string; f: number }[]>;
   jianCiByWord: Map<string, string>;
-  wordSet: Map<string, { code: string; f: number }>;
   buildMs: number;
 }
 
@@ -129,19 +123,6 @@ export const STROKE_LABELS: Record<string, string> = {
   p: "撇(p)",
   d: "点(d)",
   z: "折(z)",
-};
-export const CN_PUNCT: Record<string, string> = {
-  ",": "，",
-  ".": "。",
-  "?": "？",
-  "!": "！",
-  ":": "：",
-  ";": "；",
-  "\\": "、",
-  "(": "（",
-  ")": "）",
-  "[": "「",
-  "]": "」",
 };
 
 export const PUA_REMAP: Record<number, number> = {
@@ -160,33 +141,6 @@ export const STROKE_CHAR: Record<string, string> = {
   "5": "乙",
   "6": "乚",
 };
-
-export const PASSAGES = [
-  {
-    title: "经典赛文 · 《冰灯》节选（经典测速）",
-    text: "冰灯是流行于中国北方的一种古老的民间艺术形式。因为独特的地域优势，黑龙江可以说是制作冰灯最早的地方。传说在很早以前，每到冬季的夜晚，在松嫩平原上，人们总会看到三五成群的农夫和渔民在悠然自得地喂马和捕鱼，他们所使用的照明工具就是用冰做成的灯笼。这便是最早的冰灯。当时制作冰灯的工艺也很简单，把水放进木桶里冻成冰坨，凿出空心，放个油灯在里面，用以照明，冰罩挡住了凛冽的寒风，黑夜里便有了不灭的灯盏，冰灯成了人们生活中不可缺少的帮手。后来，每逢新春佳节和上元之夜，人们又把它加以装饰，而成为供人观赏的独特的艺术表现形式。",
-  },
-  {
-    title: "字词混输 · 现代科技短文",
-    text: "青简输入法以四码定长为基石，兼顾十万大字集与双优精炼词库。前常用单字严格零重码，词组与单字通过分级护栏自然共存，既能行云流水地词组连打，又能随时精准切入生僻古籍与繁体文献。",
-  },
-  {
-    title: "古典文韵 · 兰亭集序节选",
-    text: "永和九年，岁在癸丑，暮春之初，会于会稽山阴之兰亭，修禊事也。群贤毕至，少长咸集。此地有崇山峻岭，茂林修竹，又有清流激湍，映带左右，引以为流觞曲水，列坐其次。",
-  },
-  {
-    title: "高频特训 · 一二简核心百字",
-    text: "的一是在不了有和人这中大为上个国我以要他时来用们生到作地于出就分对成会可主发年动同工也能下过子说产种面而方后多定行学法所民得经十三之进着等部度家电力里如水化高自二理起小物现实加量都两体制机当使点从业本去把性好应开它合还因由其些然前外天政四日那社义事平形相全表间样与关各重新线内数正心反你明看原又么利比或但质气第向道命此变条只没结解问意建月公无系军很情者最立代想已通并提直题党程展",
-  },
-  {
-    title: "简繁双璧 · 和鸣简繁对照",
-    text: "青簡輸入法以和鳴貫通簡繁，與鳴玉百分百共享簡體鍵位，僅增設十五組獨立繁體偏旁。無論是中國傳統典籍、現代電腦編程，抑或頭髮理髮、皇后太后、麵條乾燥、風景如畫，皆可一氣呵成、簡繁同打而無阻。",
-  },
-  {
-    title: "四字成语 · 词组连打特训",
-    text: "水落石出 峰回路转 柳暗花明 心旷神怡 循序渐进 精益求精 行云流水 融会贯通 实事求是 与时俱进 博古通今 浑然天成 举重若轻 化繁为简 赏心悦目 游刃有余",
-  },
-] as const;
 
 export function lvName(lv: number): string {
   return lv === 1 ? "一简" : lv === 2 ? "二简" : "三简";
@@ -240,10 +194,6 @@ class QingjianEngine {
   charFreq = new Int32Array(0);
   charMask = new Uint8Array(0);
   sp612: string[] = [];
-  wordsSimp: { w: string; f: number }[] = [];
-  wordsTrad: { w: string; f: number }[] = [];
-  private wordCSimp = new Int32Array(0);
-  private wordCTrad = new Int32Array(0);
   private idxCache = new Map<SchemeId, SchemeIndex>();
 
   async load(): Promise<RawQingjianData> {
@@ -264,28 +214,6 @@ class QingjianEngine {
       this.sp612 = parsed.sp612.split("\n");
       this.charIdx.clear();
       for (let i = 0; i < this.chars.length; i++) this.charIdx.set(this.chars[i]!, i);
-
-      const parseWords = (raw: string): [{ w: string; f: number }[], Int32Array<ArrayBuffer>] => {
-        const lines = raw ? raw.split("\n") : [];
-        const arr = new Array<{ w: string; f: number }>(lines.length);
-        const cIdx = new Int32Array(lines.length * 4);
-        for (let i = 0; i < lines.length; i++) {
-          const l = lines[i]!;
-          const t = l.indexOf("\t");
-          const w = l.slice(0, t);
-          const f = Number(l.slice(t + 1));
-          arr[i] = { w, f };
-          const cs = [...w];
-          const o = i * 4;
-          cIdx[o] = this.charIdx.get(cs[0]!) ?? -1;
-          cIdx[o + 1] = this.charIdx.get(cs[1]!) ?? -1;
-          cIdx[o + 2] = cs.length >= 3 ? (this.charIdx.get(cs[2]!) ?? -1) : -1;
-          cIdx[o + 3] = cs.length >= 4 ? (this.charIdx.get(cs[cs.length - 1]!) ?? -1) : -1;
-        }
-        return [arr, cIdx];
-      };
-      [this.wordsSimp, this.wordCSimp] = parseWords(parsed.wordsSimp);
-      [this.wordsTrad, this.wordCTrad] = parseWords(parsed.wordsTrad);
       return parsed;
     })();
     return this.loadPromise;
@@ -412,54 +340,13 @@ class QingjianEngine {
       }
     }
 
-    const jianCiBuckets = new Map<number, { w: string; c3: string; f: number }[]>();
     const jianCiByWord = new Map<string, string>();
     if (sc.jianci) {
       for (const line of sc.jianci.split("\n")) {
         if (!line) continue;
-        const [c3, w, fS] = line.split("\t");
+        const [c3, w] = line.split("\t");
         if (!c3 || !w) continue;
-        const p3 = packCode(c3);
-        const item = { w, c3, f: Number(fS) || 10 };
-        let arr = jianCiBuckets.get(p3);
-        if (!arr) jianCiBuckets.set(p3, (arr = []));
-        arr.push(item);
         if (!jianCiByWord.has(w)) jianCiByWord.set(w, c3);
-      }
-    }
-
-    for (let w = 0; w < this.wordsSimp.length; w++) {
-      const o = w * 4;
-      const c0 = this.wordCSimp[o]!, c1 = this.wordCSimp[o + 1]!, c2 = this.wordCSimp[o + 2]!, c3 = this.wordCSimp[o + 3]!;
-      const codeInt = c2 < 0
-        ? pack4Chars(charA[c0]!, charB[c0]!, charA[c1]!, charB[c1]!)
-        : c3 < 0
-        ? pack4Chars(charA[c0]!, charA[c1]!, charA[c2]!, charB[c2]!)
-        : pack4Chars(charA[c0]!, charA[c1]!, charA[c2]!, charA[c3]!);
-      pushBucket(fullBuckets, codeInt, 1000000 + w);
-    }
-    if (sc.isMix) {
-      for (let w = 0; w < this.wordsTrad.length; w++) {
-        const o = w * 4;
-        const c0 = this.wordCTrad[o]!, c1 = this.wordCTrad[o + 1]!, c2 = this.wordCTrad[o + 2]!, c3 = this.wordCTrad[o + 3]!;
-        const codeInt = c2 < 0
-          ? pack4Chars(charA[c0]!, charB[c0]!, charA[c1]!, charB[c1]!)
-          : c3 < 0
-          ? pack4Chars(charA[c0]!, charA[c1]!, charA[c2]!, charB[c2]!)
-          : pack4Chars(charA[c0]!, charA[c1]!, charA[c2]!, charA[c3]!);
-        pushBucket(fullBuckets, codeInt, 2000000 + w);
-      }
-    }
-
-    const wordSet = new Map<string, { code: string; f: number }>();
-    for (let w = 0; w < this.wordsSimp.length; w++) {
-      const wd = this.wordsSimp[w]!;
-      wordSet.set(wd.w, { code: this.getWordCodeStr(wd.w, charA, charB), f: wd.f });
-    }
-    if (sc.isMix) {
-      for (let w = 0; w < this.wordsTrad.length; w++) {
-        const wd = this.wordsTrad[w]!;
-        wordSet.set(wd.w, { code: this.getWordCodeStr(wd.w, charA, charB), f: wd.f });
       }
     }
 
@@ -467,7 +354,7 @@ class QingjianEngine {
       sc, rootInfo, groupsMap, keyRoots, rootExamples, jian1ByKey,
       charA, charB, charFullInt, charFullLen,
       shortLevelByChar, shortCodeByChar,
-      shortBuckets, fullBuckets, jianCiBuckets, jianCiByWord, wordSet,
+      shortBuckets, fullBuckets, jianCiByWord,
       buildMs: Math.round(performance.now() - t0),
     };
     this.idxCache.set(sc.id, idx);
@@ -480,8 +367,6 @@ class QingjianEngine {
     opts: {
       shortMode?: ShortMode;
       charsetMask?: CharsetMask;
-      wordMode?: boolean;
-      jianciMode?: boolean;
       wantComp?: boolean;
       maxDup?: number;
     } = {},
@@ -491,8 +376,6 @@ class QingjianEngine {
     const sc = idx.sc;
     const shortMode = opts.shortMode ?? "cjbcq";
     const charsetMask = opts.charsetMask ?? "core";
-    const wordMode = opts.wordMode !== false;
-    const jianciMode = opts.jianciMode !== false;
     const wantComp = !!opts.wantComp;
     const maxDup = opts.maxDup ?? 0;
     const len = code.length;
@@ -541,14 +424,6 @@ class QingjianEngine {
         seenText.add(txt);
         out.push({ text: txt, isWord: false, ci, weight: w, tag, isTrad: !!(this.charMask[ci]! & 8) && !(this.charMask[ci]! & 4), comp: "" });
       }
-      if (len === 3 && wordMode && jianciMode) {
-        const jcs = idx.jianCiBuckets.get(pCode) ?? [];
-        for (const jc of jcs) {
-          if (seenText.has(jc.w)) continue;
-          seenText.add(jc.w);
-          out.push({ text: jc.w, isWord: true, ci: -1, weight: jc.f, tag: "三简词", isTrad: false, comp: "" });
-        }
-      }
       out.sort((a, b) => b.weight - a.weight);
       if (maxDup > 0 && out.length > maxDup) out.length = maxDup;
 
@@ -568,18 +443,11 @@ class QingjianEngine {
           if (!b) continue;
           checked++;
           for (const item of b) {
-            if (item >= 1000000) {
-              if (!wordMode) continue;
-              const wd = item >= 2000000 ? this.wordsTrad[item - 2000000]! : this.wordsSimp[item - 1000000]!;
-              if (wd.f < 4000 || seenText.has(wd.w)) continue;
-              comps.push({ text: wd.w, isWord: true, ci: -1, weight: wd.f, tag: "词", isTrad: item >= 2000000, comp: unpackCode(base | suf).slice(len) });
-            } else {
-              if (!charPassMask(item)) continue;
-              if (!(this.charMask[item]! & 1) && !(sc.isMix && (this.charMask[item]! & 8))) continue;
-              const txt = this.chars[item]!;
-              if (seenText.has(txt)) continue;
-              comps.push({ text: txt, isWord: false, ci: item, weight: this.charFreq[item]! * 2, tag: "补全", isTrad: !!(this.charMask[item]! & 8) && !(this.charMask[item]! & 4), comp: unpackCode(base | suf).slice(len) });
-            }
+            if (!charPassMask(item)) continue;
+            if (!(this.charMask[item]! & 1) && !(sc.isMix && (this.charMask[item]! & 8))) continue;
+            const txt = this.chars[item]!;
+            if (seenText.has(txt)) continue;
+            comps.push({ text: txt, isWord: false, ci: item, weight: this.charFreq[item]! * 2, tag: "补全", isTrad: !!(this.charMask[item]! & 8) && !(this.charMask[item]! & 4), comp: unpackCode(base | suf).slice(len) });
           }
         }
         comps.sort((a, b) => b.weight - a.weight);
@@ -591,29 +459,19 @@ class QingjianEngine {
     }
 
     const raw = idx.fullBuckets.get(pCode) ?? [];
-    for (const item of raw) {
-      if (item >= 1000000) {
-        if (!wordMode) continue;
-        const isTrW = item >= 2000000;
-        const wd = isTrW ? this.wordsTrad[item - 2000000]! : this.wordsSimp[item - 1000000]!;
-        if (seenText.has(wd.w)) continue;
-        seenText.add(wd.w);
-        out.push({ text: wd.w, isWord: true, ci: -1, weight: wd.f, tag: isTrW ? "繁词" : "词", isTrad: isTrW, comp: "" });
-      } else {
-        const ci = item;
-        if (!charPassMask(ci)) continue;
-        const txt = this.chars[ci]!;
-        if (seenText.has(txt)) continue;
-        const slv = idx.shortLevelByChar[ci]!;
-        let w = charGuardWeight(ci);
-        let tag = (this.charMask[ci]! & 4) ? "字" : (this.charMask[ci]! & 8) ? "繁" : "僻";
-        if (slv && slv < 4) {
-          if (shortMode === "cjbcq") continue;
-          if (shortMode === "cjrf") { w = 1 + this.charFreq[ci]! * 1e-7; tag = "让全"; }
-        }
-        seenText.add(txt);
-        out.push({ text: txt, isWord: false, ci, weight: w, tag, isTrad: !!(this.charMask[ci]! & 8) && !(this.charMask[ci]! & 4), comp: "" });
+    for (const ci of raw) {
+      if (!charPassMask(ci)) continue;
+      const txt = this.chars[ci]!;
+      if (seenText.has(txt)) continue;
+      const slv = idx.shortLevelByChar[ci]!;
+      let w = charGuardWeight(ci);
+      let tag = (this.charMask[ci]! & 4) ? "字" : (this.charMask[ci]! & 8) ? "繁" : "僻";
+      if (slv && slv < 4) {
+        if (shortMode === "cjbcq") continue;
+        if (shortMode === "cjrf") { w = 1 + this.charFreq[ci]! * 1e-7; tag = "让全"; }
       }
+      seenText.add(txt);
+      out.push({ text: txt, isWord: false, ci, weight: w, tag, isTrad: !!(this.charMask[ci]! & 8) && !(this.charMask[ci]! & 4), comp: "" });
     }
     out.sort((a, b) => b.weight - a.weight);
     if (maxDup > 0 && out.length > maxDup) out.length = maxDup;
@@ -655,8 +513,6 @@ class QingjianEngine {
     const bucket = this.queryCandidates(full, schemeId, {
       shortMode: "keep",
       charsetMask: "full_100k",
-      wordMode: false,
-      jianciMode: false,
       wantComp: false,
     });
     const otherId: SchemeId = schemeId === "mingyu" ? "heming" : "mingyu";
@@ -679,7 +535,6 @@ class QingjianEngine {
     const idx = this.getIndex(schemeId);
     const code = this.getWordCodeStr(word, idx.charA, idx.charB);
     if (!code) return null;
-    const inDict = idx.wordSet.get(word) ?? null;
     const jianCi = idx.jianCiByWord.get(word) ?? null;
     const parts = cs.map((c, i) => {
       const ci = this.charIdx.get(c)!;
@@ -692,13 +547,7 @@ class QingjianEngine {
       return { ch: c, ci, ab: a + b, take };
     });
     const rule = cs.length === 2 ? "二字词（2+2）" : cs.length === 3 ? "三字词（1+1+2）" : "多字词（1+1+1+末1）";
-    const bucket = this.queryCandidates(code, schemeId, {
-      shortMode: "keep",
-      charsetMask: "full_100k",
-      wordMode: true,
-      wantComp: false,
-    });
-    return { word, code, jianCi, inDict, parts, rule, bucket };
+    return { word, code, jianCi, parts, rule };
   }
 
   findRoot(idOrDisp: string, schemeId: SchemeId = "mingyu"): RootInfo | null {

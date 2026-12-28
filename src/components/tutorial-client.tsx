@@ -335,7 +335,7 @@ export function TutorialClient() {
             <Link href="/roots/" className="rounded-md px-2 py-1 hover:bg-muted hover:text-foreground">612 字根对照表 ↗</Link>
             <Link href="/search/" className="rounded-md px-2 py-1 hover:bg-muted hover:text-foreground">单字拆分查询 ↗</Link>
             <Link href="/practice/?mode=base" className="rounded-md px-2 py-1 hover:bg-muted hover:text-foreground">基础字根练习 ↗</Link>
-            <Link href="/practice/?mode=type" className="rounded-md px-2 py-1 hover:bg-muted hover:text-foreground">赛文跟打试打 ↗</Link>
+            <Link href="/practice/?mode=split" className="rounded-md px-2 py-1 hover:bg-muted hover:text-foreground">高频必拆字练习 ↗</Link>
           </div>
         </aside>
 

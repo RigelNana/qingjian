@@ -128,9 +128,9 @@ export function HomeClient() {
             className="mt-8 flex flex-wrap items-center justify-center gap-3"
           >
             <Button size="lg" asChild className="rounded-full px-6 shadow-lg shadow-primary/20">
-              <Link href="/practice/?mode=type">
+              <Link href="/practice/?mode=base">
                 <Keyboard data-icon="inline-start" />
-                在线试打与跟打
+                开始字根练习
                 <ArrowRight data-icon="inline-end" />
               </Link>
             </Button>
@@ -566,13 +566,13 @@ export function HomeClient() {
                     <span>{curOs.tip}</span>
                     <div className="flex flex-wrap items-center gap-2">
                       <Button size="sm" asChild>
-                        <Link href="/practice/?mode=free">先在网页试打 →</Link>
-                      </Button>
-                      <Button size="sm" variant="outline" asChild>
                         <a href="https://github.com/RigelNana/rime/archive/refs/heads/main.zip" target="_blank" rel="noreferrer">
                           <Download data-icon="inline-start" />
                           下载 ZIP 包
                         </a>
+                      </Button>
+                      <Button size="sm" variant="outline" asChild>
+                        <Link href="/practice/?mode=base">练习 612 字根 →</Link>
                       </Button>
                       <Button size="sm" variant="ghost" asChild>
                         <a href="https://github.com/RigelNana/rime" target="_blank" rel="noreferrer">

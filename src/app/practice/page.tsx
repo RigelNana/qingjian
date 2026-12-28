@@ -4,8 +4,8 @@ import { PracticeClient } from "@/components/practice-client";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export const metadata: Metadata = {
-  title: "在线练习与零安装试打",
-  description: "青简输入法（鸣玉简 / 和鸣繁）四合一练习台：基础字根间隔重复、必拆字特训、赛文跟打与零安装全字集自由试打。",
+  title: "字根与必拆字练习",
+  description: "青简输入法（鸣玉简 / 和鸣繁）在线特训台：612 基础字根间隔重复记忆与高频必拆字拆根练习。",
 };
 
 export default function PracticePage() {

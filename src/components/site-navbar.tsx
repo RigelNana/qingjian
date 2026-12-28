@@ -49,8 +49,6 @@ const NAV_ITEMS = [
 const PRACTICE_LINKS = [
   { href: "/practice/?mode=base", title: "基础字根练习", desc: "间隔重复记忆 612 字根大/小码" },
   { href: "/practice/?mode=split", title: "必拆字练习", desc: "高频核心字拆根特训，四码直觉敲击" },
-  { href: "/practice/?mode=type", title: "赛文跟打练习", desc: "《冰灯》等 6 篇文段实时测速与拆字提示" },
-  { href: "/practice/?mode=free", title: "在线自由试打", desc: "零安装 10.2 万字 + 20 万词 + 限3重遮罩" },
 ] as const;
 
 export function BrandMark({ className = "size-7" }: { className?: string }) {
@@ -136,7 +134,7 @@ export function SiteNavbar() {
               </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="center" className="w-72 p-1.5">
-              <DropdownMenuLabel className="text-xs text-muted-foreground">四合一在线练习</DropdownMenuLabel>
+              <DropdownMenuLabel className="text-xs text-muted-foreground">字根与拆字特训</DropdownMenuLabel>
               <DropdownMenuGroup>
                 {PRACTICE_LINKS.map((p) => (
                   <DropdownMenuItem key={p.href} asChild className="cursor-pointer rounded-lg p-2.5">

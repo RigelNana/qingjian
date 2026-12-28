@@ -24,8 +24,6 @@ export function SiteFooter() {
               <li><Link href="/search/" className="transition-colors hover:text-primary">单字拆分查询</Link></li>
               <li><Link href="/practice/?mode=base" className="transition-colors hover:text-primary">基础 612 字根练习</Link></li>
               <li><Link href="/practice/?mode=split" className="transition-colors hover:text-primary">高频必拆字练习</Link></li>
-              <li><Link href="/practice/?mode=type" className="transition-colors hover:text-primary">赛文跟打（冰灯）</Link></li>
-              <li><Link href="/practice/?mode=free" className="transition-colors hover:text-primary">零安装自由试打</Link></li>
             </ul>
           </div>
 

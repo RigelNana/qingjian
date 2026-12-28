@@ -159,8 +159,6 @@ export function SearchClient() {
     return qingjian.queryCandidates(trimmed.toLowerCase(), scheme, {
       shortMode: "keep",
       charsetMask: "full_100k",
-      wordMode: false,
-      jianciMode: false,
       wantComp: true,
     });
   }, [ready, isCodeQuery, trimmed, scheme]);
