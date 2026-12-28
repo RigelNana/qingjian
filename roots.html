@@ -536,9 +536,9 @@
               <h3>单字取码公式（四码定长）</h3>
               <ul>
                 <li><strong>一码根（成字根）</strong>：<code>大码 + 小码 + 首笔</code>（如 我 = <code>ewp</code>，一简 <code>e</code>）</li>
-                <li><strong>两根字（DDXX）</strong>：<code>大1 + 大2 + 小1 + 小2</code>（如 清 = <code>vasq</code>，二简 <code>va</code>）</li>
-                <li><strong>三根字（DDDX）</strong>：<code>大1 + 大2 + 大3 + 末小</code>（如 简 = <code>wlzr</code>，三简 <code>wlz</code>）</li>
-                <li><strong>四根及以上</strong>：<code>大1 + 大2 + 大3 + 末大</code>（如 舞 = <code>wsro</code>，全程不取小码）</li>
+                <li><strong>两根字（DDX2X1）</strong>：<code>大1 + 大2 + 末小 + 首小</code>（末小优先，如 清 = <code>vvqs</code> 二简 <code>vv</code>，河 = <code>veks</code> 三简 <code>vek</code>）</li>
+                <li><strong>三根字（DDDX）</strong>：<code>大1 + 大2 + 大3 + 末小</code>（如 简 = <code>wlzr</code>，与两根字统一「末小在前」）</li>
+                <li><strong>四根及以上</strong>：<code>大1 + 大2 + 大3 + 末大</code>（如 舞 = <code>wwro</code>，二简 <code>ww</code>，全程不取小码）</li>
               </ul>
             </div>
           </article>
@@ -559,7 +559,7 @@
                 <li><strong>二字词（2+2）</strong>：每字前两码（如 宝宝 = <code>gsgs</code>，中国 = <code>bzcs</code>）</li>
                 <li><strong>三字词（1+1+2）</strong>：前两字首码 + 末字前两码（如 输入法 = <code>cpvi</code>）</li>
                 <li><strong>四字及以上词</strong>：一二三末字各取首码（<code>1+1+1+末1</code>）</li>
-                <li><strong>6000 空三码简词</strong>：可选热开关，零单字冲突解放 2509 条四码撞车词（如 中国 <code>bzc</code>）。</li>
+                <li><strong>6000 空三码简词</strong>：可选热开关，零单字冲突解放 2455 条四码撞车词（如 中国 <code>bzc</code>）。</li>
               </ul>
             </div>
           </article>
@@ -569,7 +569,7 @@
               <ul>
                 <li><code>Ctrl + J</code>：随时开关<strong>实时拆根注释</strong>（基于原生 C++ ReverseDb，冷启动仅 2.8 ms）</li>
                 <li><code>Ctrl + H</code>：三档循环切换字集遮罩（<strong>常用 core2022 9,762 字 → 基本区 21,500 字 → 十万全字集</strong>）</li>
-                <li><code>Ctrl + Shift + J / M / C / D</code> / <code>F4</code>：切换<strong>简全三态</strong>、<strong>鸣玉简 / 和鸣繁</strong>、<strong>简词开关</strong>与<strong>纯单字</strong></li>
+                <li><code>Ctrl + Shift + J / M / C / D / B</code> / <code>F4</code>：切换<strong>简全三态</strong>、<strong>鸣玉简 / 和鸣繁</strong>、<strong>简词开关</strong>、<strong>纯单字</strong>与<strong>108 万大词库</strong></li>
                 <li><code>Space</code> 首选 · <code>;</code> 选二 · <code>'</code> 选三 · 第四码唯一自动顶屏。</li>
               </ul>
             </div>

@@ -418,7 +418,7 @@
         pushBucket(shortBuckets, codeInt, i);
       } else if (n === 2) {
         const r1 = ((enc.charCodeAt(2) - 65) << 5) | (enc.charCodeAt(3) - 65);
-        a = rootD[r0]; b = rootD[r1]; c = rootX1[r0]; d = rootX1[r1];
+        a = rootD[r0]; b = rootD[r1]; c = rootX1[r1]; d = rootX1[r0];
         codeInt = pack4Chars(a, b, c, d);
         clen = 4;
         pushBucket(fullBuckets, codeInt, i);
@@ -678,8 +678,8 @@
       formula = `大码 ${r.d} + 小码 ${r.x1} + 首笔 ${STROKE_LABELS[r.x2] || r.x2} = ${full}`;
     } else if (roots.length === 2) {
       const [r0, r1] = roots;
-      ruleTag = "两根字 (DDXX)";
-      formula = `大1(${r0.d}) + 大2(${r1.d}) + 小1(${r0.x1}) + 小2(${r1.x1}) = ${full}`;
+      ruleTag = "两根字 (DDX2X1)";
+      formula = `大1(${r0.d}) + 大2(${r1.d}) + 末小(${r1.x1}) + 首小(${r0.x1}) = ${full}`;
     } else if (roots.length === 3) {
       const [r0, r1, r2] = roots;
       ruleTag = "三根字 (DDDX)";

@@ -1736,7 +1736,7 @@
           </div>
           <div class="formula-pill">
             <span class="fp-k">两根字（最常见）</span>
-            <span class="fp-v">大1 · 大2 · 小1 · 小2</span>
+            <span class="fp-v">大1 · 大2 · 末小 · 首小</span>
           </div>
           <div class="formula-pill">
             <span class="fp-k">三根字</span>
@@ -1754,7 +1754,7 @@
 
         <div class="s1-strip">
           <div class="s1-head">
-            <span><strong>26 一简高频键位</strong>（单键即出，覆盖 <strong>58.5%</strong> 日常用字频；前 3500 字 <strong>84.5%</strong> 只需 ≤3 码）</span>
+            <span><strong>26 一简高频键位</strong>（单键即出，覆盖 <strong>58.5%</strong> 日常用字频；前 3500 字 <strong>90.8%</strong> 只需 ≤3 码）</span>
             <a href="./search.html" style="color:var(--accent);font-weight:650">去拆分查询查任意字 →</a>
           </div>
           <div class="s1-keys" id="s1-keys"></div>
@@ -1795,7 +1795,7 @@
               <h3>青简·鸣玉简 <span style="font-weight:500;font-size:.82rem;color:var(--ink-3)">mingyu</span></h3>
               <span class="scheme-badge">简体旗舰 · 默认推荐</span>
             </div>
-            <p>内置 <strong>20 万现代+书面双优精炼简体词库</strong>（已剔除明星与噪声词条），前 3500 字严格 0 重码、20 万出简不出全词重仅 <strong>5.80%</strong>；可选开启 <strong>6000 条空三码零冲突高频简词</strong>。</p>
+            <p>内置 <strong>20 万现代+书面双优精炼简体词库</strong>（已剔除明星与噪声词条），前 3500 字严格 0 重码、GB2312 单字选重仅 <strong>93</strong>、20 万出简不出全词重仅 <strong>5.81%</strong>；可选开启 <strong>6000 条空三码零冲突高频简词</strong>与 <strong>108 万大词库</strong>。</p>
           </div>
         </div>
         <div class="glass-card scheme-card" data-interactive="true">
@@ -1823,7 +1823,7 @@
         <div class="glass-content">
           <div class="kpi-val">0 重码</div>
           <div class="kpi-label">前 3500 常用字</div>
-          <div class="kpi-sub">84.5% 常用字 ≤3 码</div>
+          <div class="kpi-sub">90.8% 常用字 ≤3 码</div>
         </div>
       </div>
       <div class="glass-card kpi-card" data-interactive="true">
@@ -1835,9 +1835,9 @@
       </div>
       <div class="glass-card kpi-card" data-interactive="true">
         <div class="glass-content">
-          <div class="kpi-val">1.325</div>
+          <div class="kpi-val">1.322</div>
           <div class="kpi-label">键位当量</div>
-          <div class="kpi-sub">左右互击 59.7% · 差指 15.7%</div>
+          <div class="kpi-sub">左右互击 60.3% · 混输差指 14.2%</div>
         </div>
       </div>
       <div class="glass-card kpi-card" data-interactive="true">
@@ -2123,11 +2123,11 @@
       glyph: "清",
       roots: [
         { g: "氵", code: "v · s", note: "大码v / 水s" },
-        { g: "青", code: "a · q", note: "大码a / 青q" },
+        { g: "青", code: "v · q", note: "大码v / 青q" },
       ],
-      full: "vasq",
-      short: "二简 va",
-      rule: "两根字取【大1 + 大2 + 小1 + 小2】→ v + a + s(水) + q(青)",
+      full: "vvqs",
+      short: "二简 vv",
+      rule: "两根字取【大1 + 大2 + 末小 + 首小】→ v + v + q(青) + s(水)，声旁小码在前",
       q: "清",
     },
     {
@@ -2146,11 +2146,11 @@
       glyph: "你",
       roots: [
         { g: "亻", code: "i · r", note: "大码i / 人r" },
-        { g: "尔", code: "e · e", note: "大码e / 尔e" },
+        { g: "尔", code: "f · e", note: "大码f / 尔e" },
       ],
-      full: "iere",
+      full: "ifer",
       short: "一简 i",
-      rule: "两根字【大1大2小1小2】→ iere；常用人称高频直出「一简 i」",
+      rule: "两根字【大1大2末小首小】→ ifer；常用人称高频直出「一简 i」",
       q: "你",
     },
     {
@@ -2162,8 +2162,8 @@
         { g: "日", code: "z · r", note: "大码z / 末小日r" },
       ],
       full: "wlzr",
-      short: "三简 wlz",
-      rule: "三根字取【大1 + 大2 + 大3 + 末小】→ w + l + z + r(日)",
+      short: "四码直出 wlzr",
+      rule: "三根字取【大1 + 大2 + 大3 + 末小】→ w + l + z + r(日)（与两根字统一「末小优先」）",
       q: "简",
     },
     {
@@ -2171,13 +2171,13 @@
       glyph: "舞",
       roots: [
         { g: "𠂉", code: "w", note: "大1" },
-        { g: "卌", code: "s", note: "大2" },
+        { g: "卌", code: "w", note: "大2" },
         { g: "一", code: "r", note: "大3" },
         { g: "舛", code: "o", note: "末大" },
       ],
-      full: "wsro",
-      short: "三简 wsr",
-      rule: "四根及以上取【大1 + 大2 + 大3 + 末大】，全程不取小码 → wsro",
+      full: "wwro",
+      short: "二简 ww",
+      rule: "四根及以上取【大1 + 大2 + 大3 + 末大】，全程不取小码 → wwro（常用字升级二简 ww）",
       q: "舞",
     },
     {

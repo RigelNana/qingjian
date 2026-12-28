@@ -721,7 +721,7 @@
           <div class="ime-top">
             <div class="ime-left">
               <button type="button" class="ime-lang" id="ime-lang-btn" title="点击或单按 Shift 切换中/英">青简·中</button>
-              <div class="ime-buf" id="ime-buf"><span class="ph">请将系统输入法切为英文，直接击键输入（如 vasq 出「清」，bzcs 出「中国」）</span></div>
+              <div class="ime-buf" id="ime-buf"><span class="ph">请将系统输入法切为英文，直接击键输入（如 vvqs 出「清」，bzcs 出「中国」）</span></div>
             </div>
             <div class="ime-keys">
               <span><kbd>Space</kbd> 首选</span>
@@ -1133,7 +1133,7 @@
 
     if (!S.buf) {
       S.cands = []; S.candPage = 0;
-      bufEl.innerHTML = `<span class="ph">${S.cnMode ? "请将系统输入法切为英文，直接击键输入（如 vasq 出「清」，bzcs 出「中国」）" : "当前英文直输模式，单按 Shift 切回青简"}</span>`;
+      bufEl.innerHTML = `<span class="ph">${S.cnMode ? "请将系统输入法切为英文，直接击键输入（如 vvqs 出「清」，bzcs 出「中国」）" : "当前英文直输模式，单按 Shift 切回青简"}</span>`;
       candRow.innerHTML = `<span style="font-size:.82rem;color:#94a3b8">等待击键…（点击任意候选可直接上屏）</span>`;
       highlightVkb();
       return;
