@@ -102,7 +102,7 @@ function CharExampleCard({ ch, note, scheme }: { ch: string; note?: string; sche
       className="group flex flex-col gap-2 rounded-xl border border-border/75 bg-card/85 p-3.5 transition-all hover:-translate-y-0.5 hover:border-primary/60 hover:shadow-md"
     >
       <div className="flex items-baseline justify-between gap-2">
-        <span className="font-serif text-2xl font-bold text-foreground">{ch}</span>
+        <span className="font-sans text-2xl font-bold text-foreground">{ch}</span>
         <div className="flex flex-wrap items-center justify-end gap-1">
           {info.shortCode && (
             <Badge variant="secondary" className="font-mono text-[11px] text-primary">
@@ -185,7 +185,7 @@ function CompareSplitCard({
       <CardContent className="flex flex-col gap-2.5 p-4">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Link href={`/search/?q=${encodeURIComponent(ch)}&scheme=${scheme}`} className="font-serif text-2xl font-bold text-foreground hover:text-primary">
+            <Link href={`/search/?q=${encodeURIComponent(ch)}&scheme=${scheme}`} className="font-sans text-2xl font-bold text-foreground hover:text-primary">
               {ch}
             </Link>
             <Badge variant="outline" className="rounded-full text-[11px]">{rule}</Badge>
@@ -662,7 +662,7 @@ export function TutorialClient() {
                                 className="flex flex-col items-center rounded-lg border border-border/75 bg-card/85 py-2 transition-all hover:-translate-y-0.5 hover:border-primary"
                               >
                                 <span className="font-mono text-[11px] font-extrabold uppercase text-primary">{k}</span>
-                                <span className="font-serif text-lg font-bold text-foreground">{ch}</span>
+                                <span className="font-sans text-lg font-bold text-foreground">{ch}</span>
                               </Link>
                             );
                           })}
@@ -1012,7 +1012,7 @@ export function TutorialClient() {
                         className="flex flex-col gap-2 rounded-xl border bg-background p-3.5"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-serif text-xl font-extrabold text-foreground">{q.target}</span>
+                          <span className="font-sans text-xl font-extrabold text-foreground">{q.target}</span>
                           <span className="text-[11px] text-muted-foreground">{q.hint}</span>
                         </div>
                         <div className="flex gap-2">

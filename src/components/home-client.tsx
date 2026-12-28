@@ -222,7 +222,7 @@ export function HomeClient() {
                     className="flex flex-col justify-between gap-5 md:flex-row md:items-center"
                   >
                     <div className="flex flex-wrap items-center gap-4">
-                      <div className="flex min-w-20 items-center justify-center rounded-2xl border border-primary/20 bg-primary/10 px-4 py-3 font-serif text-4xl font-extrabold text-foreground">
+                      <div className="flex min-w-20 items-center justify-center rounded-2xl border border-primary/20 bg-primary/10 px-4 py-3 font-sans text-4xl font-extrabold text-foreground">
                         {curEx.glyph}
                       </div>
                       <div className="flex flex-wrap items-center gap-2">

@@ -602,7 +602,7 @@ export function RootsClient() {
                         onClick={() => setModalRootIdx(null)}
                         className="flex items-center justify-between rounded-lg border px-2.5 py-1.5 text-sm hover:border-primary"
                       >
-                        <strong className="font-serif text-base">{ch}</strong>
+                        <strong className="font-sans text-base">{ch}</strong>
                         <code className="font-mono text-[11px] text-muted-foreground">{sh || full}</code>
                       </Link>
                     );

@@ -25,6 +25,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="zh-CN" suppressHydrationWarning>
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap"
+        />
         <style
           dangerouslySetInnerHTML={{
             __html: `@font-face{font-family:"ChaiSans";src:url("${chaiWoff2}") format("woff2"),url("${chaiTtf}") format("truetype");font-weight:400;font-display:swap;}`,

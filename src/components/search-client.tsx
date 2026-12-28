@@ -42,7 +42,7 @@ function CharResultCard({
       <Card className="h-full border-border/75 bg-card/90 shadow-md shadow-foreground/5">
         <CardContent className="flex flex-col gap-4 p-5">
           <div className="flex items-start gap-4">
-            <div className="inline-grid size-16 shrink-0 place-items-center rounded-2xl border border-primary/20 bg-primary/10 font-serif text-4xl font-extrabold text-foreground">
+            <div className="inline-grid size-16 shrink-0 place-items-center rounded-2xl border border-primary/20 bg-primary/10 font-sans text-4xl font-extrabold text-foreground">
               {info.ch}
             </div>
             <div className="flex min-w-0 flex-1 flex-col gap-2">
@@ -290,7 +290,7 @@ export function SearchClient() {
                     onClick={() => jumpTo(c.text)}
                     className="flex items-center justify-between gap-2 rounded-xl border border-border/75 bg-card/85 p-3.5 text-left transition-all hover:-translate-y-0.5 hover:border-primary"
                   >
-                    <span className="font-serif text-xl font-extrabold text-foreground">{c.text}</span>
+                    <span className="font-sans text-xl font-extrabold text-foreground">{c.text}</span>
                     <Badge variant={c.isWord ? "default" : "secondary"} className="font-mono text-[11px]">
                       #{idx + 1} {c.tag}
                       {c.comp ? ` +${c.comp}` : ""}
@@ -310,7 +310,7 @@ export function SearchClient() {
               <Card className="border-primary/25 bg-card/90 shadow-md">
                 <CardContent className="flex flex-col gap-3.5 p-5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-serif text-2xl font-extrabold text-foreground">{wordResult.word}</span>
+                    <span className="font-sans text-2xl font-extrabold text-foreground">{wordResult.word}</span>
                     <Badge className="px-3 py-0.5 font-mono text-base font-extrabold">{wordResult.code}</Badge>
                     {wordResult.jianCi && (
                       <Badge variant="secondary" className="font-mono text-xs text-primary">空三简词 {wordResult.jianCi}</Badge>

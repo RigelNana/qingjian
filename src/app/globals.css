@@ -50,9 +50,9 @@
 }
 
 :root {
-  --font-qj-sans: "Source Han Sans SC", "Source Han Sans SC VF", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "ChaiSans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-qj-mono: "JetBrains Mono", "Cascadia Mono", "SFMono-Regular", Consolas, Menlo, monospace;
-  --font-qj-serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --font-qj-sans: "Source Han Sans SC", "Source Han Sans SC VF", "思源黑体 CN", "思源黑体", "Noto Sans SC", "ChaiSans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-qj-mono: "JetBrains Mono", "Cascadia Mono", "SFMono-Regular", Consolas, Menlo, "Source Han Sans SC", "Source Han Sans SC VF", "思源黑体 CN", "思源黑体", "Noto Sans SC", "ChaiSans", monospace;
+  --font-qj-serif: var(--font-qj-sans);
 
   --background: oklch(0.996 0.002 220);
   --foreground: oklch(0.18 0.02 245);

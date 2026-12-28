@@ -833,7 +833,7 @@ export function PracticeClient() {
                     initial={{ scale: 0.9, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ type: "spring", stiffness: 400, damping: 26 }}
-                    className="inline-grid size-28 place-items-center rounded-3xl border border-primary/20 bg-primary/10 font-serif text-6xl font-extrabold text-foreground"
+                    className="inline-grid size-28 place-items-center rounded-3xl border border-primary/20 bg-primary/10 font-sans text-6xl font-extrabold text-foreground"
                   >
                     {sCur.ch}
                   </motion.div>
@@ -890,7 +890,7 @@ export function PracticeClient() {
                   <div className="flex items-center gap-2 border-t pt-4 text-xs text-muted-foreground">
                     <span>接下来：</span>
                     {sQueue.slice(0, 7).map((c, i) => (
-                      <span key={`${c}-${i}`} className="inline-grid size-8 place-items-center rounded-lg border bg-muted/40 font-serif font-bold text-foreground">
+                      <span key={`${c}-${i}`} className="inline-grid size-8 place-items-center rounded-lg border bg-muted/40 font-sans font-bold text-foreground">
                         {c}
                       </span>
                     ))}
@@ -1105,7 +1105,7 @@ export function PracticeClient() {
                     ) : (
                       <>
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="inline-grid size-9 place-items-center rounded-lg bg-primary/12 font-serif text-xl font-extrabold text-foreground">
+                          <span className="inline-grid size-9 place-items-center rounded-lg bg-primary/12 font-sans text-xl font-extrabold text-foreground">
                             {curCharInfo.ch}
                           </span>
                           {curCharInfo.shortCode && (
@@ -1133,7 +1133,7 @@ export function PracticeClient() {
 
                 {/* Passage Box */}
                 <Card className="border-border/80 bg-card/90">
-                  <CardContent className="p-5 font-serif text-xl leading-[2.15] tracking-wide select-none sm:text-2xl">
+                  <CardContent className="p-5 font-sans text-xl leading-[2.15] tracking-wide select-none sm:text-2xl">
                     {targetChars.map((ch, i) => {
                       const isDone = i < pos;
                       const isOk = isDone && typedChars[i] === ch;
@@ -1181,7 +1181,7 @@ export function PracticeClient() {
                         }
                       }}
                       placeholder="点此聚焦，将系统输入法切至英文即可直接体验青简四码（支持 10.2 万全字集、24 万词库、空三码简词与限 3 重遮罩）…"
-                      className="font-serif text-lg leading-relaxed"
+                      className="font-sans text-lg leading-relaxed"
                     />
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
                       <span>已输入 <strong className="text-foreground">{[...freeText].length}</strong> 字</span>
@@ -1216,7 +1216,7 @@ export function PracticeClient() {
                       {freeLastInfo.kind === "word" ? (
                         <>
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="rounded-lg bg-primary/12 px-2.5 py-1 font-serif text-base font-bold">{freeLastInfo.w.word}</span>
+                            <span className="rounded-lg bg-primary/12 px-2.5 py-1 font-sans text-base font-bold">{freeLastInfo.w.word}</span>
                             <Badge className="font-mono">词码 {freeLastInfo.w.code}</Badge>
                             {freeLastInfo.w.jianCi && <Badge variant="secondary" className="font-mono text-primary">三简词 {freeLastInfo.w.jianCi}</Badge>}
                             <span className="text-muted-foreground">{freeLastInfo.w.rule}</span>
@@ -1228,7 +1228,7 @@ export function PracticeClient() {
                       ) : (
                         <>
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="inline-grid size-8 place-items-center rounded-lg bg-primary/12 font-serif text-lg font-bold">{freeLastInfo.ch.ch}</span>
+                            <span className="inline-grid size-8 place-items-center rounded-lg bg-primary/12 font-sans text-lg font-bold">{freeLastInfo.ch.ch}</span>
                             <Badge className="font-mono">全码 {freeLastInfo.ch.full}</Badge>
                             {freeLastInfo.ch.shortCode && <Badge variant="secondary" className="font-mono text-primary">{lvName(freeLastInfo.ch.shortLv)} {freeLastInfo.ch.shortCode}</Badge>}
                             {freeLastInfo.ch.roots.map((r, i) => (
@@ -1384,7 +1384,7 @@ export function PracticeClient() {
             <>
               <DialogHeader>
                 <DialogTitle className="flex items-center gap-3">
-                  <span className="inline-grid size-13 place-items-center rounded-xl bg-primary/12 font-serif text-3xl font-extrabold">
+                  <span className="inline-grid size-13 place-items-center rounded-xl bg-primary/12 font-sans text-3xl font-extrabold">
                     {inspectChar.ch}
                   </span>
                   <div className="flex flex-wrap items-center gap-1.5">
