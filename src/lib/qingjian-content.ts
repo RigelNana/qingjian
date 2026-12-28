@@ -180,7 +180,7 @@ export const OS_GUIDES = [
 
 export const RIME_SHORTCUTS = [
   { name: "字集三档遮罩", key: "Ctrl + H", state: "常用 (9,762) → 基本区 (21,500) → 全字集 (102,389)", scope: "编码中", desc: "日常屏蔽生僻扩展字；打古籍/生僻字按一下原地放行。" },
-  { name: "限 3 重遮罩", key: "Ctrl + Shift + L", state: "限3重（默认） ↔ 不限重", scope: "编码中", desc: "默认仅显前 3 精准候选（空格 / ; / ' 盲选），编码中原地展开全部，不截断反查与补全。" },
+  { name: "限 3 重遮罩", key: "Ctrl + Shift + L", state: "不限重（默认） ↔ 限3重", scope: "编码中", desc: "默认不限重显示全部精准候选；编码中按一下可临时截断至前 3 精准候选（空格 / ; / ' 盲选），不截断反查与补全。" },
   { name: "简全三态遮罩", key: "Ctrl + Shift + J", state: "出简不出全（默认） → 出简让全 → 简全共存", scope: "编码中", desc: "新手切「出简让全」：敲全码自动提示〔简xx〕，无痛过渡简码。" },
   { name: "空三码高频简词", key: "Ctrl + Shift + C", state: "简词开（默认） ↔ 简词关", scope: "编码中", desc: "6,000 条零单字冲突空三码简词（如 iou 便是、tie 越高），随时开关。" },
   { name: "补全提示三档", key: "Ctrl + Shift + K", state: "补全关（默认） → 空码补全 → 全程提示", scope: "编码中", desc: "默认空码仅行内提示〔空码〕；开启后可浮窗提示下一码候选（~x）。" },

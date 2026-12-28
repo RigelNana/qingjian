@@ -385,7 +385,7 @@ export function HomeClient() {
                   <CardDescription>466 组同源归并主根 · 20 万双优简体词库</CardDescription>
                 </CardHeader>
                 <CardContent className="text-sm leading-relaxed text-muted-foreground">
-                  前 3,500 常用字严格 <strong className="text-foreground">0 重码</strong>、国标 6,763 单字仅 <strong className="text-foreground">8 重</strong>、通规 8,105 仅 <strong className="text-foreground">29 重</strong>、20 万词重仅 <strong className="text-foreground">5.81%</strong>；默认开启 6,000 条零冲突空三码简词，支持一键切 108 万大词库与默认限 3 重遮罩。
+                  前 3,500 常用字严格 <strong className="text-foreground">0 重码</strong>、国标 6,763 单字仅 <strong className="text-foreground">8 重</strong>、通规 8,105 仅 <strong className="text-foreground">29 重</strong>、20 万词重仅 <strong className="text-foreground">5.81%</strong>；默认开启 6,000 条零冲突空三码简词，支持一键切 108 万大词库与可选限 3 重遮罩。
                 </CardContent>
               </Card>
             </StaggerItem>
