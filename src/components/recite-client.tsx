@@ -934,16 +934,29 @@ export function ReciteClient({ defaultTab = "recite" }: { defaultTab?: ReciteTab
                   </span>
                 </div>
 
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="h-7 gap-1 px-2 text-xs text-muted-foreground"
-                  onClick={() => setShowHeatmap((v) => !v)}
-                >
-                  <Keyboard className="size-3.5" />
-                  <span>{showHeatmap ? "收起键位地图" : "展开键位地图"}</span>
-                  {showHeatmap ? <ChevronUp className="size-3.5" /> : <ChevronDown className="size-3.5" />}
-                </Button>
+                <div className="flex items-center gap-1.5">
+                  {selectedKeys.size > 0 && (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="h-7 gap-1 px-2 text-xs text-muted-foreground hover:text-foreground"
+                      onClick={() => selectPreset("srs")}
+                    >
+                      <RotateCcw className="size-3" />
+                      <span>清空选键</span>
+                    </Button>
+                  )}
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="h-7 gap-1 px-2 text-xs text-muted-foreground"
+                    onClick={() => setShowHeatmap((v) => !v)}
+                  >
+                    <Keyboard className="size-3.5" />
+                    <span>{showHeatmap ? "收起键位地图" : "展开键位地图"}</span>
+                    {showHeatmap ? <ChevronUp className="size-3.5" /> : <ChevronDown className="size-3.5" />}
+                  </Button>
+                </div>
               </div>
 
               {showHeatmap && (
@@ -976,16 +989,6 @@ export function ReciteClient({ defaultTab = "recite" }: { defaultTab?: ReciteTab
                         </button>
                       );
                     })}
-                    {selectedKeys.size > 0 && (
-                      <button
-                        type="button"
-                        onClick={() => selectPreset("srs")}
-                        className="ml-auto inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs text-muted-foreground hover:text-foreground"
-                      >
-                        <RotateCcw className="size-3" />
-                        <span>清空选键</span>
-                      </button>
-                    )}
                   </div>
 
                   {/* 26-Key Mastery Heatmap */}
@@ -1079,12 +1082,12 @@ export function ReciteClient({ defaultTab = "recite" }: { defaultTab?: ReciteTab
                   />
                 </div>
 
-                <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3 border-b py-3.5">
+                <CardHeader className="flex min-h-[58px] flex-row flex-wrap items-center justify-between gap-2.5 border-b py-3">
                   <div className="flex flex-wrap items-center gap-2">
-                    <Badge variant="secondary" className="gap-1 font-semibold">
-                      <Layers className="size-3 text-primary" />
-                      {scopeLabel}
-                      <span className="font-mono text-muted-foreground">· {activePool.length} 根</span>
+                    <Badge variant="secondary" className="max-w-[230px] shrink-0 gap-1 truncate font-semibold">
+                      <Layers className="size-3 shrink-0 text-primary" />
+                      <span className="truncate">{scopeLabel}</span>
+                      <span className="shrink-0 font-mono text-muted-foreground">· {activePool.length} 根</span>
                     </Badge>
 
                     <ToggleGroup
@@ -1243,7 +1246,7 @@ export function ReciteClient({ defaultTab = "recite" }: { defaultTab?: ReciteTab
                     curRoot && (
                       <>
                         {/* Card Status Badges */}
-                        <div className="flex items-center gap-2">
+                        <div className="flex min-h-6 items-center gap-2">
                           <Badge variant="outline" className={cn("text-[11px] font-semibold", levelBadgeClass(curRecord?.level ?? 0))}>
                             {LEVEL_LABELS[curRecord?.level ?? 0]}
                           </Badge>
