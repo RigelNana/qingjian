@@ -12,6 +12,7 @@ import {
   ExternalLink,
   Grid2x2,
   Keyboard,
+  Languages,
   Menu,
   Monitor,
   Moon,
@@ -46,9 +47,15 @@ const NAV_ITEMS = [
   { href: "/search/", label: "查字", match: "/search" },
 ] as const;
 
+const JP_LINKS = [
+  { href: "/japanese/", title: "小鹤日语双拼 (B2-P)", desc: "小鹤韵母 + 拼音直觉声母 x/q/c/j + ; 青简消歧" },
+  { href: "/naginata/", title: "退火薙刀 B (10 亿语料)", desc: "30 键 1 击 1 假名同时打键 + 退火B/v16 切换 + ' 消歧" },
+] as const;
+
 const PRACTICE_LINKS = [
-  { href: "/practice/?mode=base", title: "基础字根练习", desc: "间隔重复记忆 613 字根大/小码" },
-  { href: "/practice/?mode=split", title: "必拆字练习", desc: "高频核心字拆根特训，四码直觉敲击" },
+  { href: "/recite/", title: "字根背诵器（SRS）", desc: "26 键热力地图 + 艾宾浩斯间隔重复 + 错根强化" },
+  { href: "/practice/?mode=cards", title: "键位同源速览", desc: "按 466 归并组卡片先看再背，支持遮码自测" },
+  { href: "/practice/?mode=split", title: "必拆字实战", desc: "高频核心字与定向键位拆根特训，四码直觉敲击" },
 ] as const;
 
 export function BrandMark({ className = "size-7" }: { className?: string }) {
@@ -78,7 +85,8 @@ export function SiteNavbar() {
 
   React.useEffect(() => setMounted(true), []);
 
-  const isPractice = pathname.startsWith("/practice");
+  const isPractice = pathname.startsWith("/practice") || pathname.startsWith("/recite");
+  const isJapanese = pathname.startsWith("/japanese") || pathname.startsWith("/naginata");
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3.5 sm:px-4">
@@ -112,6 +120,41 @@ export function SiteNavbar() {
               </Link>
             );
           })}
+
+          <DropdownMenu modal={false}>
+            <DropdownMenuTrigger asChild>
+              <button
+                type="button"
+                className={cn(
+                  "relative inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-sm font-semibold transition-colors outline-none",
+                  isJapanese ? "text-primary" : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {isJapanese && (
+                  <motion.span
+                    layoutId="nav-active-pill"
+                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 -z-10 rounded-full bg-primary/12"
+                  />
+                )}
+                <span>日语</span>
+                <ChevronDown className="size-3.5 opacity-70" />
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="center" className="w-72 p-1.5">
+              <DropdownMenuLabel className="text-xs text-muted-foreground">青简日语双方案</DropdownMenuLabel>
+              <DropdownMenuGroup>
+                {JP_LINKS.map((p) => (
+                  <DropdownMenuItem key={p.href} asChild className="cursor-pointer rounded-lg p-2.5">
+                    <Link href={p.href} className="flex flex-col items-start gap-0.5">
+                      <span className="text-sm font-semibold text-foreground">{p.title}</span>
+                      <span className="text-xs text-muted-foreground">{p.desc}</span>
+                    </Link>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
 
           <DropdownMenu modal={false}>
             <DropdownMenuTrigger asChild>
@@ -246,6 +289,22 @@ export function SiteNavbar() {
                 >
                   <Search className="size-4 text-primary" />
                   <span>单字拆分查询</span>
+                </Link>
+                <Link
+                  href="/japanese/"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-semibold hover:bg-muted"
+                >
+                  <Languages className="size-4 text-primary" />
+                  <span>青简日语 · 小鹤双拼 B2-P</span>
+                </Link>
+                <Link
+                  href="/naginata/"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-semibold hover:bg-muted"
+                >
+                  <Keyboard className="size-4 text-primary" />
+                  <span>青简日语 · 退火薙刀 B (10 亿语料)</span>
                 </Link>
                 <Separator className="my-2" />
                 <div className="px-3 text-xs font-semibold text-muted-foreground">在线练习</div>
